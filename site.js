@@ -1,0 +1,503 @@
+(() => {
+  'use strict';
+  const $ = (s, parent = document) => parent.querySelector(s);
+  const all = (s, parent = document) => Array.from(parent.querySelectorAll(s));
+  const icon = (name) => '<svg class="icon" aria-hidden="true"><use href="#' + name + '"/></svg>';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let motionChoice;
+  try {
+    motionChoice = localStorage.getItem('mymio-site-motion');
+  } catch {}
+  function applyMotion() {
+    const on = !reduced.matches && motionChoice !== 'off';
+    document.documentElement.dataset.motion = on ? 'on' : 'off';
+    const button = $('#motion-control');
+    button.disabled = reduced.matches;
+    button.innerHTML = icon(on ? 'pause' : 'play') + '<span>Motion ' + (on ? 'on' : 'off') + '</span>';
+    button.setAttribute(
+      'aria-label',
+      reduced.matches
+        ? 'Motion is off in your device settings'
+        : (on ? 'Pause' : 'Resume') + ' site animations',
+    );
+    button.title = button.getAttribute('aria-label');
+    window.dispatchEvent(new Event('mymio-motion'));
+  }
+  $('#motion-control').addEventListener('click', () => {
+    motionChoice = document.documentElement.dataset.motion === 'on' ? 'off' : 'on';
+    try {
+      localStorage.setItem('mymio-site-motion', motionChoice);
+    } catch {}
+    applyMotion();
+  });
+  reduced.addEventListener('change', applyMotion);
+  const menu = $('#menu-toggle');
+  function setMenu(open) {
+    $('#nav').classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', (open ? 'Close' : 'Open') + ' navigation');
+  }
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+  all('#nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+
+  const storybook = {
+    donation: {
+      guide: 'live-alerts',
+      steps: [
+        [
+          'Donation received',
+          'A tip from a viewer arrives in Live. The message and amount determine which saved alert rules apply.',
+          'Message input',
+        ],
+        [
+          'Prepare the speech',
+          'Filters check the text. A held message waits for approval. The selected voice then generates the spoken line.',
+          'Speech queue',
+        ],
+        [
+          'Play the alert',
+          'The approved alert reaches the OBS Browser Source. Its message, voice and visual play together.',
+          'Overlay output',
+        ],
+      ],
+    },
+    video: {
+      guide: 'media-import',
+      steps: [
+        [
+          'Choose a media range',
+          'Select a local clip or a YouTube excerpt you can use. Listen to the range and choose the audio track.',
+          'Media input',
+        ],
+        [
+          'Find clean speech',
+          'The importer locates speech, estimates speaker changes and flags overlapping voices or background sound.',
+          'Speaker analysis',
+        ],
+        [
+          'Review the reference',
+          'Play the suggested takes, confirm the speaker, language and exact transcript, then save the voice.',
+          'Voice library',
+        ],
+      ],
+    },
+    persona: {
+      guide: 'chat',
+      steps: [
+        [
+          'Choose when the persona replies',
+          'Give the persona a speaking guide and an answer model. Use Answerer mode to reply to [q] donations, or choose Commentator or Impersonator for other kinds of response.',
+          'Persona rules',
+        ],
+        [
+          'Write in character',
+          'The local reply model uses the persona’s approved questionnaire and speaking guide. Optional public lookup can add context for timely questions.',
+          'Local reply',
+        ],
+        [
+          'Review the result',
+          'Try the reply in the Personas sandbox first. In Live, a configured donation reply can use a saved voice and play through the overlay after the applicable review.',
+          'Reply and voice',
+        ],
+      ],
+    },
+    clips: {
+      guide: 'studio-clips',
+      steps: [
+        [
+          'Save the last moments',
+          'Start the OBS Replay Buffer before streaming. Save a replay from Studio or a Launchpad button, or arm the microphone command and say “record video”.',
+          'OBS replay',
+        ],
+        [
+          'Find the moment',
+          'Scan for changes in picture and sound, or use local speech analysis to find a line. Review the proposed timing and choose which cuts to keep.',
+          'Studio edit',
+        ],
+        [
+          'Export a clip and a Short',
+          'Check the landscape and vertical framing. Export both MP4s from the same reviewed edit, with the same audio and subtitle timing.',
+          'Two exports',
+        ],
+      ],
+    },
+    studio: {
+      guide: 'studio',
+      steps: [
+        [
+          'Write a voiceover',
+          'Open Studio → Voiceover from Live. Choose a saved voice, add your video and paste the lines you want it to say.',
+          'Script input',
+        ],
+        [
+          'Compile the timeline',
+          'Studio renders the spoken cues. Check each against the picture. When you edit a line, unchanged cues can reuse their audio.',
+          'Cue alignment',
+        ],
+        [
+          'Export the project',
+          'Take out the WAV voiceover, captions or an MP4 render. You can burn the compiled captions into the video.',
+          'File output',
+        ],
+      ],
+    },
+    launchpad: {
+      guide: 'larynx-launchpad',
+      steps: [
+        [
+          'Arrange a board',
+          'Connect OBS in Live. Add Larynx-FX to your microphone source and map that filter to a momentary Launchpad button.',
+          'Button input',
+        ],
+        [
+          'Hold for an effect',
+          'Press the assigned button. Live sends the preset change to the named filter through OBS WebSocket.',
+          'OBS control',
+        ],
+        [
+          'Release to restore',
+          'Release the momentary button to restore the previous sound if it still controls the filter. A newer change stays in place. A saved board can also run from a paired phone.',
+          'Filter state',
+        ],
+      ],
+    },
+  };
+  const stepButtons = storybook.donation.steps.map((_, n) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const number = document.createElement('span');
+    number.className = 'route-number';
+    number.setAttribute('aria-hidden', 'true');
+    number.textContent = String(n + 1);
+    const label = document.createElement('span');
+    label.className = 'route-name';
+    btn.append(number, label);
+    btn.addEventListener('click', () => {
+      stopLab();
+      showStep(n);
+    });
+    $('#step-dots').append(btn);
+    return btn;
+  });
+  let story = 'donation',
+    step = 0,
+    labTimer = 0;
+  function showStep(n) {
+    step = n;
+    const data = storybook[story],
+      info = data.steps[step];
+    $('#stage-counter').textContent = 'Step ' + (step + 1) + ' of 3';
+    $('#stage-title').textContent = info[0];
+    $('#stage-detail').textContent = info[1];
+    $('#lab-stage-label').textContent = info[2];
+    $('#stage-guide').href = '#guide/' + data.guide;
+    stepButtons.forEach((b, i) => {
+      b.querySelector('.route-name').textContent = data.steps[i][2];
+      b.classList.toggle('route-complete', i < step);
+      b.setAttribute(
+        'aria-label',
+        'Stage ' + (i + 1) + ', ' + data.steps[i][2] + '. ' + data.steps[i][0],
+      );
+      if (i === step) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
+    window.renderWorkflowArt($('#lab-art'), story, step);
+    labButton();
+  }
+  function labButton() {
+    const manual = document.documentElement.dataset.motion === 'off';
+    const text = labTimer
+      ? 'Pause sequence'
+      : manual
+        ? step === 2
+          ? 'First step'
+          : 'Next step'
+        : step === 2
+          ? 'Replay sequence'
+          : 'Play sequence';
+    $('#lab-play').innerHTML =
+      icon(labTimer ? 'pause' : manual ? 'arr' : step === 2 ? 'reset' : 'play') +
+      '<span>' +
+      text +
+      '</span>';
+  }
+  function stopLab() {
+    clearInterval(labTimer);
+    labTimer = 0;
+    labButton();
+  }
+  function playLab() {
+    stopLab();
+    if (step === 2) showStep(0);
+    if (document.documentElement.dataset.motion === 'off') return;
+    labTimer = setInterval(() => {
+      showStep(step + 1);
+      if (step === 2) stopLab();
+    }, 3900);
+    labButton();
+  }
+  $('#lab-play').addEventListener('click', () => {
+    if (labTimer) stopLab();
+    else if (document.documentElement.dataset.motion === 'off') showStep((step + 1) % 3);
+    else playLab();
+  });
+  all('[data-story]').forEach((b) =>
+    b.addEventListener('click', () => {
+      stopLab();
+      story = b.dataset.story;
+      showStep(0);
+      all('[data-story]').forEach((el) => el.setAttribute('aria-pressed', String(el === b)));
+    }),
+  );
+  new IntersectionObserver(
+    ([entry]) => {
+      $('.lab-stage').classList.toggle('out-of-view', !entry.isIntersecting);
+      if (!entry.isIntersecting && labTimer) stopLab();
+    },
+    { rootMargin: '100px' },
+  ).observe($('.lab-frame'));
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopLab();
+      pauseGuide();
+    }
+  });
+
+  const library = [...window.mymioGuides, ...window.larynxGuides];
+  const categories = (id) =>
+    id.startsWith('larynx-')
+      ? ['Larynx']
+      : id === 'studio' || id.startsWith('studio-')
+        ? ['Studio']
+        : ['voices', 'engines', 'media-import'].includes(id)
+          ? ['Live', 'Studio']
+          : ['Live'];
+  const productName = (id) =>
+    categories(id)
+      .map((c) => (c === 'Larynx' ? c : 'Mymio ' + c))
+      .join(' / ');
+  let filter = 'All';
+  function renderGuides() {
+    const terms = $('#guide-search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const results = library.filter((g) => {
+      if (filter !== 'All' && !categories(g.id).includes(filter)) return false;
+      const searchable = [g.title, g.summary, productName(g.id), ...g.features,
+        ...g.steps.map((s) => s.title + ' ' + s.detail)].join(' ').toLowerCase();
+      return terms.every((term) => searchable.includes(term));
+    });
+    const root = $('#guide-grid');
+    root.replaceChildren();
+    results.forEach((g) => {
+      const link = document.createElement('a');
+      link.href = '#guide/' + g.id;
+      link.className = 'guide-entry';
+      const title = document.createElement('strong');
+      title.textContent = g.title;
+      const product = document.createElement('span');
+      product.className = 'guide-badge';
+      product.textContent = productName(g.id);
+      link.append(title, product);
+      root.append(link);
+    });
+    if (!results.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'No guides match this search. ';
+      const reset = document.createElement('button');
+      reset.textContent = 'Show all guides';
+      reset.addEventListener('click', () => {
+        chooseFilter('All', true);
+        $('#guide-search').focus();
+      });
+      empty.append(reset);
+      root.append(empty);
+    }
+    $('#found').textContent = results.length + (results.length === 1 ? ' task' : ' tasks');
+  }
+  function chooseFilter(value, clear) {
+    filter = value;
+    if (clear) $('#guide-search').value = '';
+    all('[data-filter]').forEach((el) =>
+      el.setAttribute('aria-pressed', String(el.dataset.filter === filter)),
+    );
+    renderGuides();
+  }
+  all('[data-filter]').forEach((b) =>
+    b.addEventListener('click', () => chooseFilter(b.dataset.filter, false)),
+  );
+  all('[data-filter-link]').forEach((a) =>
+    a.addEventListener('click', () => chooseFilter(a.dataset.filterLink, true)),
+  );
+  $('#guide-search').addEventListener('input', renderGuides);
+
+  const dialog = $('#guide-dialog');
+  let guide = null,
+    guideStep = 0,
+    guideTimer = 0,
+    opener = null,
+    previousHash = '',
+    inPageGuide = false;
+  function guideControl() {
+    if (!guide) return;
+    const moving = document.documentElement.dataset.motion === 'on';
+    $('#guide-run').innerHTML =
+      icon(guideTimer ? 'pause' : moving ? 'play' : 'arr') +
+      (guideTimer
+        ? 'Pause walkthrough'
+        : !moving
+          ? guideStep === 2
+            ? 'First step'
+            : 'Next step'
+          : guideStep === 2
+            ? 'Replay walkthrough'
+            : 'Play walkthrough');
+  }
+  function pauseGuide() {
+    clearInterval(guideTimer);
+    guideTimer = 0;
+    guideControl();
+  }
+  function drawGuide(i) {
+    guideStep = i;
+    window.renderGuideArt($('#guide-art'), guide.id, i);
+    const active = guide.steps[i];
+    $('#guide-active').textContent = 'Step ' + (i + 1) + ' of 3';
+    $('#guide-step-title').textContent = active.title;
+    $('#guide-step-copy').textContent = active.detail;
+    all('.guide-step-select').forEach((b, n) => {
+      b.setAttribute('aria-pressed', String(i === n));
+    });
+    guideControl();
+  }
+  function openGuide(g) {
+    if (!dialog.open) {
+      stopLab();
+      dialog.showModal();
+      document.body.classList.add('modal-open');
+      window.dispatchEvent(new Event('mymio-guide-visibility'));
+    }
+    pauseGuide();
+    guide = g;
+    guideStep = 0;
+    $('#dialog-product').textContent = productName(g.id) + ' / Field guide';
+    $('#dialog-body').innerHTML =
+      '<h2 id="dialog-title">' +
+      g.title +
+      '</h2><p>' +
+      g.summary +
+      '</p><div class="guide-screen"><div id="guide-art" aria-hidden="true"></div><div class="guide-trans"><span id="guide-active"></span><button id="guide-run" class="transport"></button></div></div><div class="guide-selectors" aria-label="Walkthrough steps"></div><div class="guide-description"><h3 id="guide-step-title"></h3><p id="guide-step-copy"></p></div><h3 class="guide-features-title">Tools in this workflow</h3><ul class="capabilities">' +
+      g.features.map((f) => '<li>' + f + '</li>').join('') +
+      '</ul>';
+    g.steps.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'guide-step-select';
+      b.innerHTML = '<span>' + (i + 1) + '</span>' + s.title;
+      b.addEventListener('click', () => {
+        pauseGuide();
+        drawGuide(i);
+      });
+      $('.guide-selectors').append(b);
+    });
+    $('#guide-run').addEventListener('click', () => {
+      if (guideTimer) {
+        pauseGuide();
+        return;
+      }
+      if (document.documentElement.dataset.motion === 'off') {
+        drawGuide((guideStep + 1) % 3);
+        return;
+      }
+      if (guideStep === 2) drawGuide(0);
+      guideTimer = setInterval(() => {
+        drawGuide(guideStep + 1);
+        if (guideStep === 2) pauseGuide();
+      }, 4400);
+      guideControl();
+    });
+    drawGuide(0);
+    dialog.scrollTop = 0;
+    $('#dialog-close').focus({ preventScroll: true });
+  }
+  function shutGuide() {
+    if (!dialog.open) return;
+    pauseGuide();
+    guide = null;
+    dialog.close();
+    $('#dialog-body').replaceChildren();
+    document.body.classList.remove('modal-open');
+    window.dispatchEvent(new Event('mymio-guide-visibility'));
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+    else {
+      $('#guides').scrollIntoView();
+      $('#guide-search').focus({ preventScroll: true });
+    }
+    opener = null;
+    inPageGuide = false;
+  }
+  function route() {
+    const hash = location.hash;
+    const g = hash.startsWith('#guide/') && library.find((item) => hash === '#guide/' + item.id);
+    if (g) openGuide(g);
+    else shutGuide();
+  }
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest('a[href^="#guide/"]');
+    if (target && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      opener = target;
+      previousHash = location.hash;
+      inPageGuide = true;
+    }
+  });
+  function requestClose() {
+    if (inPageGuide && history.length > 1) {
+      history.back();
+      return;
+    }
+    history.replaceState(null, '', previousHash || '#guides');
+    route();
+  }
+  $('#dialog-close').addEventListener('click', requestClose);
+  dialog.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    requestClose();
+  });
+  dialog.addEventListener('click', (e) => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+      requestClose();
+  });
+  window.addEventListener('hashchange', route);
+  window.addEventListener('mymio-motion', () => {
+    stopLab();
+    pauseGuide();
+  });
+
+  // On the organisation's Pages domain, link to the owning GitHub account.
+  const owner = location.hostname.match(/^([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)\.github\.io$/i);
+  if (owner) {
+    const a = $('#github-org');
+    a.href = 'https://github.com/' + owner[1];
+    a.hidden = false;
+  }
+  const sources = $('#source-links');
+  for (const [key, url] of Object.entries(window.mymioProjects)) {
+    if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/i.test(url)) continue;
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = (key === 'mymio' ? 'Mymio' : 'Larynx') + ' on GitHub ↗';
+    sources.append(link);
+  }
+  $('#source-strip').hidden = sources.childElementCount === 0;
+  applyMotion();
+  showStep(0);
+  renderGuides();
+  route();
+})();

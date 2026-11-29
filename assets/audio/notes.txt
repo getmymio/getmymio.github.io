@@ -1,0 +1,9 @@
+Larynx-FX listening comparison
+
+The same synthesized phrase, “This is the Mymio signal check.”, appears in both files. The voice is Microsoft Hazel Desktop from Windows SpeechSynthesizer, at its default rate and volume. The comparison contains no microphone recordings.
+
+To reproduce the source, use SpeechSynthesizer.SetOutputToWaveFile and Speak with the phrase above. Convert to mono 48 kHz float PCM, multiply by 0.55 and append 180 ms of silence.
+
+dry.mp3 uses this source directly. fx.mp3 runs it through Larynx's native src/DspEngine.cpp, the same engine called by the OBS filter. Construct Engine(48000, 1) and use default Parameters with fxOnly=true, ratio1=ratio2=1, effect=1 (Classic Robot), and mix=1. Process in 256-sample blocks with a sidechain level of zero.
+
+For the comparison, apply +2.2 dB to the dry file and −0.6 dB to the processed file. Encode both with libmp3lame at 112 kb/s. Both decode to 150174 mono samples (3.13 seconds) and measure −21.0 LUFS integrated. The dry file measures −22.2 dBFS RMS and peaks at −5.4 dBTP. The Classic Robot file measures −22.3 dBFS RMS and peaks at −4.6 dBTP.

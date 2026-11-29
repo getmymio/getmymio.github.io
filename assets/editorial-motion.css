@@ -1,0 +1,44 @@
+/* The index mark belongs to the selected setting, including during reduced motion. */
+:where(.scope-modes, .lab-router, .filter-set, .guide-selectors, .desk-switches) > button {
+  position: relative;
+}
+
+:where(.scope-modes, .lab-router, .filter-set, .guide-selectors, .desk-switches) > button::before {
+  position: absolute;
+  inset-inline: 7px;
+  inset-block-end: 1px;
+  height: 2px;
+  content: '';
+  background-color: #a84127;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lab-router > button::before {
+  background-color: #e58b6b;
+}
+
+:where(.scope-modes, .lab-router, .filter-set, .guide-selectors, .desk-switches) > button[aria-pressed='true']::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on']:not([data-page-asleep]) :where(.button, .text-action, .experiment-button, .transport, .icon-btn) {
+    transition: translate 140ms ease-out, background-color 140ms linear, border-color 140ms linear;
+  }
+
+  html[data-motion='on']:not([data-page-asleep]) :where(.button, .text-action, .experiment-button, .transport, .icon-btn):not(:disabled):active {
+    translate: 0 1px;
+  }
+
+  html[data-motion='on']:not([data-page-asleep]) :where(.scope-modes, .lab-router, .filter-set, .guide-selectors, .desk-switches) > button::before {
+    transition: opacity 135ms linear;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(.scope-modes, .lab-router, .filter-set, .guide-selectors, .desk-switches) > button[aria-pressed='true']::before {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+}

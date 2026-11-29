@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en" data-motion="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf9f6" />
+    <meta
+      name="description"
+      content="Preview Mymio’s local voice cloning, donation overlays, Facecast avatar interactions, Launchpad controls, and OBS clips. Explore Larynx audio filters for OBS."
+    />
+    <title>Mymio — Local tools for streaming, voice and video</title>
+    <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./assets/editorial-motion.css" />
+    <link rel="stylesheet" href="./assets/product-experiments.css" />
+    <link rel="stylesheet" href="./assets/output-preview.css" />
+    <link rel="stylesheet" href="./assets/broadcast-story.css" />
+    <link rel="stylesheet" href="./assets/facecast-demo.css" />
+    <script defer src="./assets/first-broadcast-art.js"></script>
+    <script defer src="./assets/projects.js"></script>
+    <script defer src="./assets/mymio-guides.js"></script>
+    <script defer src="./assets/larynx-guides.js"></script>
+    <script defer src="./assets/workflow-art.js"></script>
+    <script defer src="./assets/guide-art.js"></script>
+    <script defer src="./assets/output-preview.js"></script>
+    <script defer src="./assets/product-plates.js"></script>
+    <script defer src="./site.js"></script>
+    <script defer src="./assets/editorial-motion.js"></script>
+    <script defer src="./assets/broadcast-story.js"></script>
+    <script defer src="./assets/facecast-demo.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></symbol>
+        <symbol id="ne" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" /></symbol>
+        <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></symbol>
+        <symbol id="volume" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+        <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
+        <symbol id="search" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6" />
+          <path d="m15 15 6 6" />
+        </symbol>
+        <symbol id="waveform" viewBox="0 0 24 24"><path d="M2 13h4l3-9 4 16 3-11 2 4h4" /></symbol>
+      </defs>
+    </svg>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a href="#top" class="brand" aria-label="Mymio home"
+          ><img src="./assets/mark.svg" alt="" width="32" height="32" />mymio</a
+        >
+        <nav id="nav" aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a><a href="#apps">Products</a
+          ><a href="#facecast">Facecast</a><a href="#lab">Signal lab</a><a href="#guides">Field guide</a>
+        </nav>
+        <a href="#start" class="button nav-start">Get started</a>
+        <button
+          id="menu-toggle"
+          class="icon-btn mobile-menu"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <svg class="icon"><use href="#menu" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero wrap" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow hero-kicker">
+            Mymio &amp; Larynx <span class="imprint-line" aria-hidden="true"></span> Tools for streamers
+          </div>
+          <h1 id="hero-title">Go live.<br /><span>Keep the clip.</span></h1>
+          <p>
+            Use your voice for alerts, give viewers something to play with on Facecast, and turn an OBS replay into a clip and a Short. Larynx handles microphone effects and music ducking in OBS.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#how-it-works">See how it works</a>
+            <a class="text-action" href="#apps">Explore products</a>
+          </div>
+        </div>
+        <figure class="monitor" aria-label="Illustrated output previews">
+          <div class="output-window">
+            <div class="output-toolbar">
+              <span class="output-heading"
+                ><svg class="icon" aria-hidden="true"><use href="#waveform" /></svg>Output preview</span
+              >
+              <button
+                type="button"
+                id="motion-control"
+                class="scope-switch"
+                aria-label="Pause site animations"
+                title="Pause site animations"
+              >
+                <svg class="icon"><use href="#pause" /></svg><span>Motion on</span>
+              </button>
+            </div>
+            <div
+              id="scope"
+              class="scope-area"
+              role="img"
+              aria-label="Example donation alert in OBS"
+            ></div>
+          </div>
+          <figcaption class="monitor-foot">
+            <span class="instrument-name">Destination</span>
+            <div class="scope-modes" role="group" aria-label="Preview destination">
+              <button aria-pressed="true" data-scope="voice">Live alert</button>
+              <button aria-pressed="false" data-scope="filter">Video timeline</button>
+              <button aria-pressed="false" data-scope="mix">OBS mix</button>
+            </div>
+            <span class="sr" id="scope-desc"></span>
+          </figcaption>
+        </figure>
+      </section>
+      <div class="integration-strip">
+        <div class="wrap integration-inner">
+          <span class="platform-intro">Works with</span>
+          <span class="platform obs"
+            ><svg viewBox="0 0 28 28" aria-hidden="true">
+              <circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="1.7" />
+              <g fill="currentColor">
+                <path
+                  id="blade"
+                  d="M14.8 5.7c-5.7-1-10.1 5.4-6.9 10.7-1-4.1 2.1-6.9 5.5-6.3a4.7 4.7 0 0 0 4.3-1.7 8 8 0 0 0-2.9-2.7Z"
+                />
+                <use href="#blade" transform="rotate(120 14 14)" />
+                <use href="#blade" transform="rotate(240 14 14)" />
+              </g></svg
+            >OBS Studio</span
+          >
+          <span class="platform"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 2h18v13l-6 6h-5l-3 3v-3H3V6z" fill="currentColor" />
+              <path d="M7 4h13v10l-5 5h-5l-2 2v-2H7z" fill="var(--paper)" />
+              <path d="M12 7v6m4-6v6" stroke="currentColor" stroke-width="2" /></svg
+            >Twitch</span
+          >
+          <span class="platform"
+            ><svg viewBox="0 0 26 22" aria-hidden="true">
+              <rect x="1" y="3" width="24" height="16" rx="5" fill="currentColor" />
+              <path d="m11 7 7 4-7 4z" fill="var(--paper)" /></svg
+            >YouTube</span
+          >
+          <span class="platform kick"
+            ><svg viewBox="0 0 20 22" aria-hidden="true">
+              <path
+                d="M1 2h6v6h3V5h3V2h6v6h-3v3h-3v2h3v3h3v5h-6v-3h-3v-3H7v6H1Z"
+                fill="currentColor"
+              /></svg
+            >Kick</span
+          >
+          <span class="platform"
+            ><svg
+              viewBox="0 0 26 23"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <rect x="2" y="3" width="22" height="17" rx="3" />
+              <path d="M6 8h3m2 0h3m2 0h3M6 12h3m2 0h3m2 0h3M6 16h3m2 0h3m2 0h3" /></svg
+            >Stream Deck</span
+          >
+        </div>
+      </div>
+      <section id="how-it-works" class="first-broadcast" aria-labelledby="broadcast-title">
+        <div class="wrap section">
+          <header class="section-intro">
+            <div>
+              <div class="eyebrow">How it works</div>
+              <h2 id="broadcast-title">Rehearse an alert.</h2>
+            </div>
+            <p>
+              Follow one microphone take through a private rehearsal and into your OBS scene.
+            </p>
+          </header>
+          <div class="broadcast-spread">
+            <div class="broadcast-desk">
+              <figure class="broadcast-frame" aria-label="Illustrated signal path">
+                <div class="desk-bar">
+                  <span
+                    ><svg class="icon" aria-hidden="true"><use href="#waveform" /></svg>Signal path</span
+                  ><span id="desk-location">My Voices</span>
+                </div>
+                <div class="desk-graphic" id="broadcast-art" aria-hidden="true"></div>
+                <figcaption class="desk-caption">
+                  <span id="desk-number">1 / 3</span
+                  ><span id="desk-summary"
+                    >A transcribed recording becomes a reusable voice profile.</span
+                  >
+                </figcaption>
+              </figure>
+              <div class="desk-switches" role="group" aria-label="Choose a rehearsal stage">
+                <button data-chapter="0" aria-pressed="true">Record</button
+                ><button data-chapter="1" aria-pressed="false">Rehearse</button
+                ><button data-chapter="2" aria-pressed="false">Broadcast</button>
+              </div>
+            </div>
+            <ol class="broadcast-chapters" aria-label="First broadcast steps">
+              <li
+                class="chapter"
+                data-location="My Voices"
+                data-summary="A transcribed recording becomes a reusable voice profile."
+              >
+                <div class="chapter-count" aria-hidden="true">01</div>
+                <div class="chapter-copy">
+                  <h3>Save a voice.</h3>
+                  <p>
+                    Record one clean phrase or upload a WAV. Enter the exact words and save the take as
+                    your Everyday voice.
+                  </p>
+                  <a href="#guide/voices">Open the voice guide</a>
+                </div>
+              </li>
+              <li
+                class="chapter"
+                data-location="Speech sandbox"
+                data-summary="The test message gets a voice and an overlay for private review."
+              >
+                <div class="chapter-count" aria-hidden="true">02</div>
+                <div class="chapter-copy">
+                  <h3>Test a donation.</h3>
+                  <p>
+                    Send Ari’s sample tip to the Speech sandbox. Hear the message in your saved voice and
+                    check the alert’s timing in a private overlay preview.
+                  </p>
+                  <a href="#guide/sandbox">Open the sandbox guide</a>
+                </div>
+              </li>
+              <li
+                class="chapter"
+                data-location="OBS Studio"
+                data-summary="The audience sees the approved alert and hears the spoken message."
+              >
+                <div class="chapter-count" aria-hidden="true">03</div>
+                <div class="chapter-copy">
+                  <h3>Take it on air.</h3>
+                  <p>
+                    Add the overlay’s Browser Source to OBS. When a real donation clears your queue, the
+                    message and voice play together. Optional Larynx ducking lowers the music during
+                    speech.
+                  </p>
+                  <a href="#guide/overlays">Open the OBS guide</a>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section id="apps" class="wrap section" aria-labelledby="suite-title">
+        <div class="section-intro">
+          <div>
+            <div class="eyebrow">Products</div>
+            <h2 id="suite-title">At the controls.</h2>
+          </div>
+          <p>
+            Start with the job you need to do. Live runs the broadcast, Studio edits the footage, and Larynx shapes the sound in OBS.
+          </p>
+        </div>
+        <div class="product-grid">
+          <article class="product live">
+            <div class="product-art" data-art="live" aria-hidden="true"></div>
+            <div class="product-body">
+              <div class="product-type">
+                <svg class="icon" aria-hidden="true"><use href="#waveform" /></svg>Live broadcasting
+              </div>
+              <h3>Mymio Live</h3>
+              <p>
+                Clone a voice, test persona replies, and approve donation alerts before they play. Use Launchpad to switch scenes, run actions, and control OBS from a paired device.
+              </p>
+              <div class="actions">
+                <a class="card-link" data-filter-link="Live" href="#guides">Explore Live</a>
+                <a class="card-link" href="#facecast">Try Facecast</a>
+              </div>
+            </div>
+          </article>
+          <article class="product studio">
+            <div class="product-art" data-art="studio" aria-hidden="true"></div>
+            <div class="product-body">
+              <div class="product-type">Post-production</div>
+              <h3>Mymio Studio</h3>
+              <p>
+                Open Studio from Live to find highlights in a recording or an OBS replay. Export landscape clips and vertical Shorts, or add narration and captions with a saved voice.
+              </p>
+              <a class="card-link" data-filter-link="Studio" href="#guides">Explore Studio</a>
+            </div>
+          </article>
+          <article class="product fx">
+            <div class="product-art" data-art="fx" aria-hidden="true"></div>
+            <div class="product-body">
+              <div class="product-type">OBS audio filters</div>
+              <h3>Larynx <span>by Mymio</span></h3>
+              <p>
+                Level a microphone, switch voice effects and duck music under speech inside OBS Studio. Control Larynx-FX from Launchpad or Stream Deck.
+              </p>
+              <a class="card-link" data-filter-link="Larynx" href="#guides">Explore Larynx</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="facecast" class="facecast-section" aria-labelledby="facecast-title">
+        <div class="wrap section">
+          <header class="section-intro">
+            <div>
+              <div class="eyebrow">Facecast in Mymio Live</div>
+              <h2 id="facecast-title">Give your audience a turn.</h2>
+            </div>
+            <p>
+              Use a rigged avatar in place of your camera feed. Viewers can send props or redeem outfits, and your head and hand movements decide what happens next.
+            </p>
+          </header>
+          <div id="facecast-demo"></div>
+          <div class="facecast-notes">
+            <div>
+              <h3>Play it on stream</h3>
+              <p>In Mymio Live, find <strong>Facecast viewer interactions</strong> under <strong>Streamer → Overlay &amp; OBS → Other OBS sources</strong>. Preview an effect, then enable donation tags or map a Twitch Channel Points reward.</p>
+              <a class="card-link" href="#guide/facecast">Facecast setup guide</a>
+            </div>
+            <div>
+              <h3>Dress for the bit</h3>
+              <p>Wear a trucker, maid, rockstar, business, nerd or dinosaur outfit. A viewer outfit lasts 60 seconds by default. Choose 10 seconds to 10 minutes, or wear your own outfit until you take it off.</p>
+              <a class="card-link" href="#guide/facecast-wardrobe">Wardrobe and gestures</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="lab" class="lab-section">
+        <div class="wrap section">
+          <div class="section-intro">
+            <div>
+              <div class="eyebrow">Signal lab</div>
+              <h2>Trace the signal.</h2>
+            </div>
+            <p>
+              Choose a route. Step through it to see which app receives the input and where it sends the result.
+            </p>
+          </div>
+          <div class="lab-router" role="group" aria-label="Choose a walkthrough">
+            <button data-story="donation" aria-pressed="true">Donation to overlay</button
+            ><button data-story="video" aria-pressed="false">Video to voice</button
+            ><button data-story="persona" aria-pressed="false">Persona reply</button
+            ><button data-story="clips" aria-pressed="false">OBS replay to clips</button
+            ><button data-story="studio" aria-pressed="false">Script to video</button
+            ><button data-story="launchpad" aria-pressed="false">Launchpad to FX</button>
+          </div>
+          <div class="lab-frame">
+            <div class="lab-stage">
+              <div class="lab-display-head">
+                <span><i class="indicator"></i> Workflow simulation</span
+                ><span id="lab-stage-label">Input</span>
+              </div>
+              <div id="lab-art" aria-hidden="true"></div>
+              <div class="lab-transport">
+                <button class="transport" id="lab-play">
+                  <svg class="icon"><use href="#play" /></svg><span>Play sequence</span>
+                </button>
+              </div>
+            </div>
+            <div class="lab-readout">
+              <div class="eyebrow" id="stage-counter">Step 1 of 3</div>
+              <h3 id="stage-title">Receive a donation</h3>
+              <p id="stage-detail">
+                A viewer sends a tip. Mymio receives the message and looks up the alert rules.
+              </p>
+              <a id="stage-guide" class="card-link" href="#guide/live-alerts"
+                >Read the guide <svg class="icon"><use href="#arr" /></svg
+              ></a>
+            </div>
+          </div>
+
+          <div id="step-dots" role="group" aria-label="Walkthrough stages"></div>
+        </div>
+      </section>
+      <section id="guides" class="wrap section guide-section" aria-labelledby="directory-title">
+        <div class="guide-aside">
+          <div class="eyebrow">Field guide</div>
+          <h2 id="directory-title">The task index.</h2>
+          <p>Look up a job by name or filter by app. Each guide shows the controls in the order you’ll use them.</p>
+          <div class="guide-tools">
+            <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" id="guide-search" aria-label="Search guides" placeholder="Search tasks"/></label>
+            <div class="filter-set" role="group" aria-label="Filter guides by product">
+              <button data-filter="All" aria-pressed="true">All tools</button><button data-filter="Live" aria-pressed="false">Live</button><button data-filter="Studio" aria-pressed="false">Studio</button><button data-filter="Larynx" aria-pressed="false">Larynx</button>
+            </div>
+          </div>
+        </div>
+        <div class="guide-register">
+          <div class="register-head"><span id="found" role="status"></span><span>Product</span></div>
+          <div id="guide-grid" class="guide-grid"></div>
+        </div>
+        <noscript
+          >Enable JavaScript to browse the guided steps and play the interactive demonstrations. The
+          product descriptions and setup instructions are available on this page.</noscript
+        >
+      </section>
+      <section id="start" class="start-section">
+        <div class="wrap section">
+          <div class="section-intro">
+            <div>
+              <div class="eyebrow">Getting started</div>
+              <h2>Set up your desk.</h2>
+            </div>
+            <p>
+              Start with a private recording. You can connect the stream once you like what you hear.
+            </p>
+          </div>
+          <div class="start-grid">
+            <article>
+              <h3>Open Mymio on Windows</h3>
+              <ol>
+                <li>
+                  In the Mymio source folder, right-click <code>Start Mymio.ps1</code> and choose
+                  <strong>Run with PowerShell</strong>.
+                </li>
+                <li>
+                  In <strong>Set up Mymio</strong>, check the local speech engine and OmniVoice. Choose optional tools when you need persona replies, media import or word timing.
+                </li>
+                <li>
+                  In <strong>My Voices</strong>, record or upload a clean phrase, enter the exact words
+                  and save. Open <strong>Speech sandbox</strong> for a private test.
+                </li>
+              </ol>
+              <a class="card-link" href="#guide/voices"
+                >First voice guide <svg class="icon"><use href="#arr" /></svg
+              ></a>
+            </article>
+            <article>
+              <h3>Add Larynx to OBS</h3>
+              <ol>
+                <li>
+                  With OBS closed, install the three Larynx plugin folders for
+                  <strong>OBS 33 on 64-bit Windows</strong>.
+                </li>
+                <li>
+                  Open the audio source’s <strong>Filters</strong>. Add
+                  <strong>Larynx by Mymio</strong> for dynamics and <strong>Larynx-FX</strong> for an
+                  effect.
+                </li>
+                <li>
+                  Make a short test recording. For music ducking, put <strong>Larynx-SC</strong> on the
+                  music source and select a trigger.
+                </li>
+              </ol>
+              <a class="card-link" href="#guide/larynx-install"
+                >Filter setup guide <svg class="icon"><use href="#arr" /></svg
+              ></a>
+            </article>
+          </div>
+          <p class="release-note">
+            The Larynx 0.1.0 Windows x64 filters are prototypes. The installer targets OBS 33. Test each filter on a local recording before using it on stream.
+          </p>
+          <div class="source-strip" id="source-strip" hidden>
+            <span>Open-source projects</span>
+            <div id="source-links"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-row">
+        <a href="#top" class="brand" aria-label="Mymio home"
+          ><img src="./assets/mark.svg" alt="" width="30" height="30" />mymio</a
+        ><span>Voice &amp; broadcast tools</span
+        ><a id="github-org" hidden
+          >GitHub <svg class="icon"><use href="#ne" /></svg></a
+        ><a class="back-top" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <dialog id="guide-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-top">
+        <span class="eyebrow" id="dialog-product">Field guide</span
+        ><button type="button" class="icon-btn" id="dialog-close" aria-label="Close guide">
+          <svg class="icon"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="dialog-content" id="dialog-body"></div>
+    </dialog>
+  </body>
+</html>

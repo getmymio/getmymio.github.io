@@ -1,0 +1,163 @@
+/* Each diagram has a local experiment. Keep the controls in the card's full width. */
+.product .experiment-controls {
+  grid-column: 1 / -1;
+  order: 2;
+  align-self: end;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 15px clamp(20px, 2.1vw, 34px);
+  border-top: 1px solid #ded9cf;
+  background: #faf8f3;
+}
+.product.live .experiment-controls {
+  padding-inline: clamp(24px, 3.1vw, 48px);
+  background: #2c2a27;
+  border-color: #4b4843;
+}
+.product.live {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.product.live .product-art {
+  align-self: center;
+}
+.experiment-description {
+  min-width: 0;
+  flex: 1 1 160px;
+}
+.product .experiment-heading {
+  display: block;
+  font-size: 14px;
+  font-weight: 630;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+.product .experiment-note {
+  display: block;
+  margin-top: 3px;
+  color: #5e5952;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.product.live .experiment-note {
+  color: #d0c9bd;
+}
+.experiment-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.experiment-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 10px;
+  min-height: 34px;
+  border: 1px solid #d0c9bd;
+  border-radius: 3px;
+  background: #fcfaf6;
+  color: #34322f;
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.experiment-button:hover,
+.experiment-button[aria-pressed='true'] {
+  background: #f4e6de;
+  border-color: #b17964;
+  color: #983a22;
+}
+.product.live .experiment-button {
+  color: #eee7dd;
+  border-color: #706b63;
+  background: #3b3935;
+}
+.product.live .experiment-button:hover {
+  background: #54504a;
+}
+.product.live .experiment-button:focus-visible {
+  outline-color: #e58b6b;
+}
+.experiment-button .experiment-icon {
+  width: 13px;
+  height: 13px;
+  display: block;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.product-plate text {
+  user-select: none;
+}
+@keyframes plate-delivery {
+  from {
+    transform: translateX(-42px);
+  }
+  to {
+    transform: translateX(134px);
+  }
+}
+@keyframes plate-rebuild {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(75px);
+  }
+}
+@keyframes plate-route {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] [data-plate-visible] .plate-playhead {
+    animation: plate-delivery 1.45s linear both;
+  }
+  html[data-motion='on'] [data-plate-visible] .plate-handoff {
+    stroke-dasharray: 1;
+    animation: plate-route 220ms linear both;
+  }
+  html[data-motion='on'] [data-plate-visible] .plate-cue-rebuilt {
+    animation: plate-rebuild 300ms linear both;
+  }
+  html[data-motion='on'] .experiment-button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  html[data-motion='on'] .experiment-button {
+    transition:
+      color 140ms,
+      background-color 140ms,
+      border-color 140ms;
+  }
+}
+@media (max-width: 820px) {
+  .product.live {
+    grid-template-rows: 1fr auto;
+  }
+  .product:not(.live) .experiment-controls {
+    align-self: stretch;
+  }
+  .product .experiment-controls {
+    padding: 14px 20px;
+  }
+}
+@media (max-width: 680px) {
+  .product.live {
+    grid-template-rows: auto 1fr auto;
+  }
+  .product .experiment-controls {
+    padding: 12px 14px;
+  }
+}
