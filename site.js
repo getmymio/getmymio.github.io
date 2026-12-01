@@ -487,12 +487,26 @@
     a.href = 'https://github.com/' + owner[1];
     a.hidden = false;
   }
+  const copyLarynxFolder = $('#copy-larynx-folder');
+  if (copyLarynxFolder && navigator.clipboard?.writeText) {
+    copyLarynxFolder.hidden = false;
+    copyLarynxFolder.addEventListener('click', async () => {
+      const status = $('#larynx-copy-status');
+      try {
+        await navigator.clipboard.writeText($('#larynx-folder').textContent);
+        status.textContent = 'Copied. Paste it into File Explorer’s address bar.';
+      } catch {
+        status.textContent = 'Select the path above to copy it.';
+      }
+      status.hidden = false;
+    });
+  }
   const sources = $('#source-links');
   for (const [key, url] of Object.entries(window.mymioProjects)) {
     if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/i.test(url)) continue;
     const link = document.createElement('a');
     link.href = url;
-    link.textContent = (key === 'mymio' ? 'Mymio' : 'Larynx') + ' on GitHub ↗';
+    link.textContent = (key === 'mymio' ? 'Mymio' : 'Larynx') + ' on GitHub';
     sources.append(link);
   }
   $('#source-strip').hidden = sources.childElementCount === 0;

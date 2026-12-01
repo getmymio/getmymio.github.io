@@ -1,4 +1,5 @@
 /_site/
 /node_modules/
+/production/
 /.DS_Store
 Thumbs.db

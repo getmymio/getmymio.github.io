@@ -1,5 +1,4 @@
-// Add the public repository URLs here when the projects are published.
 window.mymioProjects = {
-  mymio: '',
-  larynx: '',
+  mymio: 'https://github.com/getmymio/mymio-app',
+  larynx: 'https://github.com/getmymio/Larynx',
 };

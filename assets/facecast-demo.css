@@ -122,6 +122,17 @@
 .fc-cleared-mess { animation: fc-clear-mess 540ms ease-out both; }
 .fc-signal { stroke-dasharray: 160; animation: fc-signal 410ms ease-out both; }
 .fc-stamp { animation: fc-receive 220ms ease-out both; }
+.fc-snow-drift { animation: fc-drift 7s linear infinite; }
+.fc-snow-shot { animation: fc-snow-shot 630ms cubic-bezier(.29,.18,.6,.99) both; }
+
+@keyframes fc-drift { to { translate: 0 340px; } }
+@keyframes fc-snow-shot {
+  from { translate: -227px 96px; opacity: 0; }
+  15% { opacity: 1; }
+  55% { translate: -108px -19px; }
+  83% { opacity: 1; }
+  to { translate: 0 0; opacity: 0; }
+}
 
 @keyframes fc-throw {
   0% { translate: -132px 57px; }

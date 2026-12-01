@@ -9,6 +9,7 @@
     water: ['Try a sip or a spill', 'Automatic mode lifts the bottle. In tracked-hand mode, pinch it and guide it toward your mouth. A missed pour leaves droplets for about 12 seconds.'],
     wardrobe: ['Wear an outfit', 'Choose one yourself or let a viewer redeem it. The timer is 60 seconds by default and adjustable from 10 seconds to 10 minutes.'],
     cleanup: ['Clean the stage', 'Tomatoes stay for 1 minute and wheelchairs for 3. The maid’s wipe can clear tomatoes early and dry the avatar while the wheelchair stays intact.'],
+    winter: ['Try the Christmas pack', 'Turn on snowfall or launch a six-snowball barrage. In Mymio Live, snowfall can sit over your avatar or run as a separate OBS Browser Source.'],
   };
 
   const outfits = {
@@ -45,17 +46,21 @@
       chest: '<path fill="#4e6256" stroke="#a5b29a" d="M-88 100-36 84h72l52 16 35 61v39h-246v-39z"/><path fill="#a2a98a" stroke="#d2c9a3" d="M-52 137q15-29 52-29t52 29v63H-52z"/><path d="M-52 151h104m-104 19h104m-104 19h104" fill="none" stroke="#738271"/>',
       head: '<path fill="#4e6256" stroke="#bcc5ab" d="M-70 49q-22-31-14-74 8-59 70-67 41-9 73 20 29 11 40 37l-13 13H58q9 52-15 77l-8-20q15-24 8-59l-91 0q-8 37 10 64l-7 16z"/><path d="m58-24 6 13 7-13 8 9 7-9" fill="#e9dfc6" stroke="#bcb095"/><circle cx="66" cy="-41" r="3" fill="#282e2b"/><circle cx="82" cy="-38" r="2" fill="#282e2b"/>',
     },
+    winter: {
+      chest: '<path fill="#713f38" stroke="#b27d68" d="M-87 101-38 85h76l49 16 36 59v40h-246v-40z"/><path fill="#ded0b7" stroke="#b29b81" d="m-57 93 17-9q40 22 80 0l17 9-21 18v14l-28 11v64h-16v-64l-28-11v-14z"/><path d="m-97 161 28-17m166 17-28-17" stroke="#a26e5d"/>',
+      head: '<path d="M-65-48q0-54 39-62 30-6 58 22 18 18 47 12-3 22-20 26l-125 10z" fill="#a65848" stroke="#dc9981"/><path d="M-70-55q63-14 132 0l-2 17q-67-10-131 2z" fill="#e6d7be" stroke="#ab8d73"/><circle cx="79" cy="-73" r="10" fill="#e6d7be" stroke="#ab8d73"/>',
+    },
   };
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const motionOff = () => reduce.matches || document.documentElement.dataset.motion === 'off';
-  const state = {mode:'catch',phase:'idle',water:'tracked',outfit:'trucker',source:'viewer',worn:null,manual:null,acted:false,cleaned:false,status:''};
+  const state = {mode:'catch',phase:'idle',water:'tracked',outfit:'trucker',source:'viewer',worn:null,manual:null,acted:false,cleaned:false,snow:false,status:''};
   let pending = 0;
 
   mount.innerHTML = `
     <div class="fc-bench">
       <div class="fc-tabs" role="tablist" aria-label="Facecast walkthrough">
-        ${Object.entries({catch:'Beach ball',water:'Water',wardrobe:'Wardrobe',cleanup:'Cleanup'}).map(([key,label],index)=>`<button type="button" id="fc-tab-${key}" role="tab" data-mode="${key}" aria-controls="fc-panel" aria-selected="${!index}" tabindex="${index?-1:0}">${label}</button>`).join('')}
+        ${Object.entries({catch:'Beach ball',water:'Water',wardrobe:'Wardrobe',cleanup:'Cleanup',winter:'Christmas pack'}).map(([key,label],index)=>`<button type="button" id="fc-tab-${key}" role="tab" data-mode="${key}" aria-controls="fc-panel" aria-selected="${!index}" tabindex="${index?-1:0}">${label}</button>`).join('')}
       </div>
       <div class="fc-panel" id="fc-panel" role="tabpanel" aria-labelledby="fc-tab-catch">
         <div class="fc-stage" aria-hidden="true"></div>
@@ -103,6 +108,9 @@
   const palm = '<g class="fc-palm"><path d="M-9 38 7 12l-9-16q-4-8 3-10 2-1 6 4l6 6 2-24q0-5 4-5t4 5L24-9l7-24q1-5 5-4 3 1 2 6l-3 25 9-17q3-4 6-2t0 7L42 0l8-7q4-3 7 0 2 3-2 8L38 20 26 46z" fill="#af8a76" stroke="#e5c4ac"/><path d="m9 14 17 8m-22 4 27 15" fill="none" stroke="#785b4f"/></g>';
   const bottle = '<g class="fc-bottle"><path d="M-13-42h25v14l10 13v49q0 8-7 8h-31q-7 0-7-8v-49l10-13z" fill="#597077" stroke="#b5c8c6"/><path d="M-22 6h44v27q0 7-7 7h-30q-7 0-7-7z" fill="#87a9ab"/><path d="M-16-43h31v-10h-31zM-14 18h28" stroke="#b5c8c6" fill="none"/></g>';
   const towel = '<g class="fc-wipe"><path d="M-36-28-24-34l81 2-7 57-81-3z" fill="#dbceba" stroke="#f4dfca"/><path d="m-25-19 72 2m-73 33 70 1m-64-24 66 1" stroke="#ad9c89" fill="none"/></g>';
+  const flurry = Array.from({length:26},(_,i)=>`<circle cx="${(i*137+39)%650}" cy="${(i*83+27)%340}" r="${1.5+i%3}" opacity="${.45+i%4*.14}"/>`).join('');
+  const snowfall = `<g class="fc-snow-drift" fill="#e4e4dc">${flurry}<g transform="translate(0 -340)">${flurry}</g></g>`;
+  const barrage = Array.from({length:6},(_,i)=>`<g transform="translate(${255+i*19} ${138+i%3*15})"><g class="fc-snow-shot" style="animation-delay:${i*72}ms"><circle r="12" fill="#e5e7df" stroke="#a6b1ac" stroke-width="2"/><path d="M-6-3q4-5 8-4" fill="none" stroke="#fff7e7" stroke-width="2"/></g></g>`).join('');
 
   function draw() {
     const {mode,phase,worn,acted,cleaned} = state;
@@ -132,17 +140,20 @@
       if (acted) animation = actionArt[worn.id];
     } else if (mode==='cleanup' && cleaned) {
       animation = `<g transform="translate(164 252)">${towel}</g>`;
+    } else if (mode==='winter') {
+      animation = (state.snow?snowfall:'')+(phase==='barrage'?barrage:'');
     }
-    const modeLabel = mode==='catch'?'THROW PATH':mode==='water'?'BOTTLE PATH':mode==='wardrobe'?'OUTFIT PREVIEW':'STAGE PROPS';
+    const modeLabel = mode==='catch'?'THROW PATH':mode==='water'?'BOTTLE PATH':mode==='wardrobe'?'OUTFIT PREVIEW':mode==='winter'?'WINTER EFFECTS':'STAGE PROPS';
     const readout = mode==='catch'?(phase==='caught'?'Caught':phase==='bounce'?'Missed safely':phase==='ready'?'Catch window':'Ready to throw'):
       mode==='water'?(phase==='spill'?'Splash detected':phase==='sip'?'Sip complete':state.water==='tracked'?'Tracked hand':'Automatic hand'):
-      mode==='wardrobe'?(worn?(worn.source==='viewer'?'Viewer redemption':'Streamer selected'):'Awaiting outfit'):(cleaned?'Chair stays in place':'Tomato and water ready to wipe');
+      mode==='wardrobe'?(worn?(worn.source==='viewer'?'Viewer redemption':'Streamer selected'):'Awaiting outfit'):
+      mode==='winter'?(state.snow?'Snowfall on':'Snowfall off'):(cleaned?'Chair stays in place':'Tomato and water ready to wipe');
     stage.innerHTML = `<svg viewBox="0 0 650 408" xmlns="http://www.w3.org/2000/svg">
       <rect width="650" height="408" fill="#242321"/>
       <path d="M21 82h608m-608 87h608m-608 87h608m-514-208v288m105-288v288m105-288v288m105-288v288m105-288v288" stroke="#383633" fill="none"/>
       <path d="M23 64V44h20m564 0h20v20M23 312v20h20m564 0h20v-20" stroke="#77716a" fill="none"/>
       <path d="M52 332h546" stroke="#686059"/>
-      ${avatar(mode==='cleanup' && cleaned?'maid':worn?.id,expression)}
+      ${avatar(mode==='winter'?'winter':mode==='cleanup' && cleaned?'maid':worn?.id,expression)}
       ${messy ? (cleaned?`<g class="fc-cleared-mess">${tomato}${droplets}</g>`:tomato+droplets) : ''}
       ${messy ? chair : ''}
       ${animation}
@@ -172,6 +183,9 @@
         button('wear',source==='viewer'?'Simulate redemption':'Wear outfit')+
         (worn?`<p class="fc-gesture">${outfits[worn.id][2]}</p>`+button('gesture',outfits[worn.id][1],true)+
           button('remove',worn.source==='viewer'?'Fast-forward expiry':'Take off outfit',true):'');
+    } else if (mode==='winter') {
+      actions.innerHTML = button('toggle-snow',state.snow?'Stop snowfall':'Start snowfall')+
+        button('snowball-barrage','Launch snowball barrage',true);
     } else {
       actions.innerHTML = cleaned?button('reset-stage','Reset the stage',true):button('wipe','Wipe in the maid outfit');
     }
@@ -182,7 +196,7 @@
   function useMode(mode) {
     if (mode===state.mode) return;
     clearTimeout(pending);
-    Object.assign(state,{mode,phase:'idle',worn:null,manual:null,acted:false,cleaned:false,status:''});
+    Object.assign(state,{mode,phase:'idle',worn:null,manual:null,acted:false,cleaned:false,snow:false,status:''});
     panel.setAttribute('aria-labelledby',`fc-tab-${mode}`);
     for (const tab of tabs) {
       const selected = tab.dataset.mode===mode;
@@ -239,6 +253,8 @@
       },
       wipe:()=>{state.cleaned=true;state.status='The maid wiped away tomato and water. The wheelchair stays in place.';return 'reset-stage';},
       'reset-stage':()=>{state.cleaned=false;state.status='Tomato and water restored for the demonstration.';return 'wipe';},
+      'toggle-snow':()=>{state.snow=!state.snow;state.phase='idle';state.status=state.snow?'Snowfall is on.':'Snowfall is off.';return 'toggle-snow';},
+      'snowball-barrage':()=>{state.phase='barrage';state.status='Six snowballs launched. In Live, a barrage can score one hit.';return 'snowball-barrage';},
     };
     if (Object.hasOwn(handlers,action)) render(handlers[action]());
   }

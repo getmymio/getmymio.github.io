@@ -100,7 +100,7 @@ window.mymioGuides = [
       {
         title: 'Connect your stream',
         detail:
-          'Open Streamer → Connections and connect your tip provider. Use a private donation test to rehearse the alert.',
+          'Open Streamer → Connections and connect your tip provider. Ko-fi, Buy Me a Coffee and Fourthwall use a public HTTPS relay. Rehearse the alert with a private donation test.',
       },
       {
         title: 'Set the rules',
@@ -114,7 +114,7 @@ window.mymioGuides = [
       },
     ],
     features: [
-      'StreamElements and Streamlabs connections',
+      'StreamElements, Streamlabs, Ko-fi, Buy Me a Coffee and Fourthwall connections',
       'Text repair, emote reading and streaming pronunciation rules',
       'Message filters and reviewable alerts',
       'Default and amount-based voice and appearance routing',
@@ -163,24 +163,27 @@ window.mymioGuides = [
       {
         title: 'Make it yours',
         detail:
-          'Open Streamer → Overlay & OBS → Other OBS sources → Mymio Facecast avatar camera. Pick a preset, build a character or upload PNG layers.',
+          'Open Streamer → Facecast and select Open Facecast. Choose a preset, build a character or upload PNG layers. Find Tauren, Orc, Troll, Gnome and Undead in Fantasy adventurers.',
       },
       {
         title: 'Set up tracking',
         detail:
-          'Start the camera to track your head and expressions. Enable Track hands for gestures and to move your pet. In Output, copy the OBS Browser Source URL or open Capture view for window capture.',
+          'Start the camera to track your head and expressions. Enable Track hands for gestures and to move your pet. Choose Output → Use in OBS, then copy the avatar URL into an OBS Browser Source.',
       },
       {
         title: 'Rehearse a viewer effect',
         detail:
-          'Open Interactions and play a preview. Try catching a beach ball, dodging a throw or spilling water. In Viewer inputs, assign donation tags or Twitch Channel Points rewards.',
+          'Open Interactions and play a private preview. In Viewer inputs, enable donation tags or map Twitch Channel Points rewards. Open Facecast game and scoreboard in Streamer → Facecast to track landed throws or viewer levels.',
       },
     ],
     features: [
       'Modular avatar creator, presets and custom PNG layers',
+      'Fantasy adventurers with mix-and-match class armour and weapons',
       'Face and hand tracking, plus a microphone-only mode',
       'Companion pets you can move with your hands',
       'Transparent, solid and green-screen output options',
+      'Snow-only OBS source, festive wardrobe and Christmas After Dark pranks',
+      'Separate OBS scoreboard for landed throws and viewer levels',
       'Throws, visible damage, shields, notes and celebration effects',
       'Catch by button or tracked hand, with optional tracked bottle pickup',
       'Tomato residue for one minute, wheelchairs for three minutes and water droplets after spills',
