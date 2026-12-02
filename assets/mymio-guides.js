@@ -156,24 +156,24 @@ window.mymioGuides = [
   },
   {
     id: 'facecast',
-    title: 'Go on camera as an avatar',
+    title: 'Set up Facecast in OBS',
     summary:
-      'Use Facecast as an animated camera feed in OBS. Create a character, add a pet and let viewers trigger reactions.',
+      'Open Streamer → Facecast in Mymio Live. Choose Avatar studio to go on stream as a character or Camera effects to play viewer effects over your webcam.',
     steps: [
       {
-        title: 'Make it yours',
+        title: 'Go on stream as an avatar',
         detail:
-          'Open Streamer → Facecast and select Open Facecast. Choose a preset, build a character or upload PNG layers. Find Tauren, Orc, Troll, Gnome and Undead in Fantasy adventurers.',
+          'Select Open avatar studio and choose or build a character. Start your camera or microphone in Tracking. In Output, select Use in OBS and then Copy avatar URL. Paste it into a 1280 × 720 OBS Browser Source.',
       },
       {
-        title: 'Set up tracking',
+        title: 'Add effects over your webcam',
         detail:
-          'Start the camera to track your head and expressions. Enable Track hands for gestures and to move your pet. Choose Output → Use in OBS, then copy the avatar URL into an OBS Browser Source.',
+          'Select Open camera effects and use Play preview to try an effect privately. In OBS output, select Copy effects URL and paste it into a 1280 × 720 OBS Browser Source above your camera. Start the camera in Tracking to duck and enable Track hands to catch props.',
       },
       {
-        title: 'Rehearse a viewer effect',
+        title: 'Let viewers join in',
         detail:
-          'Open Interactions and play a private preview. In Viewer inputs, enable donation tags or map Twitch Channel Points rewards. Open Facecast game and scoreboard in Streamer → Facecast to track landed throws or viewer levels.',
+          'Open Interactions → Viewer inputs to enable donation tags or map Twitch Channel Points rewards. Keep Facecast open while you stream. Open Facecast game and scoreboard in Streamer → Facecast to track landed throws or viewer levels.',
       },
     ],
     features: [
@@ -198,7 +198,7 @@ window.mymioGuides = [
       {
         title: 'Choose an outfit',
         detail:
-          'In Facecast → Interactions → Wardrobe, choose and wear an outfit. It stays on until you take it off. Use the preview list to try an outfit briefly.',
+          'In Facecast, open Avatar studio and go to Interactions → Wardrobe. Choose and wear an outfit until you take it off, or use the preview list to try one briefly.',
       },
       {
         title: 'Give viewers a turn',
