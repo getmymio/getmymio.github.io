@@ -159,6 +159,11 @@ button {
 .back-top:hover {
   color: var(--accent);
 }
+.header-row nav a[aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
 .button,
 .text-action {
   min-height: 45px;
@@ -408,7 +413,6 @@ h2 {
 .product-grid {
   display: grid;
   grid-template-columns: 1.17fr 1fr;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 1px;
   padding: 1px;
   background: var(--hair);
@@ -487,7 +491,6 @@ h2 {
   margin-top: 16px;
 }
 .product.live {
-  grid-row: span 2;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   align-items: start;
@@ -1018,8 +1021,7 @@ html[data-motion='off'] *::before {
     padding: 0;
   }
   .product-grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
+    grid-template-columns: 1fr;
   }
   .product.live {
     grid-column: 1/-1;
@@ -1060,6 +1062,136 @@ html[data-motion='off'] *::before {
   .platform svg {
     width: 18px;
     height: 18px;
+  }
+}
+
+.page-title {
+  font-size: clamp(40px, 5vw, 75px);
+  line-height: 1.03;
+  margin: 0;
+}
+.page-support {
+  max-width: 39ch;
+  color: var(--muted);
+}
+.page-support > .card-link,
+.addon-install .card-link {
+  color: var(--accent);
+  margin-top: 9px;
+}
+.page-support .scope-switch,
+.guide-tools .scope-switch {
+  margin-left: 0;
+  padding-left: 0;
+}
+.demo-controls {
+  display: flex;
+  margin: -12px 0 8px;
+}
+.facecast-section .section-intro .card-link {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.addon-page {
+  padding-block: clamp(46px, 6vw, 90px) clamp(48px, 5vw, 76px);
+}
+.addon-intro {
+  margin-bottom: clamp(22px, 4vw, 52px);
+}
+.addon-list {
+  border-block: 1px solid var(--hair);
+}
+.addon-entry {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) minmax(190px, 0.39fr);
+  gap: clamp(16px, 3vw, 44px);
+  align-items: center;
+  padding: clamp(19px, 2.04vw, 31px) 12px;
+  scroll-margin-top: 26px;
+}
+.addon-entry + .addon-entry {
+  border-top: 1px solid var(--hair);
+}
+.addon-entry:target {
+  background: var(--accent-quiet);
+}
+.addon-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  aspect-ratio: 1;
+  background: #f2ece4;
+  border: 1px solid var(--hair);
+  border-radius: 4px;
+  color: var(--accent);
+}
+.addon-icon svg {
+  width: 39px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.55;
+}
+.addon-copy .eyebrow {
+  font-size: 12px;
+}
+.addon-copy h2,
+.addon-install h2 {
+  font-size: clamp(25px, 2.5vw, 35px);
+  letter-spacing: -0.04em;
+  margin: 4px 0;
+}
+.addon-copy > p:not(.eyebrow),
+.addon-install p {
+  max-width: 61ch;
+  color: var(--muted);
+}
+.addon-actions {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+.addon-actions a:first-child {
+  color: var(--accent);
+}
+.addon-install {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 22px 40px;
+  margin-top: clamp(24px, 3.5vw, 42px);
+  padding: clamp(20px, 3vw, 35px);
+  background: #f2eee7;
+  border: 1px solid var(--hair);
+}
+.addon-install ol {
+  margin: 0;
+  padding-left: 1.3em;
+  align-self: center;
+}
+.addon-install li + li {
+  margin-top: 5px;
+}
+@media (max-width: 680px) {
+  .page-support {
+    margin-top: 12px;
+  }
+  .addon-entry {
+    grid-template-columns: 42px minmax(0, 1fr);
+    padding-inline: 4px;
+    align-items: start;
+  }
+  .addon-icon {
+    width: 42px;
+    margin-top: 5px;
+  }
+  .addon-icon svg {
+    width: 27px;
+  }
+  .addon-actions {
+    grid-column: 2;
+  }
+  .addon-install {
+    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 680px) {

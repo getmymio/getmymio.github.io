@@ -1,0 +1,70 @@
+      <section id="start" class="start-section" aria-labelledby="download-title">
+        <div class="wrap section">
+          <div class="section-intro">
+            <div>
+              <h1 id="download-title" class="page-title">Download and install.</h1>
+            </div>
+            <p>
+              Set up Mymio Live or install the Larynx audio filters for OBS. Find optional Mymio features in <a class="install-inline" href="./addons/">Add-ons</a>.
+            </p>
+          </div>
+          <div class="start-grid">
+            <article id="download-mymio" aria-labelledby="download-mymio-title">
+              <h3 id="download-mymio-title">Mymio</h3>
+              <p class="install-platform">Windows x64 and macOS · v0.2.2 source preview</p>
+              <div class="actions install-links">
+                <a class="button primary" href="https://github.com/getmymio/mymio-app/archive/refs/tags/v0.2.2.zip">Download Mymio ZIP</a>
+                <a class="card-link" href="https://github.com/getmymio/mymio-app/releases">Mymio releases</a>
+              </div>
+              <p class="install-note">On GitHub, open the release and choose <strong>Source code (zip)</strong> under <strong>Assets</strong>.</p>
+              <details class="install-platform-steps" open>
+                <summary>Install on Windows</summary>
+                <ol>
+                  <li>In Downloads, right-click the Mymio ZIP and open <strong>Properties</strong>. If you see <strong>Unblock</strong>, tick it and choose <strong>Apply</strong>.</li>
+                  <li>Right-click the ZIP again and select <strong>Extract All</strong>. Open the new folder and double-click <code>setup.bat</code>.</li>
+                  <li>In Mymio Setup, keep <strong>Install OmniVoice and its multilingual voice model</strong> checked if you want speech or voice cloning. Leave the advanced settings at their defaults and click <strong>Install and open Mymio</strong>. Allow about 15 GB of free space for speech setup.</li>
+                  <li>In <strong>My Voices</strong>, record or upload a short, clear clip and enter the exact words. Try it privately in <strong>Speech sandbox</strong> before using it on stream.</li>
+                </ol>
+                <p class="install-note">To reopen Mymio later, right-click <code>Start Mymio.ps1</code> in the same folder and choose <strong>Run with PowerShell</strong>.</p>
+              </details>
+              <details class="install-platform-steps">
+                <summary>Install on a Mac</summary>
+                <ol>
+                  <li>Double-click the downloaded ZIP in Finder. Open the extracted folder and double-click <code>setup.command</code>.</li>
+                  <li>If the Python installer opens, finish it and open <code>setup.command</code> again.</li>
+                  <li>On an Apple silicon Mac, select OmniVoice if you want speech. On an Intel Mac, choose the workspace-only setup. Click <strong>Install and open Mymio</strong>.</li>
+                </ol>
+              </details>
+              <a class="card-link install-guide" href="./guides/#guide/voices">First voice guide</a>
+            </article>
+            <article id="download-larynx" aria-labelledby="download-larynx-title">
+              <h3 id="download-larynx-title">Larynx</h3>
+              <p class="install-platform">OBS 33 on 64-bit Windows · v0.1.0 filter preview</p>
+              <div class="actions install-links">
+                <a class="button primary" href="https://github.com/getmymio/Larynx/releases/download/v0.1.0/Larynx-0.1.0-windows-x64.rar">Download Larynx for Windows</a>
+                <a class="card-link" href="https://github.com/getmymio/Larynx/releases">Larynx releases</a>
+              </div>
+              <p class="install-note">On GitHub, choose <strong>Larynx-0.1.0-windows-x64.rar</strong> under <strong>Assets</strong>. If you need OBS, start with the <a class="install-inline" href="https://obsproject.com/download">official OBS Studio download</a>.</p>
+              <ol>
+                <li>Close OBS. Right-click the downloaded RAR and choose <strong>Extract All</strong>. If Windows doesn’t offer RAR extraction, use <a class="install-inline" href="https://www.7-zip.org/download.html">7-Zip</a>.</li>
+                <li>
+                  Paste the path below into File Explorer’s address bar and press Enter. If it doesn’t open, go to <code>%PROGRAMDATA%</code>. Create <code>obs-studio</code> if needed, then create <code>plugins</code> inside it.
+                  <div class="install-path">
+                    <code id="larynx-folder">%PROGRAMDATA%\obs-studio\plugins</code>
+                    <button type="button" id="copy-larynx-folder" class="install-copy" hidden>Copy path</button>
+                  </div>
+                  <span id="larynx-copy-status" class="install-note" role="status" hidden></span>
+                </li>
+                <li>Open the <code>plugins</code> folder from the extracted download. Copy its three folders <code>larynx-by-mymio</code>, <code>larynx-fx</code>, and <code>larynx-sc</code> into the OBS plugins folder. Keep the files inside those folders.</li>
+                <li>Reopen OBS. Right-click your microphone source, choose <strong>Filters</strong>, and select <strong>+</strong> under <strong>Audio/Video Filters</strong>. Start with <strong>Larynx by Mymio</strong> and make a short test recording.</li>
+              </ol>
+              <p class="install-note">Add <strong>Larynx-FX</strong> for voice effects. For music ducking, put <strong>Larynx-SC</strong> on the music source and select the microphone as its trigger.</p>
+              <a class="card-link install-guide" href="./guides/#guide/larynx-install">OBS filter guide</a>
+            </article>
+          </div>
+          <div class="source-strip" id="source-strip" hidden>
+            <span>Open-source projects</span>
+            <div id="source-links"></div>
+          </div>
+        </div>
+      </section>

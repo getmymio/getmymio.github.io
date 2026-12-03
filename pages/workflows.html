@@ -1,0 +1,129 @@
+      <section id="how-it-works" class="first-broadcast" aria-labelledby="broadcast-title">
+        <div class="wrap section">
+          <header class="section-intro">
+            <div>
+              <div class="eyebrow">How it works</div>
+              <h1 id="broadcast-title" class="page-title">Rehearse an alert.</h1>
+            </div>
+            <div class="page-support"><p>Follow one microphone take through a private rehearsal and into your OBS scene.</p><button type="button" id="motion-control" class="scope-switch" aria-label="Pause site animations"><svg class="icon"><use href="#pause" /></svg><span>Motion on</span></button></div>
+          </header>
+          <div class="broadcast-spread">
+            <div class="broadcast-desk">
+              <figure class="broadcast-frame" aria-label="Illustrated signal path">
+                <div class="desk-bar">
+                  <span
+                    ><svg class="icon" aria-hidden="true"><use href="#waveform" /></svg>Signal path</span
+                  ><span id="desk-location">My Voices</span>
+                </div>
+                <div class="desk-graphic" id="broadcast-art" aria-hidden="true"></div>
+                <figcaption class="desk-caption">
+                  <span id="desk-number">1 / 3</span
+                  ><span id="desk-summary"
+                    >A transcribed recording becomes a reusable voice profile.</span
+                  >
+                </figcaption>
+              </figure>
+              <div class="desk-switches" role="group" aria-label="Choose a rehearsal stage">
+                <button data-chapter="0" aria-pressed="true">Record</button
+                ><button data-chapter="1" aria-pressed="false">Rehearse</button
+                ><button data-chapter="2" aria-pressed="false">Broadcast</button>
+              </div>
+            </div>
+            <ol class="broadcast-chapters" aria-label="First broadcast steps">
+              <li
+                class="chapter"
+                data-location="My Voices"
+                data-summary="A transcribed recording becomes a reusable voice profile."
+              >
+                <div class="chapter-count" aria-hidden="true">01</div>
+                <div class="chapter-copy">
+                  <h3>Save a voice.</h3>
+                  <p>
+                    Record one clean phrase or upload a WAV. Enter the exact words and save the take as
+                    your Everyday voice.
+                  </p>
+                  <a href="./guides/#guide/voices">Open the voice guide</a>
+                </div>
+              </li>
+              <li
+                class="chapter"
+                data-location="Speech sandbox"
+                data-summary="The test message gets a voice and an overlay for private review."
+              >
+                <div class="chapter-count" aria-hidden="true">02</div>
+                <div class="chapter-copy">
+                  <h3>Test a donation.</h3>
+                  <p>
+                    Send Ari’s sample tip to the Speech sandbox. Hear the message in your saved voice and
+                    check the alert’s timing in a private overlay preview.
+                  </p>
+                  <a href="./guides/#guide/sandbox">Open the sandbox guide</a>
+                </div>
+              </li>
+              <li
+                class="chapter"
+                data-location="OBS Studio"
+                data-summary="The audience sees the approved alert and hears the spoken message."
+              >
+                <div class="chapter-count" aria-hidden="true">03</div>
+                <div class="chapter-copy">
+                  <h3>Take it on air.</h3>
+                  <p>
+                    Add the overlay’s Browser Source to OBS. When a real donation clears your queue, the
+                    message and voice play together. Optional Larynx ducking lowers the music during
+                    speech.
+                  </p>
+                  <a href="./guides/#guide/overlays">Open the OBS guide</a>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section id="lab" class="lab-section">
+        <div class="wrap section">
+          <div class="section-intro">
+            <div>
+              <div class="eyebrow">Signal lab</div>
+              <h2>Trace the signal.</h2>
+            </div>
+            <p>
+              Choose a route. Step through it to see which app receives the input and where it sends the result.
+            </p>
+          </div>
+          <div class="lab-router" role="group" aria-label="Choose a walkthrough">
+            <button data-story="donation" aria-pressed="true">Donation to overlay</button
+            ><button data-story="video" aria-pressed="false">Video to voice</button
+            ><button data-story="persona" aria-pressed="false">Persona reply</button
+            ><button data-story="clips" aria-pressed="false">OBS replay to clips</button
+            ><button data-story="studio" aria-pressed="false">Script to video</button
+            ><button data-story="launchpad" aria-pressed="false">Launchpad to FX</button>
+          </div>
+          <div class="lab-frame">
+            <div class="lab-stage">
+              <div class="lab-display-head">
+                <span><i class="indicator"></i> Workflow simulation</span
+                ><span id="lab-stage-label">Input</span>
+              </div>
+              <div id="lab-art" aria-hidden="true"></div>
+              <div class="lab-transport">
+                <button class="transport" id="lab-play">
+                  <svg class="icon"><use href="#play" /></svg><span>Play sequence</span>
+                </button>
+              </div>
+            </div>
+            <div class="lab-readout">
+              <div class="eyebrow" id="stage-counter">Step 1 of 3</div>
+              <h3 id="stage-title">Receive a donation</h3>
+              <p id="stage-detail">
+                A viewer sends a tip. Mymio receives the message and looks up the alert rules.
+              </p>
+              <a id="stage-guide" class="card-link" href="./guides/#guide/live-alerts"
+                >Read the guide <svg class="icon"><use href="#arr" /></svg
+              ></a>
+            </div>
+          </div>
+
+          <div id="step-dots" role="group" aria-label="Walkthrough stages"></div>
+        </div>
+      </section>

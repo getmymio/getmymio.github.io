@@ -4,10 +4,14 @@ import path from 'node:path';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { project, publicFiles } from '../scripts/public-files.mjs';
+import { pageNames } from '../scripts/pages.mjs';
 
 const output = path.join(project, '_site');
 const read = (filename) => readFile(path.join(output, filename), 'utf8');
-const html = await read('index.html');
+const documents = new Map(await Promise.all(
+  ['index.html', ...pageNames.map((name) => name + '/index.html')].map(async (file) => [file, await read(file)]),
+));
+const downloadPage = documents.get('downloads/index.html');
 const references = (markup) =>
   Array.from(markup.matchAll(/\b(?:href|src)\s*=\s*(["'])(.*?)\1/g), (match) => match[2]);
 
@@ -24,27 +28,30 @@ function localResource(base, owner, reference) {
   const url = new URL(reference, new URL(owner, base));
   if (url.origin !== base.origin) return null;
   assert.ok(url.pathname.startsWith(base.pathname), `${owner}: ${reference} escapes ${base.pathname}`);
-  return decodeURIComponent(url.pathname.slice(base.pathname.length));
+  const filename = decodeURIComponent(url.pathname.slice(base.pathname.length));
+  return !filename || filename.endsWith('/') ? filename + 'index.html' : filename;
 }
 
 test('the Pages build includes public resources and excludes local production files', async () => {
   const published = await readdir(output);
-  assert.deepEqual(published.sort(), ['.nojekyll', ...publicFiles].sort());
+  assert.deepEqual(published.sort(), ['.nojekyll', ...publicFiles, ...pageNames].sort());
   for (const local of ['.github', 'node_modules', 'production', 'scripts', 'tests']) {
     assert.ok(!published.includes(local), `Local folder was published: ${local}`);
   }
 
   for (const pathname of ['/', '/project/']) {
     const base = new URL(pathname, 'https://example.test');
-    for (const reference of references(html)) {
-      const filename = localResource(base, 'index.html', reference);
-      if (!filename) continue;
-      await assertPublicFile(filename);
-      if (!filename.endsWith('.css')) continue;
-      const css = await read(filename);
-      for (const [, asset] of css.matchAll(/url\(\s*["']?([^"'\s)]+)["']?\s*\)/g)) {
-        const stylesheetAsset = localResource(base, filename, asset);
-        if (stylesheetAsset) await assertPublicFile(stylesheetAsset);
+    for (const [owner, html] of documents) {
+      for (const reference of references(html)) {
+        const filename = localResource(base, owner, reference);
+        if (!filename) continue;
+        await assertPublicFile(filename);
+        if (!filename.endsWith('.css')) continue;
+        const css = await read(filename);
+        for (const [, asset] of css.matchAll(/url\(\s*["']?([^"'\s)]+)["']?\s*\)/g)) {
+          const stylesheetAsset = localResource(base, filename, asset);
+          if (stylesheetAsset) await assertPublicFile(stylesheetAsset);
+        }
       }
     }
   }
@@ -55,7 +62,7 @@ test('the Pages build includes public resources and excludes local production fi
 
 function downloadCard(product) {
   const id = `download-${product}`;
-  const card = html.match(new RegExp(`<article\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)</article>`))?.[1];
+  const card = downloadPage.match(new RegExp(`<article\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)</article>`))?.[1];
   assert.ok(card, `Missing ${product} download card`);
   const summary = card.match(/<p class="install-platform">([^<]+)<\/p>/)?.[1];
   assert.ok(summary, `Missing ${product} platform summary`);
@@ -88,7 +95,7 @@ test('each download matches the advertised version and includes its installer in
   assert.ok(larynx.card.includes('%PROGRAMDATA%\\obs-studio\\plugins'));
 });
 
-test('navigation and install guide links resolve in the released Facecast page', async () => {
+test('local fragments and deep links reach the right published page', async () => {
   const context = { window: {} };
   for (const file of ['assets/mymio-guides.js', 'assets/larynx-guides.js']) {
     runInNewContext(await read(file), context, { filename: file });
@@ -100,14 +107,38 @@ test('navigation and install guide links resolve in the released Facecast page',
     assert.equal(guide.steps.length, 3, `The guide player needs three steps: ${guide.id}`);
   }
 
-  const pageIds = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), (match) => match[1]));
-  for (const reference of references(html).filter((link) => link.startsWith('#'))) {
-    const available = reference.startsWith('#guide/')
-      ? guideIds.has(reference.slice('#guide/'.length))
-      : pageIds.has(reference.slice(1));
-    assert.ok(available, `Unresolved page link: ${reference}`);
+  const base = new URL('https://example.test/project/');
+  const ids = new Map([...documents].map(([owner, page]) => [
+    owner, new Set(Array.from(page.matchAll(/\bid="([^"]+)"/g), (match) => match[1])),
+  ]));
+  for (const [owner, page] of documents) {
+    for (const reference of references(page)) {
+      const url = new URL(reference, new URL(owner, base));
+      if (url.origin !== base.origin || !url.hash) continue;
+      const destination = reference.startsWith('#') ? owner : localResource(base, owner, reference);
+      const available = url.hash.startsWith('#guide/')
+        ? destination === 'guides/index.html' && guideIds.has(url.hash.slice('#guide/'.length))
+        : ids.get(destination)?.has(url.hash.slice(1));
+      assert.ok(available, owner + ': unresolved page link ' + reference);
+    }
   }
-  assert.ok(pageIds.has('facecast-demo'), 'The Facecast demo needs a mount element');
-  assert.ok(references(html).includes('./assets/facecast-demo.js'));
-  assert.ok(references(html).includes('./assets/facecast-demo.css'));
+  const facecast = documents.get('facecast/index.html');
+  assert.ok(ids.get('facecast/index.html').has('facecast-demo'), 'The Facecast demo needs a mount element');
+  assert.ok(references(facecast).includes('../assets/facecast-demo.js'));
+  assert.ok(references(facecast).includes('../assets/facecast-demo.css'));
+});
+
+test('the compact homepage links to all public entry pages and the add-on catalog names each repository', () => {
+  const home = documents.get('index.html');
+  assert.doesNotMatch(home, /\bid="(?:broadcast-art|facecast-demo|guide-grid|download-mymio|lab-art)"/);
+  for (const page of ['addons', 'workflows', 'guides', 'downloads']) {
+    assert.ok(references(home).includes('./' + page + '/'), 'Missing home link to ' + page);
+  }
+  const addons = documents.get('addons/index.html');
+  for (const addon of ['facecast-v1', 'facecast-v2', 'launchpad', 'studio']) {
+    const card = addons.match(new RegExp('<article\\b[^>]*\\bid="' + addon + '"[^>]*>([\\s\\S]*?)</article>'))?.[1];
+    assert.ok(card, 'Missing add-on card for ' + addon);
+    assert.ok(references(card).includes('https://github.com/getmymio/mymio-' + addon));
+  }
+  assert.match(addons, /Open <strong>Extensions<\/strong> in the Mymio app or launcher/);
 });

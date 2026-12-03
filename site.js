@@ -3,6 +3,27 @@
   const $ = (s, parent = document) => parent.querySelector(s);
   const all = (s, parent = document) => Array.from(parent.querySelectorAll(s));
   const icon = (name) => '<svg class="icon" aria-hidden="true"><use href="#' + name + '"/></svg>';
+  const home = new URL($('.brand').href);
+  if (document.documentElement.dataset.page === 'home') {
+    const relocateBookmark = () => {
+      const { hash } = location;
+      const destinations = {
+        '#how-it-works': 'workflows', '#lab': 'workflows',
+        '#facecast': 'facecast', '#facecast-demo': 'facecast',
+        '#guides': 'guides', '#start': 'downloads',
+        '#download-mymio': 'downloads', '#download-larynx': 'downloads',
+      };
+      const page = hash.startsWith('#guide/') ? 'guides' : destinations[hash];
+      if (!page) return false;
+      const url = new URL(page + '/', home);
+      url.hash = hash;
+      location.replace(url);
+      return true;
+    };
+    if (relocateBookmark()) return;
+    window.addEventListener('hashchange', relocateBookmark);
+  }
+
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let motionChoice;
   try {
@@ -12,18 +33,20 @@
     const on = !reduced.matches && motionChoice !== 'off';
     document.documentElement.dataset.motion = on ? 'on' : 'off';
     const button = $('#motion-control');
-    button.disabled = reduced.matches;
-    button.innerHTML = icon(on ? 'pause' : 'play') + '<span>Motion ' + (on ? 'on' : 'off') + '</span>';
-    button.setAttribute(
-      'aria-label',
-      reduced.matches
-        ? 'Motion is off in your device settings'
-        : (on ? 'Pause' : 'Resume') + ' site animations',
-    );
-    button.title = button.getAttribute('aria-label');
+    if (button) {
+      button.disabled = reduced.matches;
+      button.innerHTML = icon(on ? 'pause' : 'play') + '<span>Motion ' + (on ? 'on' : 'off') + '</span>';
+      button.setAttribute(
+        'aria-label',
+        reduced.matches
+          ? 'Motion is off in your device settings'
+          : (on ? 'Pause' : 'Resume') + ' site animations',
+      );
+      button.title = button.getAttribute('aria-label');
+    }
     window.dispatchEvent(new Event('mymio-motion'));
   }
-  $('#motion-control').addEventListener('click', () => {
+  $('#motion-control')?.addEventListener('click', () => {
     motionChoice = document.documentElement.dataset.motion === 'on' ? 'off' : 'on';
     try {
       localStorage.setItem('mymio-site-motion', motionChoice);
@@ -168,7 +191,8 @@
       ],
     },
   };
-  const stepButtons = storybook.donation.steps.map((_, n) => {
+  const stepDots = $('#step-dots');
+  const stepButtons = stepDots ? storybook.donation.steps.map((_, n) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     const number = document.createElement('span');
@@ -182,9 +206,9 @@
       stopLab();
       showStep(n);
     });
-    $('#step-dots').append(btn);
+    stepDots.append(btn);
     return btn;
-  });
+  }) : [];
   let story = 'donation',
     step = 0,
     labTimer = 0;
@@ -196,7 +220,7 @@
     $('#stage-title').textContent = info[0];
     $('#stage-detail').textContent = info[1];
     $('#lab-stage-label').textContent = info[2];
-    $('#stage-guide').href = '#guide/' + data.guide;
+    $('#stage-guide').href = new URL('guides/#guide/' + data.guide, home);
     stepButtons.forEach((b, i) => {
       b.querySelector('.route-name').textContent = data.steps[i][2];
       b.classList.toggle('route-complete', i < step);
@@ -211,6 +235,8 @@
     labButton();
   }
   function labButton() {
+    const play = $('#lab-play');
+    if (!play) return;
     const manual = document.documentElement.dataset.motion === 'off';
     const text = labTimer
       ? 'Pause sequence'
@@ -221,7 +247,7 @@
         : step === 2
           ? 'Replay sequence'
           : 'Play sequence';
-    $('#lab-play').innerHTML =
+    play.innerHTML =
       icon(labTimer ? 'pause' : manual ? 'arr' : step === 2 ? 'reset' : 'play') +
       '<span>' +
       text +
@@ -242,7 +268,7 @@
     }, 3900);
     labButton();
   }
-  $('#lab-play').addEventListener('click', () => {
+  $('#lab-play')?.addEventListener('click', () => {
     if (labTimer) stopLab();
     else if (document.documentElement.dataset.motion === 'off') showStep((step + 1) % 3);
     else playLab();
@@ -255,13 +281,16 @@
       all('[data-story]').forEach((el) => el.setAttribute('aria-pressed', String(el === b)));
     }),
   );
-  new IntersectionObserver(
-    ([entry]) => {
-      $('.lab-stage').classList.toggle('out-of-view', !entry.isIntersecting);
-      if (!entry.isIntersecting && labTimer) stopLab();
-    },
-    { rootMargin: '100px' },
-  ).observe($('.lab-frame'));
+  const labFrame = $('.lab-frame');
+  if (labFrame) {
+    new IntersectionObserver(
+      ([entry]) => {
+        $('.lab-stage').classList.toggle('out-of-view', !entry.isIntersecting);
+        if (!entry.isIntersecting && labTimer) stopLab();
+      },
+      { rootMargin: '100px' },
+    ).observe(labFrame);
+  }
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
@@ -270,18 +299,18 @@
     }
   });
 
-  const library = [...window.mymioGuides, ...window.larynxGuides];
-  const categories = (id) =>
-    id.startsWith('larynx-')
-      ? ['Larynx']
-      : id === 'studio' || id.startsWith('studio-')
-        ? ['Studio']
-        : ['voices', 'engines', 'media-import'].includes(id)
-          ? ['Live', 'Studio']
-          : ['Live'];
+  const library = [...(window.mymioGuides ?? []), ...(window.larynxGuides ?? [])];
+  const categories = (id) => {
+    if (id.startsWith('larynx-')) return ['Larynx'];
+    if (id.startsWith('studio')) return ['Studio'];
+    if (id.startsWith('facecast')) return ['Facecast', 'Live'];
+    if (id === 'launchpad') return ['Launchpad', 'Live'];
+    if (['voices', 'engines', 'media-import'].includes(id)) return ['Live', 'Studio'];
+    return ['Live'];
+  };
   const productName = (id) =>
     categories(id)
-      .map((c) => (c === 'Larynx' ? c : 'Mymio ' + c))
+      .map((c) => (c === 'Live' || c === 'Studio' ? 'Mymio ' + c : c))
       .join(' / ');
   let filter = 'All';
   function renderGuides() {
@@ -332,10 +361,7 @@
   all('[data-filter]').forEach((b) =>
     b.addEventListener('click', () => chooseFilter(b.dataset.filter, false)),
   );
-  all('[data-filter-link]').forEach((a) =>
-    a.addEventListener('click', () => chooseFilter(a.dataset.filterLink, true)),
-  );
-  $('#guide-search').addEventListener('input', renderGuides);
+  $('#guide-search')?.addEventListener('input', renderGuides);
 
   const dialog = $('#guide-dialog');
   let guide = null,
@@ -447,14 +473,6 @@
     if (g) openGuide(g);
     else shutGuide();
   }
-  document.addEventListener('click', (e) => {
-    const target = e.target.closest('a[href^="#guide/"]');
-    if (target && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-      opener = target;
-      previousHash = location.hash;
-      inPageGuide = true;
-    }
-  });
   function requestClose() {
     if (inPageGuide && history.length > 1) {
       history.back();
@@ -463,18 +481,28 @@
     history.replaceState(null, '', previousHash || '#guides');
     route();
   }
-  $('#dialog-close').addEventListener('click', requestClose);
-  dialog.addEventListener('cancel', (e) => {
-    e.preventDefault();
-    requestClose();
-  });
-  dialog.addEventListener('click', (e) => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+  if (dialog) {
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('a[href^="#guide/"]');
+      if (target && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+        opener = target;
+        previousHash = location.hash;
+        inPageGuide = true;
+      }
+    });
+    $('#dialog-close').addEventListener('click', requestClose);
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
       requestClose();
-  });
-  window.addEventListener('hashchange', route);
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        requestClose();
+    });
+    window.addEventListener('hashchange', route);
+  }
   window.addEventListener('mymio-motion', () => {
     stopLab();
     pauseGuide();
@@ -502,16 +530,22 @@
     });
   }
   const sources = $('#source-links');
-  for (const [key, url] of Object.entries(window.mymioProjects)) {
-    if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/i.test(url)) continue;
-    const link = document.createElement('a');
-    link.href = url;
-    link.textContent = (key === 'mymio' ? 'Mymio' : 'Larynx') + ' on GitHub';
-    sources.append(link);
+  if (sources) {
+    for (const [key, url] of Object.entries(window.mymioProjects)) {
+      if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/i.test(url)) continue;
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = (key === 'mymio' ? 'Mymio' : 'Larynx') + ' on GitHub';
+      sources.append(link);
+    }
+    $('#source-strip').hidden = sources.childElementCount === 0;
   }
-  $('#source-strip').hidden = sources.childElementCount === 0;
   applyMotion();
-  showStep(0);
-  renderGuides();
-  route();
+  if (labFrame) showStep(0);
+  if (dialog) {
+    const product = new URLSearchParams(location.search).get('product');
+    const selected = all('[data-filter]').find((option) => option.dataset.filter === product);
+    chooseFilter(selected?.dataset.filter ?? 'All', false);
+    route();
+  }
 })();

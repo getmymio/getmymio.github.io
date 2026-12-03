@@ -158,7 +158,7 @@ window.mymioGuides = [
     id: 'facecast',
     title: 'Set up Facecast in OBS',
     summary:
-      'Open Streamer → Facecast in Mymio Live. Choose Avatar studio to go on stream as a character or Camera effects to play viewer effects over your webcam.',
+      'Install a Facecast add-on from Extensions and open it in Mymio Live. Choose Avatar studio to stream as a character or Camera effects to add effects over your webcam.',
     steps: [
       {
         title: 'Go on stream as an avatar',
@@ -257,7 +257,7 @@ window.mymioGuides = [
     id: 'launchpad',
     title: 'Put your stream on a board',
     summary:
-      'Create button boards for the actions you use on air, from alert delivery to OBS and Larynx-FX controls.',
+      'Install Launchpad from Extensions to create button boards for alert delivery, OBS and Larynx-FX controls.',
     steps: [
       {
         title: 'Arrange your controls',
@@ -289,7 +289,7 @@ window.mymioGuides = [
     id: 'studio',
     title: 'Produce a voiceover',
     summary:
-      'Take a script through voice generation, timed captions and a local video export in Mymio Studio.',
+      'Install Mymio Studio from Extensions to take a script through voice generation, timed captions and a local video export.',
     steps: [
       {
         title: 'Write the script',

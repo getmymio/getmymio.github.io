@@ -3,6 +3,7 @@ import { realpath, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { project, publicFiles } from './public-files.mjs';
+import { pageNames, renderPage } from './pages.mjs';
 
 const root = await realpath(project);
 const port = Number(process.env.PORT ?? '4173');
@@ -35,7 +36,8 @@ const server = createServer(async (request, response) => {
       response.writeHead(405, { Allow: 'GET, HEAD' }).end();
       return;
     }
-    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    const url = new URL(request.url, 'http://localhost');
+    const pathname = decodeURIComponent(url.pathname);
     if (pathname === projectPrefix.slice(0, -1)) {
       response.writeHead(308, { Location: projectPrefix }).end();
       return;
@@ -43,6 +45,22 @@ const server = createServer(async (request, response) => {
     const relative = pathname.startsWith(projectPrefix)
       ? pathname.slice(projectPrefix.length)
       : pathname.slice(1);
+    const directory = relative.match(/^([a-z]+)(?:\/(?:index\.html)?)?$/)?.[1];
+    const page = !relative || relative === 'index.html'
+      ? 'home'
+      : pageNames.includes(directory) ? directory : null;
+    if (page) {
+      if (relative === directory) {
+        response.writeHead(308, { Location: pathname + '/' + url.search }).end();
+        return;
+      }
+      const html = await renderPage(page);
+      response.writeHead(200, {
+        'Content-Type': types['.html'],
+        'Cache-Control': 'no-store',
+      }).end(request.method === 'HEAD' ? undefined : html);
+      return;
+    }
     const filename = relative || 'index.html';
     if (!publicFiles.includes(filename) && !filename.startsWith('assets/')) {
       response.writeHead(404).end();

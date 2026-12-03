@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-motion="on">
+<html lang="en" data-motion="on" data-page="home">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#faf9f6" />
     <meta
       name="description"
-      content="Explore local voice cloning, donation overlays, Facecast avatars and viewer games, Launchpad controls, and OBS clips in Mymio. Preview Larynx audio filters for OBS."
+      content="Explore voice cloning and donation overlays in Mymio Live, optional Facecast, Launchpad and Studio add-ons, and Larynx audio filters for OBS."
     />
     <title>Mymio — Local tools for streaming, voice and video</title>
     <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
@@ -53,14 +53,16 @@
     </svg>
     <header class="site-header">
       <div class="wrap header-row">
-        <a href="#top" class="brand" aria-label="Mymio home"
+        <a href="./" class="brand" aria-label="Mymio home"
           ><img src="./assets/mark.svg" alt="" width="32" height="32" />mymio</a
         >
         <nav id="nav" aria-label="Main navigation">
-          <a href="#how-it-works">How it works</a><a href="#apps">Products</a
-          ><a href="#facecast">Facecast</a><a href="#lab">Signal lab</a><a href="#guides">Field guide</a>
+          <a href="./" data-destination="home">Live</a>
+          <a href="./workflows/" data-destination="workflows">Workflows</a>
+          <a href="./addons/" data-destination="addons">Add-ons</a>
+          <a href="./guides/" data-destination="guides">Guides</a>
         </nav>
-        <a href="#start" class="button nav-start">Downloads</a>
+        <a href="./downloads/" class="button nav-start" data-destination="downloads">Downloads</a>
         <button
           id="menu-toggle"
           class="icon-btn mobile-menu"
@@ -80,11 +82,11 @@
           </div>
           <h1 id="hero-title">Go live.<br /><span>Keep the clip.</span></h1>
           <p>
-            Use your voice for alerts, give viewers something to play with on Facecast, and turn an OBS replay into a clip and a Short. Larynx handles microphone effects and music ducking in OBS.
+            Run alerts, voice cloning and chat from Mymio Live. Add Facecast, Launchpad or Studio when you need them, and use Larynx for microphone effects in OBS.
           </p>
           <div class="actions">
-            <a class="button primary" href="#how-it-works">See how it works</a>
-            <a class="text-action" href="#apps">Explore products</a>
+            <a class="button primary" href="./downloads/">Download Mymio</a>
+            <a class="text-action" href="./workflows/">See how it works</a>
           </div>
         </div>
         <figure class="monitor" aria-label="Illustrated output previews">
@@ -172,90 +174,6 @@
           >
         </div>
       </div>
-      <section id="how-it-works" class="first-broadcast" aria-labelledby="broadcast-title">
-        <div class="wrap section">
-          <header class="section-intro">
-            <div>
-              <div class="eyebrow">How it works</div>
-              <h2 id="broadcast-title">Rehearse an alert.</h2>
-            </div>
-            <p>
-              Follow one microphone take through a private rehearsal and into your OBS scene.
-            </p>
-          </header>
-          <div class="broadcast-spread">
-            <div class="broadcast-desk">
-              <figure class="broadcast-frame" aria-label="Illustrated signal path">
-                <div class="desk-bar">
-                  <span
-                    ><svg class="icon" aria-hidden="true"><use href="#waveform" /></svg>Signal path</span
-                  ><span id="desk-location">My Voices</span>
-                </div>
-                <div class="desk-graphic" id="broadcast-art" aria-hidden="true"></div>
-                <figcaption class="desk-caption">
-                  <span id="desk-number">1 / 3</span
-                  ><span id="desk-summary"
-                    >A transcribed recording becomes a reusable voice profile.</span
-                  >
-                </figcaption>
-              </figure>
-              <div class="desk-switches" role="group" aria-label="Choose a rehearsal stage">
-                <button data-chapter="0" aria-pressed="true">Record</button
-                ><button data-chapter="1" aria-pressed="false">Rehearse</button
-                ><button data-chapter="2" aria-pressed="false">Broadcast</button>
-              </div>
-            </div>
-            <ol class="broadcast-chapters" aria-label="First broadcast steps">
-              <li
-                class="chapter"
-                data-location="My Voices"
-                data-summary="A transcribed recording becomes a reusable voice profile."
-              >
-                <div class="chapter-count" aria-hidden="true">01</div>
-                <div class="chapter-copy">
-                  <h3>Save a voice.</h3>
-                  <p>
-                    Record one clean phrase or upload a WAV. Enter the exact words and save the take as
-                    your Everyday voice.
-                  </p>
-                  <a href="#guide/voices">Open the voice guide</a>
-                </div>
-              </li>
-              <li
-                class="chapter"
-                data-location="Speech sandbox"
-                data-summary="The test message gets a voice and an overlay for private review."
-              >
-                <div class="chapter-count" aria-hidden="true">02</div>
-                <div class="chapter-copy">
-                  <h3>Test a donation.</h3>
-                  <p>
-                    Send Ari’s sample tip to the Speech sandbox. Hear the message in your saved voice and
-                    check the alert’s timing in a private overlay preview.
-                  </p>
-                  <a href="#guide/sandbox">Open the sandbox guide</a>
-                </div>
-              </li>
-              <li
-                class="chapter"
-                data-location="OBS Studio"
-                data-summary="The audience sees the approved alert and hears the spoken message."
-              >
-                <div class="chapter-count" aria-hidden="true">03</div>
-                <div class="chapter-copy">
-                  <h3>Take it on air.</h3>
-                  <p>
-                    Add the overlay’s Browser Source to OBS. When a real donation clears your queue, the
-                    message and voice play together. Optional Larynx ducking lowers the music during
-                    speech.
-                  </p>
-                  <a href="#guide/overlays">Open the OBS guide</a>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
       <section id="apps" class="wrap section" aria-labelledby="suite-title">
         <div class="section-intro">
           <div>
@@ -263,7 +181,7 @@
             <h2 id="suite-title">At the controls.</h2>
           </div>
           <p>
-            Start with the job you need to do. Live runs the broadcast, Studio edits the footage, and Larynx shapes the sound in OBS.
+            Run your stream with Mymio Live. Add microphone filters directly to OBS with Larynx.
           </p>
         </div>
         <div class="product-grid">
@@ -275,23 +193,12 @@
               </div>
               <h3>Mymio Live</h3>
               <p>
-                Clone a voice, test persona replies, and approve donation alerts before they play. Use Launchpad to switch scenes, run actions, and control OBS from a paired device.
+                Clone a voice, test persona replies, and approve donation alerts before they play. Send your alert overlay straight to OBS.
               </p>
               <div class="actions">
-                <a class="card-link" data-filter-link="Live" href="#guides">Explore Live</a>
-                <a class="card-link" href="#facecast">Try Facecast</a>
+                <a class="card-link" href="./workflows/">Explore Live</a>
+                <a class="card-link" href="./addons/">Browse add-ons</a>
               </div>
-            </div>
-          </article>
-          <article class="product studio">
-            <div class="product-art" data-art="studio" aria-hidden="true"></div>
-            <div class="product-body">
-              <div class="product-type">Post-production</div>
-              <h3>Mymio Studio</h3>
-              <p>
-                Open Studio from Live to find highlights in a recording or an OBS replay. Export landscape clips and vertical Shorts, or add narration and captions with a saved voice.
-              </p>
-              <a class="card-link" data-filter-link="Studio" href="#guides">Explore Studio</a>
             </div>
           </article>
           <article class="product fx">
@@ -300,194 +207,22 @@
               <div class="product-type">OBS audio filters</div>
               <h3>Larynx <span>by Mymio</span></h3>
               <p>
-                Level a microphone, switch voice effects and duck music under speech inside OBS Studio. Control Larynx-FX from Launchpad or Stream Deck.
+                Level a microphone, switch voice effects and duck music under speech inside OBS Studio. Control Larynx-FX from the Launchpad add-on or Stream Deck.
               </p>
-              <a class="card-link" data-filter-link="Larynx" href="#guides">Explore Larynx</a>
+              <a class="card-link" href="./guides/?product=Larynx">Explore Larynx</a>
             </div>
           </article>
-        </div>
-      </section>
-      <section id="facecast" class="facecast-section" aria-labelledby="facecast-title">
-        <div class="wrap section">
-          <header class="section-intro">
-            <div>
-              <div class="eyebrow">Facecast in Mymio Live</div>
-              <h2 id="facecast-title">Give your audience a turn.</h2>
-            </div>
-            <p>
-              Go on stream as a custom avatar or layer viewer effects over your webcam. Viewers can send props or redeem outfits, and your head and hand movements decide what happens next.
-            </p>
-          </header>
-          <div id="facecast-demo"></div>
-          <div class="facecast-notes">
-            <div>
-              <h3>Play it on stream</h3>
-              <p>Open <strong>Streamer → Facecast</strong> in Mymio Live. Choose <strong>Avatar studio</strong> to replace your webcam in OBS or <strong>Camera effects</strong> to add a transparent layer over it. Try an effect privately before enabling it for viewers.</p>
-              <a class="card-link" href="#guide/facecast">Facecast setup guide</a>
-            </div>
-            <div>
-              <h3>Dress for the bit</h3>
-              <p>Wear a trucker, maid, rockstar, business, nerd or dinosaur outfit. A viewer outfit lasts 60 seconds by default. Choose 10 seconds to 10 minutes, or wear your own outfit until you take it off.</p>
-              <a class="card-link" href="#guide/facecast-wardrobe">Wardrobe and gestures</a>
-            </div>
-            <div>
-              <h3>Build a fantasy avatar</h3>
-              <p>Start with a Tauren, Orc, Troll, Gnome or Undead preset. Mix class armour, weapons, horns and companions in the avatar creator, then save your own design.</p>
-            </div>
-            <div>
-              <h3>Make it snow</h3>
-              <p>Layer snowfall over your OBS scene or dress your avatar with elf hats, reindeer antlers and winter companions. Christmas After Dark adds eggnog splashes, snowball barrages and the Belsnickel Inspector.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="lab" class="lab-section">
-        <div class="wrap section">
-          <div class="section-intro">
-            <div>
-              <div class="eyebrow">Signal lab</div>
-              <h2>Trace the signal.</h2>
-            </div>
-            <p>
-              Choose a route. Step through it to see which app receives the input and where it sends the result.
-            </p>
-          </div>
-          <div class="lab-router" role="group" aria-label="Choose a walkthrough">
-            <button data-story="donation" aria-pressed="true">Donation to overlay</button
-            ><button data-story="video" aria-pressed="false">Video to voice</button
-            ><button data-story="persona" aria-pressed="false">Persona reply</button
-            ><button data-story="clips" aria-pressed="false">OBS replay to clips</button
-            ><button data-story="studio" aria-pressed="false">Script to video</button
-            ><button data-story="launchpad" aria-pressed="false">Launchpad to FX</button>
-          </div>
-          <div class="lab-frame">
-            <div class="lab-stage">
-              <div class="lab-display-head">
-                <span><i class="indicator"></i> Workflow simulation</span
-                ><span id="lab-stage-label">Input</span>
-              </div>
-              <div id="lab-art" aria-hidden="true"></div>
-              <div class="lab-transport">
-                <button class="transport" id="lab-play">
-                  <svg class="icon"><use href="#play" /></svg><span>Play sequence</span>
-                </button>
-              </div>
-            </div>
-            <div class="lab-readout">
-              <div class="eyebrow" id="stage-counter">Step 1 of 3</div>
-              <h3 id="stage-title">Receive a donation</h3>
-              <p id="stage-detail">
-                A viewer sends a tip. Mymio receives the message and looks up the alert rules.
-              </p>
-              <a id="stage-guide" class="card-link" href="#guide/live-alerts"
-                >Read the guide <svg class="icon"><use href="#arr" /></svg
-              ></a>
-            </div>
-          </div>
-
-          <div id="step-dots" role="group" aria-label="Walkthrough stages"></div>
-        </div>
-      </section>
-      <section id="guides" class="wrap section guide-section" aria-labelledby="directory-title">
-        <div class="guide-aside">
-          <div class="eyebrow">Field guide</div>
-          <h2 id="directory-title">The task index.</h2>
-          <p>Look up a job by name or filter by app. Each guide shows the controls in the order you’ll use them.</p>
-          <div class="guide-tools">
-            <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" id="guide-search" aria-label="Search guides" placeholder="Search tasks"/></label>
-            <div class="filter-set" role="group" aria-label="Filter guides by product">
-              <button data-filter="All" aria-pressed="true">All tools</button><button data-filter="Live" aria-pressed="false">Live</button><button data-filter="Studio" aria-pressed="false">Studio</button><button data-filter="Larynx" aria-pressed="false">Larynx</button>
-            </div>
-          </div>
-        </div>
-        <div class="guide-register">
-          <div class="register-head"><span id="found" role="status"></span><span>Product</span></div>
-          <div id="guide-grid" class="guide-grid"></div>
-        </div>
-        <noscript
-          >Enable JavaScript to browse the guided steps and play the interactive demonstrations. The
-          product descriptions and setup instructions are available on this page.</noscript
-        >
-      </section>
-      <section id="start" class="start-section" aria-labelledby="download-title">
-        <div class="wrap section">
-          <div class="section-intro">
-            <div>
-              <h2 id="download-title">Download and install.</h2>
-            </div>
-            <p>
-              Mymio includes Live and Studio. Larynx is an optional set of audio filters that runs inside OBS.
-            </p>
-          </div>
-          <div class="start-grid">
-            <article id="download-mymio" aria-labelledby="download-mymio-title">
-              <h3 id="download-mymio-title">Mymio</h3>
-              <p class="install-platform">Windows x64 and macOS · v0.2.2 source preview</p>
-              <div class="actions install-links">
-                <a class="button primary" href="https://github.com/getmymio/mymio-app/archive/refs/tags/v0.2.2.zip">Download Mymio ZIP</a>
-                <a class="card-link" href="https://github.com/getmymio/mymio-app/releases">Mymio releases</a>
-              </div>
-              <p class="install-note">On GitHub, open the release and choose <strong>Source code (zip)</strong> under <strong>Assets</strong>.</p>
-              <details class="install-platform-steps" open>
-                <summary>Install on Windows</summary>
-                <ol>
-                  <li>In Downloads, right-click the Mymio ZIP and open <strong>Properties</strong>. If you see <strong>Unblock</strong>, tick it and choose <strong>Apply</strong>.</li>
-                  <li>Right-click the ZIP again and select <strong>Extract All</strong>. Open the new folder and double-click <code>setup.bat</code>.</li>
-                  <li>In Mymio Setup, keep <strong>Install OmniVoice and its multilingual voice model</strong> checked if you want speech or voice cloning. Leave the advanced settings at their defaults and click <strong>Install and open Mymio</strong>. Allow about 15 GB of free space for speech setup.</li>
-                  <li>In <strong>My Voices</strong>, record or upload a short, clear clip and enter the exact words. Try it privately in <strong>Speech sandbox</strong> before using it on stream.</li>
-                </ol>
-                <p class="install-note">To reopen Mymio later, right-click <code>Start Mymio.ps1</code> in the same folder and choose <strong>Run with PowerShell</strong>.</p>
-              </details>
-              <details class="install-platform-steps">
-                <summary>Install on a Mac</summary>
-                <ol>
-                  <li>Double-click the downloaded ZIP in Finder. Open the extracted folder and double-click <code>setup.command</code>.</li>
-                  <li>If the Python installer opens, finish it and open <code>setup.command</code> again.</li>
-                  <li>On an Apple silicon Mac, select OmniVoice if you want speech. On an Intel Mac, choose the workspace-only setup. Click <strong>Install and open Mymio</strong>.</li>
-                </ol>
-              </details>
-              <a class="card-link install-guide" href="#guide/voices">First voice guide</a>
-            </article>
-            <article id="download-larynx" aria-labelledby="download-larynx-title">
-              <h3 id="download-larynx-title">Larynx</h3>
-              <p class="install-platform">OBS 33 on 64-bit Windows · v0.1.0 filter preview</p>
-              <div class="actions install-links">
-                <a class="button primary" href="https://github.com/getmymio/Larynx/releases/download/v0.1.0/Larynx-0.1.0-windows-x64.rar">Download Larynx for Windows</a>
-                <a class="card-link" href="https://github.com/getmymio/Larynx/releases">Larynx releases</a>
-              </div>
-              <p class="install-note">On GitHub, choose <strong>Larynx-0.1.0-windows-x64.rar</strong> under <strong>Assets</strong>. If you need OBS, start with the <a class="install-inline" href="https://obsproject.com/download">official OBS Studio download</a>.</p>
-              <ol>
-                <li>Close OBS. Right-click the downloaded RAR and choose <strong>Extract All</strong>. If Windows doesn’t offer RAR extraction, use <a class="install-inline" href="https://www.7-zip.org/download.html">7-Zip</a>.</li>
-                <li>
-                  Paste the path below into File Explorer’s address bar and press Enter. If it doesn’t open, go to <code>%PROGRAMDATA%</code>. Create <code>obs-studio</code> if needed, then create <code>plugins</code> inside it.
-                  <div class="install-path">
-                    <code id="larynx-folder">%PROGRAMDATA%\obs-studio\plugins</code>
-                    <button type="button" id="copy-larynx-folder" class="install-copy" hidden>Copy path</button>
-                  </div>
-                  <span id="larynx-copy-status" class="install-note" role="status" hidden></span>
-                </li>
-                <li>Open the <code>plugins</code> folder from the extracted download. Copy its three folders <code>larynx-by-mymio</code>, <code>larynx-fx</code>, and <code>larynx-sc</code> into the OBS plugins folder. Keep the files inside those folders.</li>
-                <li>Reopen OBS. Right-click your microphone source, choose <strong>Filters</strong>, and select <strong>+</strong> under <strong>Audio/Video Filters</strong>. Start with <strong>Larynx by Mymio</strong> and make a short test recording.</li>
-              </ol>
-              <p class="install-note">Add <strong>Larynx-FX</strong> for voice effects. For music ducking, put <strong>Larynx-SC</strong> on the music source and select the microphone as its trigger.</p>
-              <a class="card-link install-guide" href="#guide/larynx-install">OBS filter guide</a>
-            </article>
-          </div>
-          <div class="source-strip" id="source-strip" hidden>
-            <span>Open-source projects</span>
-            <div id="source-links"></div>
-          </div>
         </div>
       </section>
     </main>
     <footer>
       <div class="wrap footer-row">
-        <a href="#top" class="brand" aria-label="Mymio home"
+        <a href="./" class="brand" aria-label="Mymio home"
           ><img src="./assets/mark.svg" alt="" width="30" height="30" />mymio</a
         ><span>Voice &amp; broadcast tools</span
         ><a id="github-org" hidden
           >GitHub <svg class="icon"><use href="#ne" /></svg></a
-        ><a class="back-top" href="#top">Back to top ↑</a>
+        ><a class="back-top" href="#main">Back to top ↑</a>
       </div>
     </footer>
     <dialog id="guide-dialog" aria-labelledby="dialog-title">
