@@ -1,0 +1,74 @@
+      <article class="wrap addon-doc" aria-labelledby="addon-doc-title">
+        <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Facecast V1</span></nav>
+        <header class="addon-doc-intro">
+          <h1 class="page-title" id="addon-doc-title">Facecast V1</h1>
+          <p>Build a lightweight on-stream avatar, or leave your camera on screen and let viewers send effects over it.</p>
+        </header>
+        <div class="addon-doc-grid">
+          <aside class="addon-doc-aside" aria-label="Requirements and links">
+            <h2>What you need</h2>
+            <ul>
+              <li>Mymio with Facecast V1 built in or installed, running on your streaming computer.</li>
+              <li>A webcam for face and gesture tracking, or a microphone for speech-reactive movement.</li>
+              <li>OBS Studio for a live browser source. You can preview privately in Facecast.</li>
+            </ul>
+            <nav aria-label="On this page">
+              <ul>
+                <li><a href="#install">Install Facecast V1</a></li>
+                <li><a href="#first-use">Put an avatar in OBS</a></li>
+                <li><a href="#camera-effects">Add camera effects</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+              </ul>
+            </nav>
+            <h2>More resources</h2>
+            <ul>
+              <li><a href="./facecast/">Try viewer effects in your browser</a></li>
+              <li><a href="./guides/#guide/facecast">Watch the Facecast OBS guide</a></li>
+              <li><a href="./guides/#guide/facecast-wardrobe">Set up viewer-redeemed outfits</a></li>
+              <li><a href="https://github.com/getmymio/mymio-facecast-v1">Facecast V1 on GitHub</a></li>
+              <li><a href="https://github.com/getmymio/mymio-facecast-v1/releases/latest">Latest Facecast V1 release</a></li>
+            </ul>
+          </aside>
+          <div class="addon-doc-body">
+            <section id="install">
+              <h2>Install Facecast V1</h2>
+              <p>Facecast V1 comes with the public v0.2.2 preview. In that build, go to <strong>Streamer → Facecast</strong> and choose <strong>Open avatar studio</strong> or <strong>Open camera effects</strong>.</p>
+              <ol>
+                <li>In a compatible Mymio build, open <strong>Add-ons</strong> or <strong>Settings → Extensions</strong> and find <strong>Facecast V1</strong>.</li>
+                <li>Choose <strong>Install</strong> if it appears under <strong>Available to install</strong>. If it is under <strong>Your add-ons</strong> and ready, choose <strong>Open</strong>.</li>
+                <li>Choose <strong>Open</strong> once the install finishes. You can also open Facecast V1 from its new sidebar shortcut.</li>
+              </ol>
+              <p><a href="./addons/#install-addons">See the shared installation and update instructions</a>.</p>
+            </section>
+            <section id="first-use">
+              <h2>Put an avatar in OBS</h2>
+              <ol>
+                <li>Open <strong>Avatar studio</strong>. Pick an avatar from the library or select <strong>Create avatar</strong> to choose its features.</li>
+                <li>In <strong>Tracking</strong>, select <strong>Face tracking</strong> and start your camera, or choose <strong>Microphone only</strong> and start your microphone. Allow the browser permission and check the preview.</li>
+                <li>Open <strong>Output</strong> and choose <strong>Use in OBS</strong>, then <strong>Copy avatar URL</strong>. In OBS, add a <strong>Browser</strong> source, leave <strong>Local file</strong> unchecked and paste the URL. Set the source to 1280 × 720 to start.</li>
+                <li>Keep the tracking tab open while you stream. After changing your avatar or appearance, choose <strong>Use in OBS</strong> again to publish those changes to the source.</li>
+              </ol>
+              <p>Use <strong>Customize selected</strong> to adjust a preset. In <strong>Companion</strong>, choose a pet and preview its position before publishing your avatar.</p>
+            </section>
+            <section id="camera-effects">
+              <h2>Add effects over your camera</h2>
+              <ol>
+                <li>Switch to <strong>Camera effects</strong>. Use <strong>Play preview</strong> to test an effect inside Facecast.</li>
+                <li>In <strong>OBS output</strong>, select <strong>Copy effects URL</strong>. Add a second <strong>Browser</strong> source in OBS and place it above your camera. Use the guide mark to line up your head.</li>
+                <li>Start camera tracking for ducking or turn on <strong>Track hands</strong> for catching. Use <strong>Interactions</strong> and <strong>Viewer inputs</strong> to configure donation tags or map Twitch Channel Points rewards.</li>
+              </ol>
+            </section>
+            <section id="troubleshooting">
+              <h2>Fix common problems</h2>
+              <dl>
+                <dt>The avatar in OBS is still the old one</dt>
+                <dd>Publish the current avatar with <strong>Use in OBS</strong>. If OBS still shows the previous appearance, open the source properties and select <strong>Refresh cache of current page</strong>.</dd>
+                <dt>Facecast cannot open the same camera as OBS</dt>
+                <dd>In OBS, set the Virtual Camera output type to <strong>Source</strong> and select your webcam. Start Virtual Camera, refresh the camera list in Facecast and choose <strong>OBS Virtual Camera</strong>.</dd>
+                <dt>The browser source shows your avatar but it does not move</dt>
+                <dd>Check that tracking is active in Facecast and keep that tab open. If motion pauses in a background tab, keep the window visible and try again.</dd>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </article>

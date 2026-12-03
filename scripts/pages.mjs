@@ -13,7 +13,37 @@ const pages = {
   },
   addons: {
     title: 'Add-ons',
-    description: 'Explore four optional Mymio extensions for avatars, broadcast controls, and video editing.',
+    description: 'Install and use Facecast V1, Facecast V2, Launchpad, Studio, Trivioza, and Akustia in Mymio.',
+    assets: [],
+  },
+  'addons/facecast-v1': {
+    title: 'Facecast V1 setup guide',
+    description: 'Set up a tracked avatar or interactive camera effects in OBS with Facecast V1.',
+    assets: [],
+  },
+  'addons/facecast-v2': {
+    title: 'Facecast V2 setup guide',
+    description: 'Set up Facecast V2 tracking, design an illustrated avatar, and publish it to OBS.',
+    assets: [],
+  },
+  'addons/launchpad': {
+    title: 'Launchpad setup guide',
+    description: 'Build a streaming control board, connect OBS, and pair a phone or tablet with Launchpad.',
+    assets: [],
+  },
+  'addons/studio': {
+    title: 'Studio setup guide',
+    description: 'Edit recordings, save OBS replays, caption clips, and add voiceovers with Mymio Studio.',
+    assets: [],
+  },
+  'addons/trivioza': {
+    title: 'Trivioza setup guide',
+    description: 'Set up a Twitch chat quiz, practice a round, and add the Trivioza game show to OBS.',
+    assets: [],
+  },
+  'addons/akustia': {
+    title: 'Akustia setup guide',
+    description: 'Set up local music and vocal models, generate a song, and replace vocals with Akustia.',
     assets: [],
   },
   facecast: {
@@ -47,13 +77,13 @@ export async function renderPage(name) {
       .replace(/<title>[^<]*<\/title>/, '<title>' + page.title + ' | Mymio</title>')
       .replace(/name="description"\s+content="[^"]*"/, 'name="description" content="' + page.description + '"')
       .replace(/(<main id="main">)\s*[\s\S]*?(    <\/main>)/, (_, start, end) => start + '\n' + content + end)
-      .replace(/((?:href|src)=")\.\//g, '$1../');
+      .replace(/((?:href|src)=")\.\//g, '$1' + '../'.repeat(name.split('/').length));
   }
 
   if (name !== 'guides') {
     markup = markup.replace(/^    <dialog\b[\s\S]*?^    <\/dialog>\r?\n/m, '');
   }
-  if (name === 'facecast') {
+  if (name === 'facecast' || name.startsWith('addons/')) {
     markup = markup.replace('data-destination="addons"', 'data-destination="addons" aria-current="location"');
   } else {
     markup = markup.replace('data-destination="' + name + '"', 'data-destination="' + name + '" aria-current="page"');

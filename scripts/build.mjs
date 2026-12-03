@@ -35,7 +35,7 @@ for (const file of publicFiles.filter((name) => name !== 'index.html')) {
 await writeFile(path.join(destination, 'index.html'), await renderPage('home'));
 for (const page of pageNames) {
   const directory = path.join(destination, page);
-  await mkdir(directory);
+  await mkdir(directory, { recursive: true });
   await writeFile(path.join(directory, 'index.html'), await renderPage(page));
 }
 await writeFile(path.join(destination, '.nojekyll'), '');

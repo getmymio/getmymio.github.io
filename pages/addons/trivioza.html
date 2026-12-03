@@ -1,0 +1,75 @@
+<article class="wrap addon-doc" aria-labelledby="addon-doc-title">
+  <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Trivioza</span></nav>
+  <header class="addon-doc-intro">
+    <h1 class="page-title" id="addon-doc-title">Trivioza</h1>
+    <p>Host a quiz for your Twitch chat with an OBS scoreboard. Choose from seven game formats and five broadcast looks, then host each round yourself or let a timer run the show.</p>
+  </header>
+  <div class="addon-doc-grid">
+    <aside class="addon-doc-aside" aria-label="Requirements and links">
+      <h2>What you need</h2>
+      <ul>
+        <li>A Trivioza-compatible build of Mymio</li>
+        <li>A connected Twitch channel for viewer answers</li>
+        <li>OBS Studio for the on-stream quiz</li>
+      </ul>
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#install">Install and connect Twitch</a></li>
+          <li><a href="#first-use">Run a practice round</a></li>
+          <li><a href="#obs">Add the quiz to OBS</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </nav>
+      <p><a href="https://github.com/getmymio/mymio-trivioza#readme">Trivioza on GitHub</a> · <a href="https://github.com/getmymio/mymio-trivioza/releases/latest">Latest release</a></p>
+    </aside>
+    <div class="addon-doc-body">
+      <section id="install">
+        <h2>Install and connect Twitch</h2>
+        <p>If your Mymio build already lists Trivioza, use that installation. Otherwise, download the <a href="https://github.com/getmymio/mymio-trivioza/releases/latest/download/mymio-trivioza-host.zip">Trivioza-compatible Mymio bundle</a>. The <a href="./addons/akustia/#install">Akustia bundle</a> also supports Trivioza if you want both tools.</p>
+        <ol>
+          <li>For the compatibility bundle, quit any running Mymio instance first. Extract the ZIP into a new folder and open <code>setup.bat</code> on Windows or <code>setup.command</code> on macOS.</li>
+          <li>Open <strong>Add-ons</strong> in Mymio, or <strong>Settings → Extensions</strong> in the compatibility bundle. Select <strong>Install</strong> for Trivioza, then choose <strong>Open</strong>. Quit and reopen Mymio if it shows <strong>Restart required</strong>.</li>
+          <li>To accept viewer answers, connect your Twitch channel under <strong>Streamer → Connections</strong>. In Trivioza, confirm the channel in the <strong>Twitch chat</strong> panel. You can practice locally before connecting Twitch or setting up OBS.</li>
+        </ol>
+        <p>See the <a href="./addons/#install-addons">general add-on installation guide</a> if you are new to Mymio.</p>
+      </section>
+      <section id="first-use">
+        <h2>Run a practice round</h2>
+        <ol>
+          <li>In <strong>Show settings</strong>, choose <strong>Prize Ladder</strong> for a first multiple-choice round. Set <strong>Question language</strong>, <strong>Difficulty</strong>, a <strong>Broadcast style</strong> and an <strong>Answer timer</strong>. Leave <strong>Host mode</strong> on <strong>Guided</strong> and choose <strong>Save settings</strong>.</li>
+          <li>In <strong>Host controls</strong>, choose <strong>Start show</strong> and then <strong>Open chat</strong>. Expand <strong>Test a chat answer</strong>, enter an option letter such as <code>A</code>, and choose <strong>Send test answer</strong> before the timer closes.</li>
+          <li>Choose <strong>Lock answers</strong> if the timer is still running, then <strong>Reveal answer</strong> and <strong>Show scoreboard</strong>. Use <strong>Stop show</strong> to end the practice match and start a new match for viewers.</li>
+        </ol>
+        <p>In <strong>Autopilot</strong>, Trivioza opens chat, reveals answers and advances on a timer. Available question languages are English, Polish, German, French, Italian, Swedish and Spanish. The question bank and scores are stored locally.</p>
+        <details>
+          <summary>Game formats and how to answer</summary>
+          <dl>
+            <dt>Prize Ladder</dt><dd>Viewers type A–D or 1–4 to select a multiple-choice answer.</dd>
+            <dt>Low Score</dt><dd>Viewers try to name a valid answer few other people would think of.</dd>
+            <dt>Price Check</dt><dd>Viewers type a price. The closest guess that stays at or below the reference price wins.</dd>
+            <dt>Clue Board</dt><dd>The host selects an unused tile. Viewers type an answer once chat opens.</dd>
+            <dt>Missing Words</dt><dd>Viewers try to fill in the missing entries.</dd>
+            <dt>Survey Board</dt><dd>Viewers try to uncover answers on the survey board.</dd>
+            <dt>Emoji Decode</dt><dd>Viewers type what the emoji clue represents.</dd>
+          </dl>
+        </details>
+      </section>
+      <section id="obs">
+        <h2>Add the quiz to OBS</h2>
+        <ol>
+          <li>In Trivioza’s <strong>OBS Browser Source</strong> panel, select 1280 × 720 or 1920 × 1080 and choose <strong>Copy URL</strong>. Enable <strong>Stage sound</strong> if you want the show cues.</li>
+          <li>In OBS, add a <strong>Browser Source</strong> to your scene. Paste the copied URL into <strong>URL</strong> and set the source width and height to the resolution selected in Trivioza.</li>
+          <li>Start a practice show to preview the scene before broadcasting. Keep Mymio running while OBS uses the source. The overlay is transparent while the show is stopped.</li>
+        </ol>
+      </section>
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <ul>
+          <li><strong>Trivioza is missing from the catalog.</strong> Start Mymio from the folder containing the compatibility bundle, then check <strong>Settings → Extensions</strong> there.</li>
+          <li><strong>A viewer’s answer was ignored.</strong> Confirm that the correct Twitch channel is connected, the answer window is still open, and the viewer is entering their first eligible guess for that round. The expected answer format depends on the game.</li>
+          <li><strong>Price Check has no market refresh.</strong> Select a market and product categories under <strong>Show settings</strong>. The round uses saved reference prices. <strong>Refresh market data</strong> is optional, and an offline catalog is available.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</article>

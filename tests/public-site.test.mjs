@@ -34,7 +34,8 @@ function localResource(base, owner, reference) {
 
 test('the Pages build includes public resources and excludes local production files', async () => {
   const published = await readdir(output);
-  assert.deepEqual(published.sort(), ['.nojekyll', ...publicFiles, ...pageNames].sort());
+  const pageDirectories = new Set(pageNames.map((name) => name.split('/')[0]));
+  assert.deepEqual(published.sort(), ['.nojekyll', ...publicFiles, ...pageDirectories].sort());
   for (const local of ['.github', 'node_modules', 'production', 'scripts', 'tests']) {
     assert.ok(!published.includes(local), `Local folder was published: ${local}`);
   }
@@ -128,17 +129,31 @@ test('local fragments and deep links reach the right published page', async () =
   assert.ok(references(facecast).includes('../assets/facecast-demo.css'));
 });
 
-test('the compact homepage links to all public entry pages and the add-on catalog names each repository', () => {
+test('the homepage links to all public entry pages and the add-on catalog links to every setup guide', () => {
   const home = documents.get('index.html');
   assert.doesNotMatch(home, /\bid="(?:broadcast-art|facecast-demo|guide-grid|download-mymio|lab-art)"/);
   for (const page of ['addons', 'workflows', 'guides', 'downloads']) {
     assert.ok(references(home).includes('./' + page + '/'), 'Missing home link to ' + page);
   }
   const addons = documents.get('addons/index.html');
-  for (const addon of ['facecast-v1', 'facecast-v2', 'launchpad', 'studio']) {
+  for (const addon of ['facecast-v1', 'facecast-v2', 'launchpad', 'studio', 'trivioza', 'akustia']) {
     const card = addons.match(new RegExp('<article\\b[^>]*\\bid="' + addon + '"[^>]*>([\\s\\S]*?)</article>'))?.[1];
     assert.ok(card, 'Missing add-on card for ' + addon);
-    assert.ok(references(card).includes('https://github.com/getmymio/mymio-' + addon));
+    const guidePath = 'addons/' + addon + '/';
+    assert.ok(references(card).includes('../' + guidePath));
+    const guide = documents.get(guidePath + 'index.html');
+    assert.ok(guide, 'Missing guide page for ' + addon);
+    for (const id of ['install', 'first-use', 'troubleshooting']) {
+      assert.match(guide, new RegExp('<section id="' + id + '"'));
+    }
+    const repository = 'https://github.com/getmymio/mymio-' + addon;
+    const links = references(guide);
+    assert.ok(links.some((url) => url === repository || url === repository + '#readme'));
+    assert.ok(links.includes(repository + '/releases/latest'));
+    assert.ok(links.includes('../../addons/#install-addons'));
+    const ids = [...guide.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(ids.length, new Set(ids).size, 'Duplicate fragment in ' + guidePath);
   }
-  assert.match(addons, /Open <strong>Extensions<\/strong> in the Mymio app or launcher/);
+  assert.match(addons, /Open <strong>Add-ons<\/strong> in the Mymio sidebar/);
+  assert.match(addons, /Using the public Mymio v0\.2\.2 preview/);
 });

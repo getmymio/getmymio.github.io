@@ -1,0 +1,63 @@
+<article class="wrap addon-doc" aria-labelledby="addon-doc-title">
+  <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Akustia</span></nav>
+  <header class="addon-doc-intro">
+    <h1 class="page-title" id="addon-doc-title">Akustia</h1>
+    <p>Make music and singing on your computer. Generate a full track, create an isolated vocal, or replace the singer in a recording.</p>
+  </header>
+  <div class="addon-doc-grid">
+    <aside class="addon-doc-aside" aria-label="Requirements and links">
+      <h2>What you need</h2>
+      <ul>
+        <li>An Akustia-compatible build of Mymio</li>
+        <li>Internet access and free disk space for the initial model downloads</li>
+        <li>Audio and voice recordings you have permission to use</li>
+      </ul>
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#install">Install and set up models</a></li>
+          <li><a href="#first-use">Make your first track</a></li>
+          <li><a href="#singing">Create or replace vocals</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </nav>
+      <p><a href="https://github.com/getmymio/mymio-akustia#readme">Akustia on GitHub</a> · <a href="https://github.com/getmymio/mymio-akustia/releases/latest">Latest release</a></p>
+    </aside>
+    <div class="addon-doc-body">
+      <section id="install">
+        <h2>Install and set up models</h2>
+        <p>If your Mymio build already lists Akustia, use that installation. Otherwise, download the <a href="https://github.com/getmymio/mymio-akustia/releases/latest/download/mymio-akustia-host.zip">Akustia-compatible Mymio bundle</a>. It supports Akustia and Trivioza.</p>
+        <ol>
+          <li>For the compatibility bundle, quit any running Mymio instance first. Extract the ZIP into a new folder and open <code>setup.bat</code> on Windows or <code>setup.command</code> on macOS. Follow the bundled README. You can leave OmniVoice unselected if you only need music and vocals.</li>
+          <li>Open <strong>Add-ons</strong> in Mymio, or <strong>Settings → Extensions</strong> in the compatibility bundle. Find <strong>Akustia</strong> and select <strong>Install</strong>, then <strong>Open</strong>. Quit and reopen Mymio if it shows <strong>Restart required</strong>.</li>
+          <li>In Akustia, open <strong>Model setup</strong>. Install <strong>ACE-Step</strong> for new music or singing, <strong>Demucs</strong> for separating a vocal from a mix, and <strong>Seed-VC</strong> if you plan to use a voice from <strong>My Voices</strong>. Wait until the engines your task needs are ready.</li>
+        </ol>
+        <p>The Windows x64 setup supplies a CPU runner for ACE-Step. On macOS or Linux, generating music or singing requires a source-built ACE-Step runner. The <a href="https://github.com/getmymio/mymio-akustia#models-and-hardware">hardware guide</a> explains how to point Akustia to that runner or use Vulkan or CUDA.</p>
+        <p>Allow space for roughly 3.3 GB of ACE-Step weights, 84 MB for Demucs, and 2.5 GB for Seed-VC. Demucs and Seed-VC also install their own runtime environments. See the <a href="./addons/#install-addons">general add-on installation guide</a> for older Mymio menus.</p>
+      </section>
+      <section id="first-use">
+        <h2>Make your first track</h2>
+        <ol>
+          <li>Open <strong>Create music</strong> and choose <strong>Instrumental</strong>. In <strong>Describe your track</strong>, enter a short description such as “Warm synth chords, a steady beat and a soft bass line.”</li>
+          <li>Set <strong>Length</strong> to 10–30 seconds and choose <strong>Generate music</strong>. The first render may take longer as the model loads.</li>
+          <li>In <strong>Renders</strong>, listen to the result and download the WAV. For a sung track, choose <strong>Song with vocals</strong>, then add lyrics or let Akustia generate them from the description.</li>
+        </ol>
+        <p>New tracks can run 10–180 seconds. <strong>Singing language</strong> and <strong>Interface language</strong> each support English, Polish, German, French, Italian, Swedish and Spanish. An uploaded vocal guide keeps its existing words and timing.</p>
+      </section>
+      <section id="singing">
+        <h2>Create or replace vocals</h2>
+        <h3>Create a vocal stem</h3>
+        <p>Open <strong>Create vocals</strong>. Use <strong>Designed voice</strong> with a voice description and lyrics, or choose <strong>My Voices</strong> and select a <strong>Voice profile</strong> and <strong>Reference take</strong>. For the saved voice, Akustia can generate the sung guide or use an isolated performance you supply under <strong>Use a recorded vocal guide</strong>. The reference gives the singer its sound. The sung guide gives it the melody, words and timing.</p>
+        <h3>Replace the vocal in a song</h3>
+        <p>Open <strong>Replace vocals</strong> and upload the <strong>Original track</strong>. Select <strong>My Voices</strong> to convert the original singer, or <strong>New vocal file</strong> to use an isolated replacement. Align a replacement file to the original from 0:00, including any silence before the singer starts. Confirm permission, render, then preview the replacement vocal, backing and new mix in <strong>Renders</strong>.</p>
+      </section>
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <ul>
+          <li><strong>Akustia is missing from the catalog.</strong> Start Mymio from the folder containing the compatibility bundle. If you move to a separate installation, export and import your saved voices through <strong>My Voices</strong>.</li>
+          <li><strong>Generate is unavailable.</strong> Review the requirement message and check <strong>Model setup</strong>. When a task uses a recording or saved voice, complete the permission check. Uploaded files can be at most 10 minutes and 200 MB each.</li>
+          <li><strong>A voice conversion is slow or you can still hear the original singer.</strong> Start with a short clip. Even a short conversion can take minutes on CPU. Try a cleaner vocal guide or a different source mix if the backing retains traces of the original vocal.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</article>

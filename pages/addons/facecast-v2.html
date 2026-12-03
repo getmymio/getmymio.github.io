@@ -1,0 +1,81 @@
+      <article class="wrap addon-doc" aria-labelledby="addon-doc-title">
+        <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Facecast V2</span></nav>
+        <header class="addon-doc-intro">
+          <h1 class="page-title" id="addon-doc-title">Facecast V2</h1>
+          <p>Choose an illustrated character with matching facial expressions and hands, customize its look and bring it into OBS.</p>
+        </header>
+        <div class="addon-doc-grid">
+          <aside class="addon-doc-aside" aria-label="Requirements and links">
+            <h2>What you need</h2>
+            <ul>
+              <li>A Mymio build with the add-on manager. Facecast V2 includes its own runtime and ready-to-use artwork.</li>
+              <li>A webcam for head, face and hand tracking.</li>
+              <li>OBS Studio when you want to put the avatar or effects on stream.</li>
+            </ul>
+            <nav aria-label="On this page">
+              <ul>
+                <li><a href="#install">Install Facecast V2</a></li>
+                <li><a href="#first-use">Choose and publish a character</a></li>
+                <li><a href="#custom-art">Bring your own artwork</a></li>
+                <li><a href="#hands-and-effects">Set up hand gestures and effects</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+              </ul>
+            </nav>
+            <h2>More resources</h2>
+            <ul>
+              <li><a href="./guides/#guide/facecast">Follow the Facecast OBS guide</a></li>
+              <li><a href="./addons/facecast-v1/#camera-effects">Read the camera-effects workflow</a></li>
+              <li><a href="https://github.com/getmymio/mymio-facecast-v2">Facecast V2 on GitHub</a></li>
+              <li><a href="https://github.com/getmymio/mymio-facecast-v2/releases/latest">Latest Facecast V2 release</a></li>
+            </ul>
+          </aside>
+          <div class="addon-doc-body">
+            <section id="install">
+              <h2>Install Facecast V2</h2>
+              <p>Check that <strong>Facecast V2</strong> appears in your Mymio build’s add-on manager before downloading the V2 package. The public v0.2.2 preview includes <a href="./addons/facecast-v1/">Facecast V1</a>.</p>
+              <ol>
+                <li>In a compatible Mymio build, open <strong>Add-ons</strong> or <strong>Settings → Extensions</strong>. Find <strong>Facecast V2</strong> and select <strong>Install</strong> if offered.</li>
+                <li>Wait for the download to finish and choose <strong>Open</strong>. If V2 is already installed, open it from <strong>Your add-ons</strong> or the sidebar.</li>
+                <li>When moving a scene from V1 to V2, copy the V2 browser source URL from V2’s <strong>Output</strong> tab.</li>
+              </ol>
+              <p><a href="./addons/#install-addons">See the shared installation and update instructions</a>.</p>
+            </section>
+            <section id="first-use">
+              <h2>Choose and publish a character</h2>
+              <ol>
+                <li>In <strong>Avatar studio</strong>, browse <strong>Characters</strong> or <strong>Art styles</strong>. Select <strong>Use bundled avatar</strong> to start with the finished character.</li>
+                <li>Choose <strong>Design an avatar</strong> to preview the appearance controls offered for your character. On builds with per-character fitting, you can tune eye position, mouth and hand size, and accessories. Select <strong>Save and use</strong> when the look is ready.</li>
+                <li>In <strong>Tracking</strong>, start the camera and allow access. Check head turns, expressions and blinking in the preview.</li>
+                <li>Choose <strong>Output</strong>, <strong>Use in OBS</strong> and <strong>Copy avatar URL</strong>. Paste the URL into an OBS <strong>Browser</strong> source at 1280 × 720. Keep Facecast open with tracking active while the source is live.</li>
+              </ol>
+            </section>
+            <section id="custom-art">
+              <h2>Bring your own artwork</h2>
+              <ol>
+                <li>In <strong>Avatar studio</strong>, choose <strong>Use PNG layers</strong>. Add matching transparent PNGs, with the body in <strong>Base</strong> and the head in <strong>Head</strong> for independent head motion.</li>
+                <li>Align the eye and mouth images with the head in the preview. Under <strong>Head pivot</strong>, place the pivot at the neck. If you add separate hand images, keep fingers pointed up and the wrists at the bottom.</li>
+                <li>Test blinking, speaking and head motion before publishing. For a saved designer project, <strong>My avatars</strong> provides <strong>Export JSON</strong> and <strong>Import JSON</strong> where available.</li>
+              </ol>
+            </section>
+            <section id="hands-and-effects">
+              <h2>Set up hand gestures and effects</h2>
+              <ol>
+                <li>Expand <strong>Head, face and hands</strong> under <strong>Tracking</strong>. Turn on <strong>Track hands</strong> and use <strong>Preview hand gestures</strong> to check finger curls, spreads and pinches.</li>
+                <li>Where available, adjust <strong>Hand size</strong> under <strong>Character look</strong> or in the character designer. Publish changes with <strong>Use in OBS</strong>.</li>
+                <li>To put viewer effects over your webcam, switch to <strong>Camera effects</strong>. Preview the effect, then copy the effects URL from <strong>OBS output</strong> to a browser source above your webcam.</li>
+              </ol>
+            </section>
+            <section id="troubleshooting">
+              <h2>Fix common problems</h2>
+              <dl>
+                <dt>Hand tracking slows down the preview</dt>
+                <dd>Choose <strong>One hand</strong> when you only need one, or try <strong>Lower load</strong> to space out tracking work.</dd>
+                <dt>OBS shows the wrong Facecast version or character</dt>
+                <dd>Copy the source URL from Facecast V2 and use it in the OBS source. Publish your current look with <strong>Use in OBS</strong> and refresh the source cache if the previous art remains.</dd>
+                <dt>The avatar moves in Facecast but stays still in OBS</dt>
+                <dd>Keep the Facecast tracking tab open and make sure the camera is running there. When OBS already uses the physical camera, choose <strong>OBS Virtual Camera</strong> in Facecast after starting the virtual camera with your webcam as its source.</dd>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </article>

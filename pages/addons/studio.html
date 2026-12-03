@@ -1,0 +1,82 @@
+      <article class="wrap addon-doc" aria-labelledby="addon-doc-title">
+        <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Studio</span></nav>
+        <header class="addon-doc-intro">
+          <h1 class="page-title" id="addon-doc-title">Mymio Studio</h1>
+          <p>Turn a recording into a clip, add timed captions or produce a voiceover from a saved Mymio voice.</p>
+        </header>
+        <div class="addon-doc-grid">
+          <aside class="addon-doc-aside" aria-label="Requirements and links">
+            <h2>What you need</h2>
+            <ul>
+              <li>Mymio with Studio built in or installed, and a local recording for your first edit.</li>
+              <li>OBS connected with Replay Buffer enabled for grabbing the last moments of a stream.</li>
+              <li>Whisper for transcript-based editing, or a saved voice and a ready Mymio speech model to generate narration.</li>
+            </ul>
+            <nav aria-label="On this page">
+              <ul>
+                <li><a href="#install">Install Studio</a></li>
+                <li><a href="#first-use">Cut and export a recording</a></li>
+                <li><a href="#obs-replays">Save a replay from OBS</a></li>
+                <li><a href="#voiceover">Make a voiceover</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+              </ul>
+            </nav>
+            <h2>More resources</h2>
+            <ul>
+              <li><a href="./guides/#guide/studio-clips">Watch the clips and Shorts guide</a></li>
+              <li><a href="./guides/#guide/studio">Watch the voiceover guide</a></li>
+              <li><a href="./guides/#guide/voices">Set up your first saved voice</a></li>
+              <li><a href="https://github.com/getmymio/mymio-studio">Studio on GitHub</a></li>
+              <li><a href="https://github.com/getmymio/mymio-studio/releases/latest">Latest Studio release</a></li>
+            </ul>
+          </aside>
+          <div class="addon-doc-body">
+            <section id="install">
+              <h2>Install Studio</h2>
+              <p>In the public v0.2.2 preview, choose <strong>Open Mymio Studio</strong> from the Mymio system tray menu.</p>
+              <ol>
+                <li>In a compatible Mymio build, open <strong>Add-ons</strong> or <strong>Settings → Extensions</strong> and find <strong>Studio</strong>.</li>
+                <li>Select <strong>Install</strong> if it is available to install, then choose <strong>Open</strong> when ready. If Studio is already in <strong>Your add-ons</strong>, open it from there or the sidebar.</li>
+                <li>Studio uses the voices already saved in <strong>My Voices</strong>. Follow the in-app speech setup if you need a model for narration.</li>
+              </ol>
+              <p><a href="./addons/#install-addons">See the shared installation and update instructions</a>.</p>
+            </section>
+            <section id="first-use">
+              <h2>Cut and export a recording</h2>
+              <ol>
+                <li>Open <strong>Video editor</strong> and import a recording. If you already saved a replay or imported a clip, choose it from <strong>Recent recordings</strong>.</li>
+                <li>Play the source, mark the range to keep and choose <strong>Add to edit</strong>. To start from suggested highlights or spoken passages, use <strong>Make an edit draft</strong> and review the suggested cuts before using them.</li>
+                <li>Choose an export format. To make both a landscape clip and a vertical Short from the same cut, choose the paired format and check both previews. Adjust the vertical picture fit so the action stays in frame.</li>
+                <li>If you analyzed the transcript, correct the captions and select <strong>Include timed subtitles (.srt)</strong> if you want a separate subtitle file. Export your video and check it locally.</li>
+              </ol>
+            </section>
+            <section id="obs-replays">
+              <h2>Save the last moments from OBS</h2>
+              <ol>
+                <li>Connect OBS in Mymio. In OBS <strong>Settings</strong> under <strong>Output</strong>, enable <strong>Replay Buffer</strong>. Start the buffer before the moment you want to keep.</li>
+                <li>After the moment, select <strong>Save replay to Studio</strong> or use a Launchpad replay button. Find the clip in <strong>Video editor</strong> under <strong>Recent recordings</strong>.</li>
+              </ol>
+              <p>For Twitch clips or Kick moments, open <strong>Stream sources</strong> and connect the supported platform first.</p>
+            </section>
+            <section id="voiceover">
+              <h2>Make a voiceover</h2>
+              <ol>
+                <li>Open <strong>Voiceover</strong>, select a saved voice and paste the script. Add the video here if you plan to render an MP4.</li>
+                <li>Run a <strong>Quick test</strong> to hear the voice, then compile the timeline. Check each caption against the generated narration.</li>
+                <li>Open <strong>Preview &amp; export</strong> to download WAV audio, SRT or WebVTT captions, or render an MP4 with the narration.</li>
+              </ol>
+            </section>
+            <section id="troubleshooting">
+              <h2>Fix common problems</h2>
+              <dl>
+                <dt>There is no replay to open</dt>
+                <dd>Check that Replay Buffer is enabled and running in OBS. Save another replay and refresh <strong>Recent recordings</strong> in Studio.</dd>
+                <dt>Studio asks for a speech model</dt>
+                <dd>Open the speech setup offered by the editor. Transcript and caption tools use Whisper. Voiceover needs a ready speech model and a saved voice.</dd>
+                <dt>A reopened voiceover draft has no video</dt>
+                <dd>Reattach the source video from <strong>Edit project</strong>. The voiceover draft keeps the script and voice settings separately from the video.</dd>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </article>

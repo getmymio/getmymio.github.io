@@ -45,7 +45,7 @@ const server = createServer(async (request, response) => {
     const relative = pathname.startsWith(projectPrefix)
       ? pathname.slice(projectPrefix.length)
       : pathname.slice(1);
-    const directory = relative.match(/^([a-z]+)(?:\/(?:index\.html)?)?$/)?.[1];
+    const directory = relative.replace(/\/(?:index\.html)?$/, '');
     const page = !relative || relative === 'index.html'
       ? 'home'
       : pageNames.includes(directory) ? directory : null;

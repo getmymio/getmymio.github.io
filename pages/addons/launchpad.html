@@ -1,0 +1,83 @@
+      <article class="wrap addon-doc" aria-labelledby="addon-doc-title">
+        <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Launchpad</span></nav>
+        <header class="addon-doc-intro">
+          <h1 class="page-title" id="addon-doc-title">Launchpad</h1>
+          <p>Put useful stream controls on a button board. Trigger alerts, switch OBS scenes, start a poll or hand queue controls to a moderator.</p>
+        </header>
+        <div class="addon-doc-grid">
+          <aside class="addon-doc-aside" aria-label="Requirements and links">
+            <h2>What you need</h2>
+            <ul>
+              <li>Mymio with Launchpad built in or installed, running on your streaming computer.</li>
+              <li>OBS connected in Mymio for OBS controls, or a supported platform connected for its poll and chat actions.</li>
+              <li>Devices on the same local network for phone or tablet pairing.</li>
+            </ul>
+            <nav aria-label="On this page">
+              <ul>
+                <li><a href="#install">Install Launchpad</a></li>
+                <li><a href="#first-use">Make your first button</a></li>
+                <li><a href="#pair">Pair a phone or tablet</a></li>
+                <li><a href="#stream-deck">Assign a Stream Deck key</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+              </ul>
+            </nav>
+            <h2>More resources</h2>
+            <ul>
+              <li><a href="./guides/#guide/launchpad">Watch the Launchpad guide</a></li>
+              <li><a href="./downloads/#download-larynx">Install Larynx for OBS audio effects</a></li>
+              <li><a href="https://github.com/getmymio/mymio-launchpad">Launchpad on GitHub</a></li>
+              <li><a href="https://github.com/getmymio/mymio-launchpad/releases/latest">Latest Launchpad release</a></li>
+              <li><a href="https://github.com/getmymio/mymio-launchpad/tree/main/tools/streamdeck">Stream Deck plugin and instructions</a></li>
+            </ul>
+          </aside>
+          <div class="addon-doc-body">
+            <section id="install">
+              <h2>Install Launchpad</h2>
+              <p>In the public v0.2.2 preview, select <strong>Launchpad</strong> in the Mymio sidebar to open the included board.</p>
+              <ol>
+                <li>In a compatible Mymio build, open <strong>Add-ons</strong> or <strong>Settings → Extensions</strong> and find <strong>Launchpad</strong>.</li>
+                <li>Choose <strong>Install</strong> if it is available to install. If it is already ready, choose <strong>Open</strong>.</li>
+                <li>After installation, the Launchpad shortcut opens the desktop board. The desktop board is where you configure buttons and paired devices.</li>
+              </ol>
+              <p><a href="./addons/#install-addons">See the shared installation and update instructions</a>.</p>
+            </section>
+            <section id="first-use">
+              <h2>Make and test your first button</h2>
+              <ol>
+                <li>Open <strong>Board</strong> and choose <strong>Edit board</strong> if needed. Choose <strong>Add button</strong> and select a preset that matches the job you want, such as changing an OBS scene.</li>
+                <li>Fill in the action’s settings. For an OBS scene, connect OBS in Mymio and select the scene. For a Larynx-FX action, add the filter to an OBS audio source first.</li>
+                <li>Choose how the button responds. Start with a regular press for one action. Use a toggle to cycle choices or a momentary action to trigger and restore an effect on release.</li>
+                <li>Save the button and test it away from the live scene. Keep <strong>Queue</strong> and <strong>Quick Controls</strong> handy for alert and stream controls.</li>
+              </ol>
+            </section>
+            <section id="pair">
+              <h2>Pair a phone or tablet</h2>
+              <ol>
+                <li>In desktop Launchpad, choose <strong>Devices</strong> and turn on <strong>Wi-Fi sharing</strong>.</li>
+                <li>Choose <strong>Operator</strong> for full Launchpad control or <strong>Moderator</strong> for alerts, polls and predictions.</li>
+                <li>On the same Wi-Fi, open the address shown in <strong>Devices</strong> on the phone or tablet and enter the six-digit code. Choose <strong>New code</strong> on the desktop if it has expired.</li>
+              </ol>
+              <p>For a small window on your streaming computer, use <strong>Pop out</strong> in desktop Launchpad.</p>
+            </section>
+            <section id="stream-deck">
+              <h2>Assign a button to Stream Deck</h2>
+              <ol>
+                <li>Keep Mymio running alongside Stream Deck 7.1 or later. Download the <a href="https://raw.githubusercontent.com/getmymio/mymio-launchpad/main/tools/streamdeck/local.mymio.launchpad.streamDeckPlugin">separate Stream Deck installer</a> and open it on Windows or macOS.</li>
+                <li>In Stream Deck, drag <strong>Run Launchpad Button</strong> from <strong>Mymio Launchpad</strong> onto a key. Select the key and choose a saved button from your board.</li>
+                <li>Give momentary actions their own key so they can receive a release. Test the key and check its status in Stream Deck.</li>
+              </ol>
+            </section>
+            <section id="troubleshooting">
+              <h2>Fix common problems</h2>
+              <dl>
+                <dt>The phone cannot open the pairing page</dt>
+                <dd>Confirm both devices are on the same local network. In <strong>Devices</strong>, expand <strong>Use an IP address instead</strong> and try the numeric address displayed there.</dd>
+                <dt>An OBS button does nothing</dt>
+                <dd>Check the OBS connection in Mymio and make sure the selected scene, source or filter still exists. Edit the button if you renamed it in OBS.</dd>
+                <dt>A Stream Deck key shows a warning</dt>
+                <dd>Check that Mymio is running on the same computer and the saved Launchpad button still exists. Select the key and press it again to read the warning in the inspector.</dd>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </article>

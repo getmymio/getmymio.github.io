@@ -1074,8 +1074,7 @@ html[data-motion='off'] *::before {
   max-width: 39ch;
   color: var(--muted);
 }
-.page-support > .card-link,
-.addon-install .card-link {
+.page-support > .card-link {
   color: var(--accent);
   margin-top: 9px;
 }
@@ -1151,8 +1150,23 @@ html[data-motion='off'] *::before {
   justify-items: start;
   gap: 6px;
 }
-.addon-actions a:first-child {
+.addon-text-link,
+.addon-doc a {
   color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.17em;
+}
+.addon-text-link:hover,
+.addon-doc a:hover {
+  color: var(--ink);
+}
+.addon-intro .addon-text-link,
+.addon-install .addon-text-link {
+  margin-top: 10px;
+}
+.addon-intro .addon-text-link {
+  display: inline-block;
 }
 .addon-install {
   display: grid;
@@ -1169,7 +1183,156 @@ html[data-motion='off'] *::before {
   align-self: center;
 }
 .addon-install li + li {
+  margin-top: 9px;
+}
+.addon-compatibility {
+  grid-column: 1 / -1;
+  padding-top: 17px;
+  border-top: 1px solid var(--hair);
+}
+.addon-compatibility p {
+  max-width: 80ch;
   margin-top: 5px;
+}
+.addon-doc {
+  padding-block: clamp(28px, 5vw, 62px) clamp(48px, 7vw, 90px);
+}
+.addon-breadcrumb {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 13px;
+  margin-bottom: clamp(21px, 3vw, 38px);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.addon-breadcrumb span {
+  border-inline-start: 1px solid var(--hair);
+  padding-inline-start: 13px;
+}
+.addon-doc-intro {
+  border-bottom: 1px solid var(--hair);
+  padding-bottom: clamp(20px, 4vw, 40px);
+}
+.addon-doc-intro > p {
+  max-width: 58ch;
+  color: var(--muted);
+  margin-top: 13px;
+  font-size: clamp(1rem, 1.65vw, 1.225rem);
+}
+.addon-doc-grid {
+  display: grid;
+  grid-template-columns: minmax(215px, 0.37fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 6vw, 94px);
+  padding-top: clamp(24px, 4vw, 46px);
+}
+.addon-doc-aside {
+  position: sticky;
+  top: 28px;
+  padding: 18px 20px 19px;
+  background: #f2eee7;
+  border: 1px solid var(--hair);
+}
+.addon-doc-aside h2 {
+  font-size: 1.1rem;
+}
+.addon-doc-aside ul {
+  margin: 9px 0 14px;
+  padding-left: 1.1em;
+}
+.addon-doc-aside li + li {
+  margin-top: 5px;
+}
+.addon-doc-aside nav {
+  border-block: 1px solid var(--hair);
+  padding-block: 2px;
+  margin-bottom: 13px;
+}
+.addon-doc-body {
+  max-width: 74ch;
+  overflow-wrap: anywhere;
+}
+.addon-doc-body section {
+  scroll-margin-top: 16px;
+}
+.addon-doc-body section + section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+.addon-doc-body h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  letter-spacing: -0.035em;
+}
+.addon-doc-body h3 {
+  font-size: 1.1rem;
+}
+.addon-doc-body :is(p, ol, ul, h3, details) {
+  margin-top: 12px;
+}
+.addon-doc-body :is(ol, ul) {
+  padding-left: 1.4em;
+  margin-bottom: 0;
+}
+.addon-doc-body li + li {
+  margin-top: 9px;
+}
+.addon-doc-body details {
+  border: 1px solid var(--hair);
+  background: var(--card);
+  padding: 12px 16px;
+}
+.addon-doc-body details summary {
+  cursor: pointer;
+  font-weight: 625;
+}
+.addon-doc-body dt {
+  font-weight: 625;
+  margin-top: 8px;
+}
+.addon-doc-body dd {
+  margin-left: 0;
+}
+@media (min-width: 900px) {
+  .addon-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .addon-entry {
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 12px 20px;
+    align-items: start;
+    align-content: start;
+    padding: 20px clamp(12px, 2.2vw, 33px);
+  }
+  .addon-entry + .addon-entry {
+    border-top: 0;
+  }
+  .addon-entry:nth-child(n + 3) {
+    border-top: 1px solid var(--hair);
+  }
+  .addon-entry:nth-child(even) {
+    border-inline-start: 1px solid var(--hair);
+  }
+  .addon-entry .addon-icon {
+    width: 54px;
+    margin-top: 4px;
+  }
+  .addon-entry .addon-actions {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+}
+@media (max-width: 760px) {
+  .addon-doc-grid {
+    grid-template-columns: 1fr;
+  }
+  .addon-doc-aside {
+    position: static;
+  }
 }
 @media (max-width: 680px) {
   .page-support {

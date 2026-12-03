@@ -4,8 +4,8 @@
             <h1 id="addon-title" class="page-title">Mymio add-ons</h1>
           </div>
           <div class="page-support">
-            <p>Add an avatar, control your stream from a second device, or turn a recording into clips.</p>
-            <a class="card-link" href="#install-addons">How to install</a>
+            <p>Find the right tool for avatars, stream controls, video, live quizzes, or music. Each guide covers setup and a first project.</p>
+            <a class="addon-text-link" href="#install-addons">Installation and compatibility</a>
           </div>
         </header>
         <div class="addon-list">
@@ -21,8 +21,8 @@
               <p>Replace your webcam with a tracked avatar or layer effects on top of it. Let viewers send props and redeem outfits.</p>
             </div>
             <div class="addon-actions">
-              <a class="card-link" href="./facecast/">Try the Facecast demo</a>
-              <a class="card-link" href="https://github.com/getmymio/mymio-facecast-v1">Facecast V1 on GitHub</a>
+              <a class="addon-text-link" href="./addons/facecast-v1/" aria-label="Facecast V1 setup guide">Setup guide</a>
+              <a class="addon-text-link" href="./facecast/">Try the browser demo</a>
             </div>
           </article>
           <article class="addon-entry" id="facecast-v2">
@@ -37,8 +37,7 @@
               <p>Compare art styles and fine-tune your avatar’s face, hands and expressions. Build a rig with the bundled artwork or bring your own PNG layers.</p>
             </div>
             <div class="addon-actions">
-              <a class="card-link" href="./guides/?product=Facecast">Explore Facecast guides</a>
-              <a class="card-link" href="https://github.com/getmymio/mymio-facecast-v2">Facecast V2 on GitHub</a>
+              <a class="addon-text-link" href="./addons/facecast-v2/" aria-label="Facecast V2 setup guide">Setup guide</a>
             </div>
           </article>
           <article class="addon-entry" id="launchpad">
@@ -51,11 +50,10 @@
             <div class="addon-copy">
               <p class="eyebrow">Stream controls</p>
               <h2>Launchpad</h2>
-              <p>Switch OBS scenes, trigger alerts, start polls and run macros from a custom board. Pair a phone, tablet or Stream Deck.</p>
+              <p>Switch OBS scenes, trigger alerts and run macros from a custom board. Pair a phone or tablet, or use the separate Stream Deck integration.</p>
             </div>
             <div class="addon-actions">
-              <a class="card-link" href="./guides/#guide/launchpad">Read the Launchpad guide</a>
-              <a class="card-link" href="https://github.com/getmymio/mymio-launchpad">Launchpad on GitHub</a>
+              <a class="addon-text-link" href="./addons/launchpad/" aria-label="Launchpad setup guide">Setup guide</a>
             </div>
           </article>
           <article class="addon-entry" id="studio">
@@ -71,21 +69,58 @@
               <p>Find highlights in an OBS replay, export landscape clips or vertical Shorts, and add captions or a voiceover using a saved voice.</p>
             </div>
             <div class="addon-actions">
-              <a class="card-link" href="./guides/?product=Studio">Explore Studio guides</a>
-              <a class="card-link" href="https://github.com/getmymio/mymio-studio">Studio on GitHub</a>
+              <a class="addon-text-link" href="./addons/studio/" aria-label="Studio setup guide">Setup guide</a>
+            </div>
+          </article>
+          <article class="addon-entry" id="trivioza">
+            <div class="addon-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="6" y="8" width="36" height="29" rx="3"/>
+                <path d="M6 17h36M14 26h5m-2.5-2.5v5M28 28l2 2 5-5M14 42h20"/>
+              </svg>
+            </div>
+            <div class="addon-copy">
+              <p class="eyebrow">Live chat quizzes</p>
+              <h2>Trivioza</h2>
+              <p>Host an OBS game show with timed rounds, Twitch chat answers, and a live scoreboard. Practice privately with simulated answers.</p>
+            </div>
+            <div class="addon-actions">
+              <a class="addon-text-link" href="./addons/trivioza/" aria-label="Trivioza setup guide">Setup guide</a>
+            </div>
+          </article>
+          <article class="addon-entry" id="akustia">
+            <div class="addon-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M5 26h5l3-8 4 16 4-12 3 4h4M33 32V12l10-3v9l-10 3"/>
+                <ellipse cx="29" cy="34" rx="4" ry="3"/>
+                <path d="M5 40h38"/>
+              </svg>
+            </div>
+            <div class="addon-copy">
+              <p class="eyebrow">Music and vocals</p>
+              <h2>Akustia</h2>
+              <p>Generate music locally, create vocals from a description or a saved voice, and replace a vocal while keeping the backing track.</p>
+            </div>
+            <div class="addon-actions">
+              <a class="addon-text-link" href="./addons/akustia/" aria-label="Akustia setup guide">Setup guide</a>
             </div>
           </article>
         </div>
         <section class="addon-install" id="install-addons" aria-labelledby="addon-install-title">
           <div>
             <h2 id="addon-install-title">Install an add-on</h2>
-            <p>Requires a version of Mymio with the Extensions manager.</p>
-            <a class="card-link" href="./downloads/">Get Mymio</a>
+            <p>Use a Mymio build that lists the tool in its add-on manager. Each setup guide also lists the hardware, models, or OBS features you’ll need.</p>
+            <a class="addon-text-link" href="./downloads/">Mymio downloads and setup</a>
           </div>
           <ol>
-            <li>Open <strong>Extensions</strong> in the Mymio app or launcher.</li>
-            <li>Choose an add-on and select <strong>Install</strong>.</li>
-            <li>Open the add-on from Mymio when the installation finishes.</li>
+            <li>Open <strong>Add-ons</strong> in the Mymio sidebar. Some builds call this <strong>Extensions</strong> in Settings or <strong>Manage extensions</strong> in the launcher.</li>
+            <li>Find the tool and choose <strong>Install</strong>. Downloading its package requires an internet connection. Choose <strong>Open</strong> right away if it’s already installed or built in.</li>
+            <li>Wait for <strong>Open</strong> to appear. If Mymio shows <strong>Restart required</strong>, quit Mymio from the system tray or menu bar, then launch it again.</li>
+            <li>Open the tool from the catalog or its shortcut. Follow its setup guide to connect OBS, prepare a model, or make a first test.</li>
           </ol>
+          <div class="addon-compatibility">
+            <h3>Using the public Mymio v0.2.2 preview?</h3>
+            <p>Facecast V1, Launchpad and Studio are included in that preview. The <a class="addon-text-link" href="./addons/trivioza/#install">Trivioza</a> and <a class="addon-text-link" href="./addons/akustia/#install">Akustia</a> guides link to their compatible Mymio builds. Facecast V2 requires a Mymio build that lists it in Add-ons.</p>
+          </div>
         </section>
       </section>
