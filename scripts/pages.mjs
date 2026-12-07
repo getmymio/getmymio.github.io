@@ -59,7 +59,7 @@ const pages = {
   downloads: {
     title: 'Downloads',
     description: 'Download Mymio for Windows or macOS and install the Larynx audio filters for OBS.',
-    assets: ['projects'],
+    assets: ['projects', 'download-stats'],
   },
 };
 

@@ -79,7 +79,7 @@ test('each download matches the advertised version and includes its installer in
   const mymio = downloadCard('mymio');
   assert.equal(
     mymio.download,
-    `https://github.com/getmymio/mymio-app/archive/refs/tags/${mymio.version}.zip`,
+    `https://github.com/getmymio/mymio-app/releases/download/${mymio.version}/Mymio-${mymio.version.slice(1)}-source.zip`,
   );
   assert.match(mymio.summary, /\bmacOS\b/);
   assert.match(mymio.card, /<code>setup\.bat<\/code>/);

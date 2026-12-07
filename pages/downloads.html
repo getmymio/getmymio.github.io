@@ -13,10 +13,10 @@
               <h3 id="download-mymio-title">Mymio</h3>
               <p class="install-platform">Windows x64 and macOS · v0.2.2 source preview</p>
               <div class="actions install-links">
-                <a class="button primary" href="https://github.com/getmymio/mymio-app/archive/refs/tags/v0.2.2.zip">Download Mymio ZIP</a>
+                <a class="button primary" href="https://github.com/getmymio/mymio-app/releases/download/v0.2.2/Mymio-0.2.2-source.zip">Download Mymio ZIP</a>
                 <a class="card-link" href="https://github.com/getmymio/mymio-app/releases">Mymio releases</a>
               </div>
-              <p class="install-note">On GitHub, open the release and choose <strong>Source code (zip)</strong> under <strong>Assets</strong>. For optional tools, check <a class="install-inline" href="./addons/#install-addons">which Mymio build you need</a>.</p>
+              <p class="install-note">The download includes the setup files for Windows and macOS. For optional tools, check <a class="install-inline" href="./addons/#install-addons">which Mymio build you need</a>.</p>
               <details class="install-platform-steps" open>
                 <summary>Install on Windows</summary>
                 <ol>
@@ -62,6 +62,20 @@
               <a class="card-link install-guide" href="./guides/#guide/larynx-install">OBS filter guide</a>
             </article>
           </div>
+          <details id="download-stats" class="install-platform-steps download-stats">
+            <summary>GitHub download statistics</summary>
+            <p class="install-note">GitHub counts for Mymio setup ZIPs and Larynx Windows packages. Updated daily. Downloads can include repeat downloads by the same person.</p>
+            <div class="start-grid" data-download-totals aria-live="polite"></div>
+            <p class="install-note" data-download-status></p>
+            <details class="install-platform-steps" data-download-history hidden>
+              <summary>Recent daily totals</summary>
+              <table>
+                <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Mymio</th><th scope="col">Larynx</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </details>
+            <noscript><p>JavaScript is required to display the download counts.</p></noscript>
+          </details>
           <div class="source-strip" id="source-strip" hidden>
             <span>Open-source projects</span>
             <div id="source-links"></div>

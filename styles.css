@@ -748,6 +748,16 @@ h2 {
   margin-top: 16px;
   padding-top: 13px;
 }
+.download-stats {
+  margin-top: 2rem;
+}
+.download-stats [data-download-totals] {
+  margin-block: 1rem;
+}
+.download-stats th, .download-stats td {
+  padding: .35rem 1.25rem .35rem 0;
+  text-align: left;
+}
 .install-platform-steps summary {
   font-weight: 650;
   cursor: pointer;
