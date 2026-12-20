@@ -6,11 +6,13 @@
     <meta name="theme-color" content="#faf9f6" />
     <meta
       name="description"
-      content="Explore voice cloning and donation overlays in Mymio Live, optional Facecast, Launchpad and Studio add-ons, and Larynx audio filters for OBS."
+      content="Run a live show with Lyv! by Mymio. Make voices, spoken alerts and dubbed videos with Yap! by Mymio. Explore the two open-source apps and get started."
     />
-    <title>Mymio — Local tools for streaming, voice and video</title>
+    <title>Mymio — Lyv! for live shows and Yap! for voice</title>
     <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./assets/products.css" />
+    <script defer src="./assets/products.js"></script>
     <link rel="stylesheet" href="./assets/editorial-motion.css" />
     <link rel="stylesheet" href="./assets/product-experiments.css" />
     <link rel="stylesheet" href="./assets/output-preview.css" />
@@ -58,12 +60,13 @@
           ><img src="./assets/mark.svg" alt="" width="32" height="32" />mymio</a
         >
         <nav id="nav" aria-label="Main navigation">
-          <a href="./" data-destination="home">Live</a>
+          <a href="./lyv/" data-destination="lyv">Lyv!</a>
+          <a href="./yap/" data-destination="yap">Yap!</a>
           <a href="./workflows/" data-destination="workflows">Workflows</a>
           <a href="./addons/" data-destination="addons">Add-ons</a>
           <a href="./guides/" data-destination="guides">Guides</a>
         </nav>
-        <a href="./downloads/" class="button nav-start" data-destination="downloads">Downloads</a>
+        <a href="./downloads/" class="button nav-start" data-destination="downloads">Downloads <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a>
         <button
           id="menu-toggle"
           class="icon-btn mobile-menu"
@@ -76,144 +79,28 @@
       </div>
     </header>
     <main id="main">
-      <section class="hero wrap" id="top" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <div class="eyebrow hero-kicker">
-            Mymio &amp; Larynx <span class="imprint-line" aria-hidden="true"></span> Tools for streamers
-          </div>
-          <h1 id="hero-title">Go live.<br /><span>Keep the clip.</span></h1>
-          <p>
-            Run alerts, voice cloning and chat from Mymio Live. Add Facecast, Launchpad or Studio when you need them, and use Larynx for microphone effects in OBS.
-          </p>
+      <section class="wrap duo" id="top" aria-labelledby="hero-title">
+        <div class="duo-copy">
+          <p class="eyebrow"><span class="air-dot"></span> Open-source tools for streamers</p>
+          <h1 id="hero-title">Run the show.<br><em>Give it a voice.</em></h1>
+          <p>Direct your stream with <strong>Lyv!</strong> and turn messages into spoken alerts with <strong>Yap!</strong> Two independent apps that run on your computer.</p>
           <div class="actions">
-            <a class="button primary" href="./downloads/">Download Mymio</a>
-            <a class="text-action" href="./workflows/">See how it works</a>
+            <a class="button" href="./lyv/">Explore Lyv! <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></a>
+            <a class="text-action" href="./yap/">Explore Yap! <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></a>
           </div>
         </div>
-        <figure class="monitor" aria-label="Illustrated output previews">
-          <div class="output-window">
-            <div class="output-toolbar">
-              <span class="output-heading"
-                ><svg class="icon" aria-hidden="true"><use href="#waveform" /></svg>Output preview</span
-              >
-              <button
-                type="button"
-                id="motion-control"
-                class="scope-switch"
-                aria-label="Pause site animations"
-                title="Pause site animations"
-              >
-                <svg class="icon"><use href="#pause" /></svg><span>Motion on</span>
-              </button>
-            </div>
-            <div
-              id="scope"
-              class="scope-area"
-              role="img"
-              aria-label="Example donation alert in OBS"
-            ></div>
-          </div>
-          <figcaption class="monitor-foot">
-            <span class="instrument-name">Destination</span>
-            <div class="scope-modes" role="group" aria-label="Preview destination">
-              <button aria-pressed="true" data-scope="voice">Live alert</button>
-              <button aria-pressed="false" data-scope="filter">Video timeline</button>
-              <button aria-pressed="false" data-scope="mix">OBS mix</button>
-            </div>
-            <span class="sr" id="scope-desc"></span>
-          </figcaption>
-        </figure>
+        <div class="rig-art">
+          <!-- console -->
+          <button id="motion-control" class="scope-switch" type="button" aria-label="Pause site animations" hidden></button>
+        </div>
       </section>
-      <div class="integration-strip">
-        <div class="wrap integration-inner">
-          <span class="platform-intro">Works with</span>
-          <span class="platform obs"
-            ><svg viewBox="0 0 28 28" aria-hidden="true">
-              <circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="1.7" />
-              <g fill="currentColor">
-                <path
-                  id="blade"
-                  d="M14.8 5.7c-5.7-1-10.1 5.4-6.9 10.7-1-4.1 2.1-6.9 5.5-6.3a4.7 4.7 0 0 0 4.3-1.7 8 8 0 0 0-2.9-2.7Z"
-                />
-                <use href="#blade" transform="rotate(120 14 14)" />
-                <use href="#blade" transform="rotate(240 14 14)" />
-              </g></svg
-            >OBS Studio</span
-          >
-          <span class="platform"
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 2h18v13l-6 6h-5l-3 3v-3H3V6z" fill="currentColor" />
-              <path d="M7 4h13v10l-5 5h-5l-2 2v-2H7z" fill="var(--paper)" />
-              <path d="M12 7v6m4-6v6" stroke="currentColor" stroke-width="2" /></svg
-            >Twitch</span
-          >
-          <span class="platform"
-            ><svg viewBox="0 0 26 22" aria-hidden="true">
-              <rect x="1" y="3" width="24" height="16" rx="5" fill="currentColor" />
-              <path d="m11 7 7 4-7 4z" fill="var(--paper)" /></svg
-            >YouTube</span
-          >
-          <span class="platform kick"
-            ><svg viewBox="0 0 20 22" aria-hidden="true">
-              <path
-                d="M1 2h6v6h3V5h3V2h6v6h-3v3h-3v2h3v3h3v5h-6v-3h-3v-3H7v6H1Z"
-                fill="currentColor"
-              /></svg
-            >Kick</span
-          >
-          <span class="platform"
-            ><svg
-              viewBox="0 0 26 23"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-            >
-              <rect x="2" y="3" width="22" height="17" rx="3" />
-              <path d="M6 8h3m2 0h3m2 0h3M6 12h3m2 0h3m2 0h3M6 16h3m2 0h3m2 0h3" /></svg
-            >Stream Deck</span
-          >
-        </div>
-      </div>
-      <section id="apps" class="wrap section" aria-labelledby="suite-title">
-        <div class="section-intro">
-          <div>
-            <div class="eyebrow">Products</div>
-            <h2 id="suite-title">At the controls.</h2>
-          </div>
-          <p>
-            Run your stream with Mymio Live. Add microphone filters directly to OBS with Larynx.
-          </p>
-        </div>
-        <div class="product-grid">
-          <article class="product live">
-            <div class="product-art" data-art="live" aria-hidden="true"></div>
-            <div class="product-body">
-              <div class="product-type">
-                <svg class="icon" aria-hidden="true"><use href="#waveform" /></svg>Live broadcasting
-              </div>
-              <h3>Mymio Live</h3>
-              <p>
-                Clone a voice, test persona replies, and approve donation alerts before they play. Send your alert overlay straight to OBS.
-              </p>
-              <div class="actions">
-                <a class="card-link" href="./workflows/">Explore Live</a>
-                <a class="card-link" href="./addons/">Browse add-ons</a>
-              </div>
-            </div>
-          </article>
-          <article class="product fx">
-            <div class="product-art" data-art="fx" aria-hidden="true"></div>
-            <div class="product-body">
-              <div class="product-type">OBS audio filters</div>
-              <h3>Larynx <span>by Mymio</span></h3>
-              <p>
-                Level a microphone, switch voice effects and duck music under speech inside OBS Studio. Control Larynx-FX from the Launchpad add-on or Stream Deck.
-              </p>
-              <a class="card-link" href="./guides/?product=Larynx">Explore Larynx</a>
-            </div>
-          </article>
-        </div>
+      <section class="wrap pair" aria-label="Choose an app" id="apps">
+        <!-- pair -->
+      </section>
+      <section class="wrap route-row">
+        <div><p class="eyebrow">One OBS scene</p><h2>Use them together.</h2></div>
+        <div><p>Add a Lyv! browser source for the show and a Yap! browser source for spoken alerts. Rehearse a poll, preview the voice, then check both sources in OBS before you go live.</p>
+        <div class="extra-links"><a href="./lyv/#first-show">Set up Lyv!</a><a href="./workflows/">Rehearse an alert</a><a href="./downloads/#download-larynx">Add Larynx mic filters</a></div></div>
       </section>
     </main>
     <footer>
@@ -221,7 +108,7 @@
         <a href="./" class="brand" aria-label="Mymio home"
           ><img src="./assets/mark.svg" alt="" width="30" height="30" />mymio</a
         ><span>Voice &amp; broadcast tools</span
-        ><a id="github-org" hidden
+        ><a id="github-org" href="https://github.com/getmymio"
           >GitHub <svg class="icon"><use href="#ne" /></svg></a
         ><a class="back-top" href="#main">Back to top ↑</a>
       </div>

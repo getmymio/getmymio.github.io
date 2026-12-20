@@ -8,7 +8,7 @@
     <aside class="addon-doc-aside" aria-label="Requirements and links">
       <h2>What you need</h2>
       <ul>
-        <li>An Akustia-compatible build of Mymio</li>
+        <li>Yap! or an earlier Mymio build that lists Akustia</li>
         <li>Internet access and free disk space for the initial model downloads</li>
         <li>Audio and voice recordings you have permission to use</li>
       </ul>
@@ -25,14 +25,13 @@
     <div class="addon-doc-body">
       <section id="install">
         <h2>Install and set up models</h2>
-        <p>If your Mymio build already lists Akustia, use that installation. Otherwise, download the <a href="https://github.com/getmymio/mymio-akustia/releases/latest/download/mymio-akustia-host.zip">Akustia-compatible Mymio bundle</a>. It supports Akustia and Trivioza.</p>
+        <p>Start with <a href="./downloads/#download-yap">Yap!</a> and open Add-ons. If you need the earlier Mymio host, you can download the <a href="https://github.com/getmymio/mymio-akustia/releases/latest/download/mymio-akustia-host.zip">Akustia-compatible Mymio bundle</a>.</p>
         <ol>
           <li>For the compatibility bundle, quit any running Mymio instance first. Extract the ZIP into a new folder and open <code>setup.bat</code> on Windows or <code>setup.command</code> on macOS. Follow the bundled README. You can leave OmniVoice unselected if you only need music and vocals.</li>
-          <li>Open <strong>Add-ons</strong> in Mymio, or <strong>Settings → Extensions</strong> in the compatibility bundle. Find <strong>Akustia</strong> and select <strong>Install</strong>, then <strong>Open</strong>. Quit and reopen Mymio if it shows <strong>Restart required</strong>.</li>
-          <li>In Akustia, open <strong>Model setup</strong>. Install <strong>ACE-Step</strong> for new music or singing, <strong>Demucs</strong> for separating a vocal from a mix, and <strong>Seed-VC</strong> if you plan to use a voice from <strong>My Voices</strong>. Wait until the engines your task needs are ready.</li>
+          <li>Open <strong>Add-ons</strong> in Yap!, or <strong>Settings → Extensions</strong> in the compatibility bundle. Find <strong>Akustia</strong> and select <strong>Install</strong>, then <strong>Open</strong>. Quit and reopen the app if it shows <strong>Restart required</strong>.</li>
+          <li>Open Akustia setup. Choose music generation for a new song, vocal separation to isolate singers, or voice replacement to use a profile from <strong>My Voices</strong>. Install only the tools needed for your task.</li>
         </ol>
-        <p>The Windows x64 setup supplies a CPU runner for ACE-Step. On macOS or Linux, generating music or singing requires a source-built ACE-Step runner. The <a href="https://github.com/getmymio/mymio-akustia#models-and-hardware">hardware guide</a> explains how to point Akustia to that runner or use Vulkan or CUDA.</p>
-        <p>Allow space for roughly 3.3 GB of ACE-Step weights, 84 MB for Demucs, and 2.5 GB for Seed-VC. Demucs and Seed-VC also install their own runtime environments. See the <a href="./addons/#install-addons">general add-on installation guide</a> for older Mymio menus.</p>
+        <p>Check download sizes in setup before installing. Music generation uses several gigabytes and the largest optional weights take about 20 GB each. See the <a href="https://github.com/getmymio/mymio-akustia#models-and-hardware">hardware guide</a> for CPU and GPU options and the <a href="./addons/#install-addons">shared installation guide</a> for earlier app versions.</p>
       </section>
       <section id="first-use">
         <h2>Make your first track</h2>

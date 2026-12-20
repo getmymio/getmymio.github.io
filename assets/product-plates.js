@@ -232,7 +232,7 @@
     const alreadyPlaying = currentAudio?.dataset.clip === clip;
     stopAudio();
     if (alreadyPlaying) return;
-    const player = new Audio('./assets/audio/' + clip + '.mp3');
+    const player = new Audio(new URL('assets/audio/' + clip + '.mp3', document.querySelector('.brand').href).href);
     const name = clip === 'dry' ? 'Original' : 'Classic Robot';
     player.dataset.clip = clip;
     currentAudio = player;

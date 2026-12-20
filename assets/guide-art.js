@@ -92,7 +92,192 @@
     return `<path d="${marks[name]}" transform="translate(${x} ${y})" fill="none" stroke="${color}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>`;
   };
 
+  // These small diagrams use the same controls and labels as their walkthrough steps.
+  const strip = (x, w, glyph, label, caption, color = steel) =>
+    box(x, 46, w, 64, color, `${color}0e`) + icon(glyph, x + 12, 65, color) +
+    txt(x + 46, 73, label, 'gs-head') + txt(x + 46, 92, caption, 'gs-key');
+  const selection = (items, current) =>
+    items.map((item, i) => {
+      const active = current === i;
+      const y = 45 + i * 27;
+      return box(21, y, 194, 23, active ? accent : track, active ? '#51372f' : '#2e2c29') +
+        (active ? check(31, y + 11) : dot(37, y + 11, dim, 2)) +
+        txt(53, y + 16, item, active ? 'gs-head' : 'gs-key');
+    }).join('');
+  const board = (active) =>
+    ['Next cue', 'Title', 'Break', 'Clock'].map((label, i) => {
+      const x = 21 + (i % 2) * 105;
+      const y = 45 + Math.floor(i / 2) * 39;
+      return box(x, y, 97, 33, i === active ? accent : track, i === active ? '#634336' : '#2e2c29') +
+        txt(x + 49, y + 21, label, i === active ? 'gs-head' : 'gs-key', 'middle');
+    }).join('');
+  const guestFrame = (x, y, width, h, color) =>
+    box(x, y, width, h, color, '#342f2b') +
+    dot(x + width / 2, y + h * 0.38, color, h * 0.16) +
+    path(`M${x + width / 2 - h * 0.3} ${y + h * 0.83}q${h * 0.3} ${-h * 0.5} ${h * 0.6} 0`, color);
   const guides = {
+    'lyv-rehearsal': {
+      headings: ['Check the local dashboard', 'Follow the current cue', 'See the question as a viewer'],
+      render(step) {
+        if (step === 0)
+          return strip(21, 215, 'deck', 'Rehearsal', '127.0.0.1:8780', accent) +
+            pulse(248, 78, 38) + box(296, 46, 223, 64) +
+            check(311, 65) + txt(335, 70, 'Check the microphone') +
+            check(311, 90) + txt(335, 95, 'Open the cue plan');
+        if (step === 1)
+          return selection(['01   Welcome', '02   Viewer questions', '03   Wrap up'], 1) +
+            pulse(227, 82, 32) + box(270, 45, 249, 77) +
+            txt(285, 67, 'Teleprompter', 'gs-key') + txt(503, 67, '01:20', 'gs-accent', 'end') +
+            txt(285, 92, '“Let’s take a question.”', 'gs-head') + line(285, 105, 481, 105);
+        return strip(21, 174, 'chat', 'Test message', 'Audience') + pulse(207, 78, 27) +
+          tag(245, 66, 80, 'Feature', accent) + pulse(336, 78, 22) +
+          box(369, 43, 150, 72, accent) + txt(444, 66, 'Display', 'gs-key', 'middle') +
+          tag(377, 81, 134, 'What mic is that?', pearl);
+      },
+    },
+    'lyv-chat': {
+      headings: ['Choose a channel in Live desk', 'Decide which question can go on air', 'Clear the question after your answer'],
+      render(step) {
+        if (step === 0)
+          return selection(['Twitch', 'Kick', 'YouTube'], 0) + pulse(227, 82, 42) +
+            strip(281, 238, 'chat', 'Live desk', 'Chat connected', accent);
+        if (step === 1)
+          return card(21, 51, 237, '“Can we see the blue setup?”', 'Held for review', silver) +
+            pulse(271, 79, 28) + tag(312, 67, 96, 'Approve', accent) + tag(420, 67, 99, 'Dismiss');
+        return box(21, 44, 301, 75, accent) + txt(37, 66, 'Featured chat', 'gs-key') +
+          box(33, 77, 277, 31) + dot(48, 92) + txt(61, 97, 'Can we see the blue setup?', 'gs-head') +
+          pulse(335, 81, 35) + tag(383, 69, 136, 'Clear feature', steel);
+      },
+    },
+    'lyv-guests': {
+      headings: ['Keep the guest link private', 'Test sound and picture backstage', 'Send the separate output to OBS'],
+      render(step) {
+        if (step === 0)
+          return strip(21, 209, 'phone', 'Guest access', 'HTTPS enabled') +
+            pulse(243, 78, 48) + tag(303, 48, 216, 'Invite guest', accent) +
+            tag(303, 84, 216, 'Add phone camera', silver);
+        if (step === 1)
+          return guestFrame(21, 44, 130, 74, pearl) + icon('mic', 175, 66, accent) +
+            meter(213, 78, 115, sound, accent) + txt(173, 114, 'Private preview', 'gs-key') +
+            tag(356, 48, 163, 'Listen to preview', silver) + tag(356, 84, 163, 'Talk to guest');
+        return guestFrame(21, 47, 107, 63, accent) + pulse(138, 78, 34) +
+          tag(182, 66, 122, 'Take live', accent) + pulse(316, 78, 32) +
+          strip(359, 160, 'obs', 'OBS', 'Browser Source', pearl);
+      },
+    },
+    'lyv-obs': {
+      headings: ['Pass a widget URL to a browser source', 'Connect scene controls separately', 'Verify the program scene before going live'],
+      render(step) {
+        if (step === 0)
+          return selection(['Lower third', 'Countdown', 'Featured chat'], 1) + pulse(227, 82, 30) +
+            box(268, 44, 251, 76, silver) + grid(279, 53, 229, 58, 6, 2) +
+            tag(348, 70, 92, '04:30', accent);
+        if (step === 1)
+          return strip(21, 173, 'obs', 'OBS', 'WebSocket') + pulse(206, 78, 25) +
+            tag(241, 66, 105, 'Port 4455', steel) + pulse(357, 78, 23) +
+            card(393, 51, 126, 'Lyv!', 'Connected', accent);
+        return selection(['Starting soon', 'Interview', 'Break'], 1) + pulse(226, 82, 31) +
+          guestFrame(270, 45, 119, 74, pearl) + guestFrame(400, 45, 119, 74, accent);
+      },
+    },
+    'lyv-launchpad': {
+      headings: ['Put the next cue on a button', 'Two actions on the same button', 'Test the board with a running cue plan'],
+      render(step) {
+        if (step === 0)
+          return strip(21, 219, 'deck', 'New board', 'Show controls', silver) +
+            pulse(251, 78, 40) + '<g transform="translate(296 0)">' + board(0) + '</g>';
+        if (step === 1)
+          return board(0) + pulse(237, 81, 40) +
+            tag(290, 50, 229, 'Tap   →   Next cue', accent) + tag(290, 88, 229, 'Hold  →   Previous cue', pearl);
+        return card(21, 51, 147, '01   Welcome', 'Previous cue', steel) +
+          path('M185 68h161l-6 -5m6 5-6 5') + txt(264, 57, 'Tap', 'gs-key', 'middle') +
+          path('M346 91H185l6 -5m-6 5 6 5', silver) + txt(264, 111, 'Hold 0.6 s', 'gs-key', 'middle') +
+          card(368, 51, 151, '02   Questions', 'Next cue', accent);
+      },
+    },
+    'lyv-quiz': {
+      headings: ['Set the answer before you open the quiz', 'Take one answer per viewer', 'Reveal the correct choice and the vote split'],
+      render(step) {
+        if (step === 0)
+          return strip(21, 250, 'doc', 'Which is a planet?', 'Question bank', steel) +
+            tag(286, 48, 187, 'A   Mars', accent) + check(490, 59) + tag(286, 86, 187, 'B   Sirius');
+        if (step === 1)
+          return selection(['River   !answer A', 'Sky      !answer B', 'Moss    !answer A'], 0) +
+            pulse(229, 82, 43) + strip(283, 215, 'chat', 'Quiz open', '00:12 remaining', accent);
+        return row(51, 'A   Mars', [252, '2 votes']) + check(477, 62) +
+          row(88, 'B   Sirius', [126, '1 vote'], dim);
+      },
+    },
+    'lyv-games': {
+      headings: ['Rehearse Co-op Farm with a crowd', 'Send orders to the same farm', 'Use two views of one game'],
+      render(step) {
+        if (step === 0)
+          return strip(21, 235, 'deck', 'Co-op Farm', 'Add players', silver) + pulse(268, 78, 46) +
+            Array.from({ length: 20 }, (_, i) => dot(344 + (i % 5) * 36, 50 + Math.floor(i / 5) * 20, accent, 5)).join('');
+        if (step === 1)
+          return card(21, 51, 197, 'Submit crowd orders', '20 players', accent) + pulse(230, 79, 42) +
+            box(283, 45, 236, 72) + grid(283, 45, 236, 72, 6, 2) +
+            Array.from({ length: 12 }, (_, i) => {
+              const x = 303 + (i % 6) * 39;
+              const y = 72 + Math.floor(i / 6) * 36;
+              return path(`M${x} ${y}v-12q0 -8 8 -8q-1 8 -8 8q-8 0 -8 -7q7 0 8 7`, i % 3 === 0 ? silver : accent);
+            }).join('');
+        return box(21, 43, 130, 74, accent) + grid(28, 50, 116, 60, 4, 2) + tag(49, 68, 74, '16:9', accent) +
+          pulse(163, 80, 30) + card(205, 52, 150, 'Shared round', 'Same score', pearl) +
+          pulse(367, 80, 32) + box(438, 40, 49, 87, accent) + txt(462, 88, '9:16', 'gs-key', 'middle');
+      },
+    },
+    'lyv-fishing': {
+      headings: ['Decide how long to keep the lake open', 'Watch for a bite', 'Count the catch and check the standings'],
+      render(step) {
+        if (step === 0)
+          return selection(['Until I finish', '5 minutes', '10 minutes'], 1) +
+            check(253, 60) + txt(278, 65, 'Automatic reeling', 'gs-head') + tag(248, 88, 217, 'Start fishing', accent);
+        if (step === 1)
+          return tag(21, 48, 105, '!chair') + tag(21, 87, 105, '!fish', accent) +
+            path('M146 96h47V78h-26V60m8 37v18m16-18v18M193 78q44-50 89-22', pearl) +
+            path('M282 56v42', dim) + dot(282, 96, accent, 5) +
+            path('M218 99q9 4 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0', steel) +
+            path('M284 112q17-14 32 0l8-7v14l-8-7q-16 14-32 0Z') +
+            tag(389, 68, 130, '!reel', pearl);
+        return card(21, 51, 159, 'Perch', '650 g', pearl) + pulse(191, 78, 34) +
+          card(236, 51, 145, '16 points', '10 base + 6', accent) + pulse(393, 78, 27) +
+          tag(431, 66, 88, '!bucket', steel);
+      },
+    },
+    revoice: {
+      headings: ['Set the translation direction', 'Check each speaker against the picture', 'Compare both versions at the same playhead'],
+      render(step) {
+        if (step === 0)
+          return strip(21, 180, 'play', 'Source clip', '00:00 – 01:20', pearl) +
+            tag(221, 66, 111, 'Polish', silver) + pulse(345, 78, 46) + tag(403, 66, 116, 'English', accent);
+        if (step === 1)
+          return guestFrame(21, 44, 120, 75, pearl) + txt(161, 64, 'Voice 1', 'gs-key') +
+            txt(161, 100, 'Voice 2', 'gs-key') + box(224, 45, 295, 64) +
+            meter(234, 62, 120, sound, silver, 21) + meter(348, 95, 125, sound, accent, 21) +
+            caret(262, 43, 69, 168);
+        return tag(21, 47, 129, 'A   Original', silver) + tag(21, 89, 129, 'B   Translated', accent) +
+          meter(172, 59, 342, sound, silver) +
+          meter(172, 101, 342, sound.map((v, i) => sound[(i + 7) % sound.length]), accent) +
+          caret(180, 42, 76, 278, white);
+      },
+    },
+    akustia: {
+      headings: ['Describe the mood, instruments and voice', 'Listen before rendering the full song', 'Pair the mix with artwork for Quick Video'],
+      render(step) {
+        if (step === 0)
+          return selection(['Slow build', 'Fiddle and bass', 'Three voices'], 1) +
+            pulse(227, 82, 37) + strip(278, 237, 'doc', 'Song with vocals', 'Verse + chorus', accent);
+        if (step === 1)
+          return icon('play', 27, 65, pearl) + box(70, 45, 450, 65) +
+            meter(83, 76, 423, sound, accent, 38) + caret(84, 46, 62, 394) +
+            txt(70, 126, '0:00', 'gs-key') + txt(520, 126, '0:30', 'gs-key', 'end');
+        return strip(21, 173, 'layer', 'Artwork', 'Finished mix') + pulse(207, 78, 38) +
+          box(256, 42, 143, 80, accent) + path('M257 107l40-38 29 29 25-20 47 31', dim) +
+          dot(367, 60, pearl, 6) + meter(265, 100, 117, sound, accent, 18) +
+          pulse(410, 80, 28) + tag(449, 68, 70, 'MP4', accent);
+      },
+    },
     voices: {
       headings: [
         'Capture one clean phrase',
@@ -224,7 +409,7 @@
             pulse(171, 77, 21, pearl) +
             card(205, 49, 141, 'Incoming tip', 'Sam · $12', pearl) +
             pulse(356, 77, 21, pearl) +
-            card(390, 49, 129, 'Mymio Live', 'Alert intake', accent)
+            card(390, 49, 129, 'Yap!', 'Alert intake', accent)
           );
         if (step === 1)
           return (
@@ -717,7 +902,7 @@
       render(step) {
         if (step === 0)
           return (
-            card(21, 50, 151, 'Mymio Live', 'OBS connection', accent) +
+            card(21, 50, 151, 'Mymio', 'OBS connection', accent) +
             pulse(184, 76, 28) +
             card(224, 50, 141, 'Studio Mic', 'OBS audio input', silver) +
             pulse(375, 76, 26, steel) +

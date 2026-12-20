@@ -135,14 +135,14 @@ window.larynxGuides = [
   },
   {
     id: 'larynx-launchpad',
-    title: 'Switch effects from Launchpad',
+    title: 'Switch effects in the earlier Launchpad extension',
     summary:
       'Make a matching set of effect controls for your microphone on a Launchpad board, paired device or Stream Deck.',
     steps: [
       {
         title: 'Connect Mymio to OBS',
         detail:
-          'In Mymio Live, open Streamer, then Connections and OBS Studio. In OBS, add Larynx-FX (Voice Effects) to the input you want to control.',
+          'In a Mymio build with the original Launchpad extension, open Streamer, then Connections and OBS Studio. In OBS, add Larynx-FX (Voice Effects) to the input you want to control.',
       },
       {
         title: 'Set up the control kit',

@@ -5,19 +5,72 @@
               <h1 id="download-title" class="page-title">Download and install.</h1>
             </div>
             <p>
-              Set up Mymio Live or install the Larynx audio filters for OBS. Find optional Mymio features in <a class="install-inline" href="./addons/">Add-ons</a>.
+              Choose either app or install both. Each runs separately in your browser. The current ZIPs contain the source from GitHub. Extract the whole folder before starting.
             </p>
           </div>
+          <nav class="extra-links download-jumps" aria-label="Jump to download"><a href="#download-lyv">Lyv!</a><a href="#download-yap">Yap!</a><a href="#download-larynx">Larynx for OBS</a><a href="#download-mymio">Older Mymio preview</a></nav>
           <div class="start-grid">
+            <article id="download-lyv" aria-labelledby="download-lyv-title">
+              <h3 id="download-lyv-title">Lyv! by Mymio</h3>
+              <p class="install-platform">Windows, macOS and Linux · Current source</p>
+              <div class="actions install-links">
+                <a class="button primary" href="https://github.com/getmymio/lyv/archive/refs/heads/main.zip">Download Lyv! ZIP</a>
+                <a class="card-link" href="https://github.com/getmymio/lyv">GitHub</a>
+              </div>
+              <p class="install-note">For running your show, guests, chat and games. Install <a class="install-inline" href="https://nodejs.org/en/download">Node.js 22 or newer</a> first. You can rehearse without connecting a channel.</p>
+              <details class="install-platform-steps" open>
+                <summary>Start on Windows</summary>
+                <ol>
+                  <li>Right-click the ZIP and choose <strong>Extract All</strong>. Open the new folder.</li>
+                  <li>Double-click <code>Open Lyv!.cmd</code>. Leave the local server running while using Lyv!</li>
+                  <li>Open <a class="install-inline" href="http://127.0.0.1:8780/">your local dashboard</a> and choose <strong>Rehearsal</strong>. Try a poll with sample chat before switching to Live.</li>
+                </ol>
+              </details>
+              <details class="install-platform-steps">
+                <summary>Start on macOS or Linux</summary>
+                <ol>
+                  <li>Unzip the archive. Open a terminal in the folder that contains <code>package.json</code>.</li>
+                  <li>Run <code>npm start</code> and leave the terminal open.</li>
+                  <li>Open <a class="install-inline" href="http://127.0.0.1:8780/">127.0.0.1:8780</a> in your browser. Start in <strong>Rehearsal</strong>.</li>
+                </ol>
+              </details>
+              <a class="card-link install-guide" href="./lyv/#first-show">Your first rehearsal</a>
+            </article>
+            <article id="download-yap" aria-labelledby="download-yap-title">
+              <h3 id="download-yap-title">Yap! by Mymio</h3>
+              <p class="install-platform">Windows x64 and macOS · Current source</p>
+              <div class="actions install-links">
+                <a class="button primary" href="https://github.com/getmymio/mymio-app/archive/refs/heads/main.zip">Download Yap! ZIP</a>
+                <a class="card-link" href="https://github.com/getmymio/mymio-app">GitHub</a>
+              </div>
+              <p class="install-note">For voices, spoken alerts and dubbing. The folder is called <code>mymio-app-main</code>. Speech setup downloads several gigabytes. On Mac, speech requires Apple silicon.</p>
+              <details class="install-platform-steps" open>
+                <summary>Install on Windows</summary>
+                <ol>
+                  <li>Right-click the ZIP, choose <strong>Extract All</strong> and open the folder containing <code>setup.bat</code>.</li>
+                  <li>Double-click <code>setup.bat</code>. Keep <strong>OmniVoice</strong> selected for speech and click <strong>Install and open Yap!</strong></li>
+                  <li>Open <strong>My Voices</strong> and record a short phrase. Test in <strong>Speech sandbox</strong>. Reopen the app later with <code>Open Yap!.cmd</code>.</li>
+                </ol>
+              </details>
+              <details class="install-platform-steps">
+                <summary>Install on macOS</summary>
+                <ol>
+                  <li>Extract the ZIP and double-click <code>setup.command</code>. If asked to install Python 3.11, finish that installer and reopen the command.</li>
+                  <li>On Apple silicon, keep OmniVoice selected for speech. On Intel Mac, choose the workspace-only setup.</li>
+                  <li>Choose <strong>Install and open Yap!</strong> After setup, open <a href="http://127.0.0.1:8765/" class="install-inline">your local workspace</a>.</li>
+                </ol>
+              </details>
+              <a class="card-link install-guide" href="./yap/#first-voice">Your first spoken alert</a>
+            </article>
             <article id="download-mymio" aria-labelledby="download-mymio-title">
-              <h3 id="download-mymio-title">Mymio</h3>
+              <h3 id="download-mymio-title">Earlier Mymio preview</h3>
               <p class="install-platform">Windows x64 and macOS · v0.2.2 source preview</p>
               <div class="actions install-links">
-                <a class="button primary" href="https://github.com/getmymio/mymio-app/releases/download/v0.2.2/Mymio-0.2.2-source.zip">Download Mymio ZIP</a>
-                <a class="card-link" href="https://github.com/getmymio/mymio-app/releases">Mymio releases</a>
+                <a class="card-link" href="https://github.com/getmymio/mymio-app/releases/download/v0.2.2/Mymio-0.2.2-source.zip">Mymio v0.2.2 ZIP</a>
+                <a class="card-link" href="https://github.com/getmymio/mymio-app/releases">GitHub releases</a>
               </div>
-              <p class="install-note">The download includes the setup files for Windows and macOS. For optional tools, check <a class="install-inline" href="./addons/#install-addons">which Mymio build you need</a>.</p>
-              <details class="install-platform-steps" open>
+              <p class="install-note">For compatibility with older setups. This version predates the split into Lyv! and Yap! For the current voice tools use <a class="install-inline" href="#download-yap">Yap!</a> above.</p>
+              <details class="install-platform-steps">
                 <summary>Install on Windows</summary>
                 <ol>
                   <li>In Downloads, right-click the Mymio ZIP and open <strong>Properties</strong>. If you see <strong>Unblock</strong>, tick it and choose <strong>Apply</strong>.</li>
@@ -64,13 +117,13 @@
           </div>
           <details id="download-stats" class="install-platform-steps download-stats">
             <summary>GitHub download statistics</summary>
-            <p class="install-note">GitHub counts for Mymio setup ZIPs and Larynx Windows packages. Updated daily. Downloads can include repeat downloads by the same person.</p>
+            <p class="install-note">Counts cover published Mymio release ZIPs and Larynx packages. The current Lyv! and Yap! source ZIPs are excluded from these totals. Repeat downloads are included.</p>
             <div class="start-grid" data-download-totals aria-live="polite"></div>
             <p class="install-note" data-download-status></p>
             <details class="install-platform-steps" data-download-history hidden>
               <summary>Recent daily totals</summary>
               <table>
-                <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Mymio</th><th scope="col">Larynx</th></tr></thead>
+                <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Mymio releases</th><th scope="col">Larynx</th></tr></thead>
                 <tbody></tbody>
               </table>
             </details>

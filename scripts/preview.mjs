@@ -50,7 +50,7 @@ const server = createServer(async (request, response) => {
       ? 'home'
       : pageNames.includes(directory) ? directory : null;
     if (page) {
-      if (relative === directory) {
+      if (relative && relative === directory) {
         response.writeHead(308, { Location: pathname + '/' + url.search }).end();
         return;
       }

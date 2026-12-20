@@ -11,7 +11,7 @@
         '#how-it-works': 'workflows', '#lab': 'workflows',
         '#facecast': 'facecast', '#facecast-demo': 'facecast',
         '#guides': 'guides', '#start': 'downloads',
-        '#download-mymio': 'downloads', '#download-larynx': 'downloads',
+        '#download-mymio': 'downloads', '#download-lyv': 'downloads', '#download-yap': 'downloads', '#download-larynx': 'downloads',
       };
       const page = hash.startsWith('#guide/') ? 'guides' : destinations[hash];
       if (!page) return false;
@@ -46,6 +46,7 @@
     }
     window.dispatchEvent(new Event('mymio-motion'));
   }
+  if ($('#motion-control')) $('#motion-control').hidden = false;
   $('#motion-control')?.addEventListener('click', () => {
     motionChoice = document.documentElement.dataset.motion === 'on' ? 'off' : 'on';
     try {
@@ -175,7 +176,7 @@
       steps: [
         [
           'Arrange a board',
-          'Connect OBS in Live. Add Larynx-FX to your microphone source and map that filter to a momentary Launchpad button.',
+          'In an earlier Mymio build with Launchpad, connect OBS in Live. Add Larynx-FX to your microphone source and map that filter to a momentary Launchpad button.',
           'Button input',
         ],
         [
@@ -301,16 +302,17 @@
 
   const library = [...(window.mymioGuides ?? []), ...(window.larynxGuides ?? [])];
   const categories = (id) => {
+    if (id.startsWith('lyv-')) return id === 'lyv-launchpad' ? ['Lyv', 'Launchpad'] : ['Lyv'];
     if (id.startsWith('larynx-')) return ['Larynx'];
     if (id.startsWith('studio')) return ['Studio'];
     if (id.startsWith('facecast')) return ['Facecast', 'Live'];
-    if (id === 'launchpad') return ['Launchpad', 'Live'];
+    if (id === 'launchpad') return ['Launchpad'];
     if (['voices', 'engines', 'media-import'].includes(id)) return ['Live', 'Studio'];
     return ['Live'];
   };
   const productName = (id) =>
     categories(id)
-      .map((c) => (c === 'Live' || c === 'Studio' ? 'Mymio ' + c : c))
+      .map((c) => (c === 'Lyv' ? 'Lyv!' : c === 'Live' ? 'Yap!' : c === 'Studio' ? 'Mymio Studio' : c))
       .join(' / ');
   let filter = 'All';
   function renderGuides() {
@@ -535,7 +537,7 @@
       if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/i.test(url)) continue;
       const link = document.createElement('a');
       link.href = url;
-      link.textContent = (key === 'mymio' ? 'Mymio' : 'Larynx') + ' on GitHub';
+      link.textContent = ({ mymio: 'Yap!', lyv: 'Lyv!', larynx: 'Larynx' }[key] || key) + ' on GitHub';
       sources.append(link);
     }
     $('#source-strip').hidden = sources.childElementCount === 0;

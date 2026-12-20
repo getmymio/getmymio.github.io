@@ -1,0 +1,46 @@
+        <figure class="monitor" aria-label="Illustrated output previews">
+          <div class="output-window">
+            <div class="output-toolbar">
+              <span class="output-heading"
+                ><svg class="icon" aria-hidden="true"><use href="#waveform" /></svg>Output preview</span
+              >
+              <button
+                type="button"
+                id="motion-control"
+                class="scope-switch"
+                aria-label="Pause site animations"
+                title="Pause site animations"
+              >
+                <svg class="icon"><use href="#pause" /></svg><span>Motion on</span>
+              </button>
+            </div>
+            <div
+              id="scope"
+              class="scope-area"
+              role="img"
+              aria-label="Example donation alert in OBS"
+            ></div>
+          </div>
+          <figcaption class="monitor-foot">
+            <span class="instrument-name">Destination</span>
+            <div class="scope-modes" role="group" aria-label="Preview destination">
+              <button aria-pressed="true" data-scope="voice">Live alert</button>
+              <button aria-pressed="false" data-scope="filter">Video timeline</button>
+              <button aria-pressed="false" data-scope="mix">OBS mix</button>
+            </div>
+            <span class="sr" id="scope-desc"></span>
+          </figcaption>
+        </figure>
+<!-- experiments -->
+<section class="wrap sample-lab" aria-labelledby="sample-title">
+  <p class="eyebrow">Interactive demos</p><h2 id="sample-title">Try the controls.</h2>
+  <div class="product-grid">
+    <article class="product live"><div class="product-body">
+      <h3>Hold a spoken alert</h3><p>Step through a test donation before it appears on the overlay.</p></div>
+      <div class="product-art" data-art="live"></div></article>
+    <article class="product fx"><div class="product-body">
+      <h3>Listen to Larynx</h3><p>Compare a dry recording with the Classic Robot effect from the optional OBS plug-in.</p>
+      <a class="card-link" href="./downloads/#download-larynx">Get the filters</a></div>
+      <div class="product-art" data-art="fx"></div></article>
+  </div>
+</section>

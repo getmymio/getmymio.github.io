@@ -17,7 +17,7 @@
 
   function show(products) {
     const dates = new Map();
-    for (const [key, name] of [['mymio', 'Mymio'], ['larynx', 'Larynx']]) {
+    for (const [key, name] of [['mymio', 'Mymio releases'], ['larynx', 'Larynx']]) {
       const product = products[key];
       const card = node('article', '');
       card.append(node('h3', name));

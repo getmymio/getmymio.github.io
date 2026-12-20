@@ -1,10 +1,22 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { consoleArt } from './console.mjs';
+import { pair, productPage } from './products.mjs';
 import { project } from './public-files.mjs';
 
 const pages = {
   home: {
-    assets: ['output-preview', 'product-experiments', 'product-plates'],
+    assets: [],
+  },
+  lyv: {
+    title: 'Lyv! by Mymio — Stream control and audience games',
+    description: 'Plan the show, rehearse with sample chat, bring guests on air, run viewer games and control OBS from Lyv! by Mymio.',
+    assets: [],
+  },
+  yap: {
+    title: 'Yap! by Mymio — Local voices and spoken alerts',
+    description: 'Build your voice library, rehearse spoken alerts, set up chat personas and dub a video with Yap! by Mymio.',
+    assets: ['broadcast-story', 'output-preview', 'product-experiments', 'product-plates'],
   },
   workflows: {
     title: 'Streaming workflows',
@@ -13,7 +25,7 @@ const pages = {
   },
   addons: {
     title: 'Add-ons',
-    description: 'Install and use Facecast V1, Facecast V2, Launchpad, Studio, Trivioza, and Akustia in Mymio.',
+    description: 'Explore Yap! extensions, Lyv! stream tools and setup guides for earlier Mymio builds.',
     assets: [],
   },
   'addons/facecast-v1': {
@@ -53,12 +65,12 @@ const pages = {
   },
   guides: {
     title: 'Field guide',
-    description: 'Find and play step-by-step guides for Mymio Live, Facecast, Launchpad, Studio, and Larynx.',
+    description: 'Find and play step-by-step guides for Lyv! and Yap! by Mymio, Facecast, Launchpad, Studio, and Larynx.',
     assets: ['mymio-guides', 'larynx-guides', 'guide-art'],
   },
   downloads: {
     title: 'Downloads',
-    description: 'Download Mymio for Windows or macOS and install the Larynx audio filters for OBS.',
+    description: 'Download Lyv! and Yap!, follow setup instructions, or get Larynx microphone filters for OBS.',
     assets: ['projects', 'download-stats'],
   },
 };
@@ -70,8 +82,11 @@ export async function renderPage(name) {
   const page = pages[name];
   let markup = await readFile(path.join(project, 'index.html'), 'utf8');
 
-  if (name !== 'home') {
-    const content = await readFile(path.join(project, 'pages', name + '.html'), 'utf8');
+  if (name === 'home') {
+    markup = markup.replace('<!-- console -->', consoleArt).replace('<!-- pair -->', pair);
+  } else {
+    let content = await readFile(path.join(project, 'pages', name + '.html'), 'utf8');
+    if (name === 'lyv' || name === 'yap') content = productPage(name, content);
     markup = markup
       .replace('data-page="home"', 'data-page="' + name + '"')
       .replace(/<title>[^<]*<\/title>/, '<title>' + page.title + ' | Mymio</title>')
@@ -88,7 +103,7 @@ export async function renderPage(name) {
   } else {
     markup = markup.replace('data-destination="' + name + '"', 'data-destination="' + name + '" aria-current="page"');
   }
-  const enabledAssets = new Set(['editorial-motion', ...page.assets]);
+  const enabledAssets = new Set(['editorial-motion', 'products', ...page.assets]);
   return markup.replace(/^    <(?:link|script)\b[^\n]*assets\/([\w-]+)\.(?:css|js)"[^\n]*\r?\n/gm,
     (line, name) => enabledAssets.has(name) ? line : '');
 }

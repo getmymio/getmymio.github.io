@@ -9,7 +9,7 @@
     water: ['Try a sip or a spill', 'Automatic mode lifts the bottle. In tracked-hand mode, pinch it and guide it toward your mouth. A missed pour leaves droplets for about 12 seconds.'],
     wardrobe: ['Wear an outfit', 'Choose one yourself or let a viewer redeem it. The timer is 60 seconds by default and adjustable from 10 seconds to 10 minutes.'],
     cleanup: ['Clean the stage', 'Tomatoes stay for 1 minute and wheelchairs for 3. The maid’s wipe can clear tomatoes early and dry the avatar while the wheelchair stays intact.'],
-    winter: ['Try the Christmas pack', 'Turn on snowfall or launch a six-snowball barrage. In Mymio Live, snowfall can sit over your avatar or run as a separate OBS Browser Source.'],
+    winter: ['Try the Christmas pack', 'Turn on snowfall or launch a six-snowball barrage. In Yap! by Mymio, snowfall can sit over your avatar or run as a separate OBS Browser Source.'],
   };
 
   const outfits = {
@@ -71,7 +71,7 @@
           <p class="fc-status" aria-live="polite" aria-atomic="true"></p>
         </div>
       </div>
-      <div class="fc-foot"><span>Browser demonstration. Camera access is not needed.</span><span>Facecast in Mymio Live</span></div>
+      <div class="fc-foot"><span>Browser demonstration. Camera access is not needed.</span><span>Facecast in Yap! by Mymio</span></div>
     </div>`;
 
   const tablist = mount.querySelector('.fc-tabs');

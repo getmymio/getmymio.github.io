@@ -96,6 +96,40 @@ test('each download matches the advertised version and includes its installer in
   assert.ok(larynx.card.includes('%PROGRAMDATA%\\obs-studio\\plugins'));
 });
 
+test('each current app has a working path from home to setup, the right source archive and an independent first run', () => {
+  const home = documents.get('index.html');
+  for (const [app, name, repo, start, guide] of [
+    ['lyv', 'Lyv!', 'lyv', 'Open Lyv!.cmd', 'lyv-rehearsal'],
+    ['yap', 'Yap!', 'mymio-app', 'Open Yap!.cmd', 'voices'],
+  ]) {
+    const page = documents.get(app + '/index.html');
+    assert.ok(page && references(home).includes('./' + app + '/'));
+    assert.ok(page.includes('<h1>' + name + ' <span>by Mymio</span></h1>'));
+    assert.ok(page.includes('data-destination="' + app + '" aria-current="page"'));
+    assert.ok(references(page).includes('../downloads/#download-' + app));
+    assert.ok(references(page).includes('../guides/#guide/' + guide));
+    const card = downloadPage.split('id="download-' + app + '"')[1].split('</article>')[0];
+    assert.ok(card.includes(start));
+    assert.equal(references(card)[0], 'https://github.com/getmymio/' + repo + '/archive/refs/heads/main.zip');
+    assert.ok(!card.includes('v0.2.2'));
+  }
+});
+
+test('the game library and the voice previews ship with their own media and controls', () => {
+  const lyv = documents.get('lyv/index.html');
+  const yap = documents.get('yap/index.html');
+  const art = references(lyv).filter(url => url.includes('/lyv-games/'));
+  assert.equal(new Set(art).size, 34);
+  for (const mode of ['poll', 'quiz', 'lake']) {
+    assert.ok(lyv.includes('data-view="' + mode + '"') && lyv.includes('data-screen="' + mode + '"'));
+  }
+  for (const file of ['product-plates.js', 'output-preview.js']) {
+    assert.ok(references(yap).includes('../assets/' + file));
+    assert.ok(!references(lyv).includes('../assets/' + file));
+  }
+  assert.ok(yap.includes('data-art="live"') && yap.includes('data-art="fx"'));
+});
+
 test('local fragments and deep links reach the right published page', async () => {
   const context = { window: {} };
   for (const file of ['assets/mymio-guides.js', 'assets/larynx-guides.js']) {
@@ -154,6 +188,6 @@ test('the homepage links to all public entry pages and the add-on catalog links 
     const ids = [...guide.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(ids.length, new Set(ids).size, 'Duplicate fragment in ' + guidePath);
   }
-  assert.match(addons, /Open <strong>Add-ons<\/strong> in the Mymio sidebar/);
+  assert.match(addons, /Open <strong>Add-ons<\/strong> in the Yap! sidebar/);
   assert.match(addons, /Using the public Mymio v0\.2\.2 preview/);
 });

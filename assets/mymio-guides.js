@@ -1,5 +1,229 @@
 window.mymioGuides = [
   {
+    id: 'lyv-rehearsal',
+    title: 'Rehearse your first show',
+    summary: 'Walk through your cues and put a test message on screen before connecting a channel.',
+    steps: [
+      {
+        title: 'Start in Rehearsal',
+        detail:
+          'Run Lyv! with Node.js 22 or newer. Open the dashboard at 127.0.0.1:8780, leave Control mode on Rehearsal and check the readiness list.',
+      },
+      {
+        title: 'Run your cues',
+        detail:
+          'In Cue Cards, create a plan or select an existing one. Start it, open the teleprompter and use Next cue to move through your notes.',
+      },
+      {
+        title: 'Check the display',
+        detail:
+          'In Audience → Simulate chat, send a test message. Approve it if held, choose Feature and open the rehearsal display. Live has its own workspace.',
+      },
+    ],
+    features: [
+      'Local rehearsal with simulated chat and polls',
+      'Run of show with scripts and cue timers',
+      'Private teleprompter and separate viewer display',
+      'Workspace backup for both control modes',
+    ],
+  },
+  {
+    id: 'lyv-chat',
+    title: 'Put a viewer question on screen',
+    summary: 'Pick a message from live chat, check what viewers see and clear it when you’ve answered.',
+    steps: [
+      {
+        title: 'Connect chat',
+        detail:
+          'Switch Control mode to Live. Open Live desk and choose Connect for your platform. Follow the provider prompts and check that chat is arriving.',
+      },
+      {
+        title: 'Review a message',
+        detail:
+          'Set words to hold in Audience → Message filter. In Live desk, review any held messages. Choose Approve to make a question eligible for display.',
+      },
+      {
+        title: 'Feature and clear',
+        detail:
+          'Choose Feature, then Open live display to check the question. Use Clear feature when you’re done. For OBS, copy the Featured chat source from Widgets.',
+      },
+    ],
+    features: [
+      'Twitch, Kick and YouTube connections',
+      'Moderation actions depend on your channel permissions',
+      'A dedicated OBS source for the featured message',
+      'Channel polls where the provider supports them',
+    ],
+  },
+  {
+    id: 'lyv-guests',
+    title: 'Bring a guest or phone camera into OBS',
+    summary: 'Check a camera and microphone backstage before you let viewers see or hear them.',
+    steps: [
+      {
+        title: 'Send an invite',
+        detail:
+          'Open Guest Room. For another device, set up HTTPS under Guest access. Choose Invite guest or Add phone camera, then share only the invitation link.',
+      },
+      {
+        title: 'Check backstage',
+        detail:
+          'Have the guest allow camera and microphone access. Select their feed and Start private preview. With headphones on, use Listen to preview and Talk to guest.',
+      },
+      {
+        title: 'Take the feed live',
+        detail:
+          'Paste the address from Copy OBS URL into an OBS Browser Source. In Live mode, choose Take live and check for OBS playing. Rehearsal keeps the preview private.',
+      },
+    ],
+    features: [
+      'Temporary HTTPS link or your own public address',
+      'Private talkback and host recording',
+      'A separate OBS address for each feed',
+      'Reusable camera presets',
+    ],
+  },
+  {
+    id: 'lyv-obs',
+    title: 'Connect OBS and show a widget',
+    summary: 'Use a browser source for what viewers see and a WebSocket connection to control OBS from Lyv!',
+    steps: [
+      {
+        title: 'Add an overlay',
+        detail:
+          'In Widgets, pick a visible widget under Browser Sources. Choose Copy source URL and paste it into an OBS Browser Source. Test rehearsal URLs in a private scene.',
+      },
+      {
+        title: 'Connect controls',
+        detail:
+          'Enable the server under OBS → Tools → WebSocket Server Settings. In Lyv! switch to Live, open OBS and enter the matching port and password. Choose Connect to OBS.',
+      },
+      {
+        title: 'Check the scene',
+        detail:
+          'Before broadcasting, select a scene and use Switch scene. Confirm the program scene in OBS. When you go live, use the Live widget URL in your broadcast scene.',
+      },
+    ],
+    features: [
+      'Individual widget sources or all visible widgets together',
+      'Separate rehearsal and live source URLs',
+      'OBS program scene selection and recording controls',
+      'Live Launchpad shortcuts for OBS',
+    ],
+  },
+  {
+    id: 'lyv-launchpad',
+    title: 'Build a Lyv! control board',
+    summary: 'Use the built-in Launchpad to give one button two jobs while you’re presenting.',
+    steps: [
+      {
+        title: 'Make a board',
+        detail:
+          'In Rehearsal, open Launchpad and choose New board. Give it a name, add a button for your show notes and set its action to Next cue.',
+      },
+      {
+        title: 'Set a hold action',
+        detail:
+          'Open Behavior and shortcut and select Tap and hold. Keep Next cue for a tap and choose Previous cue for a hold. Save the board.',
+      },
+      {
+        title: 'Test both actions',
+        detail:
+          'Choose Open desktop Launchpad. Start a plan with two or more cues in Cue Cards. Tap once to advance, then hold for 0.6 seconds to go back.',
+      },
+    ],
+    features: [
+      'Custom buttons, action sequences and shortcuts',
+      'Pin a button to every board',
+      'Cycle options or run actions on press and release',
+      'Desktop pop-out and paired remote control',
+    ],
+  },
+  {
+    id: 'lyv-quiz',
+    title: 'Host a multiple-choice quiz',
+    summary: 'Collect one answer per viewer and reveal the vote split alongside the correct answer.',
+    steps: [
+      {
+        title: 'Write a question',
+        detail:
+          'In Quiz → Question bank, add a question with two to five choices. Pick the correct option and assign points. An empty bank also offers Load example quiz.',
+      },
+      {
+        title: 'Open answers',
+        detail:
+          'Connect chat in Live desk. Enable Accept viewer answers in chat, set the timer and choose Start quiz. If hidden, select Show quiz on display. Viewers type !answer A or another option letter.',
+      },
+      {
+        title: 'Reveal the result',
+        detail:
+          'Choose Reveal answer to show the correct choice and vote totals. Check team scores separately, then choose Next question or Finish quiz.',
+      },
+    ],
+    features: [
+      'Built into Lyv! with no add-on installation',
+      'Optional teams and configurable points',
+      'Timed or untimed questions',
+      'Dedicated quiz output for OBS',
+    ],
+  },
+  {
+    id: 'lyv-games',
+    title: 'Run a co-op game with chat',
+    summary: 'Try Co-op Farm with a simulated crowd, then show a shared round in landscape and portrait.',
+    steps: [
+      {
+        title: 'Pick a game',
+        detail:
+          'Choose Rehearsal → Games and open Co-op Farm. Start rehearsal, set the rehearsal size to 20 and choose Add players.',
+      },
+      {
+        title: 'Try a crowd turn',
+        detail:
+          'Select Send crowd to work, then Submit crowd orders. Watch the farm change. Under Try a move, send !game for help or !score to check a player’s points.',
+      },
+      {
+        title: 'Share the round',
+        detail:
+          'In Live, connect chat and start a round. Use Copy 16:9 OBS or Copy 9:16 OBS and paste each URL into its own Browser Source. Select Show on OBS when ready.',
+      },
+    ],
+    features: [
+      'Local simulated crowds of 20, 50 or 80',
+      'Individual viewer moves and shared objectives',
+      'Private player stats and a chat prompt',
+      'Landscape and portrait views of one round',
+    ],
+  },
+  {
+    id: 'lyv-fishing',
+    title: 'Open a fishing lake during a break',
+    summary: 'Give viewers a spot on the dock and let them compete for the best catch while you’re away.',
+    steps: [
+      {
+        title: 'Open the dock',
+        detail:
+          'In Fishing, set a round length and choose Start fishing. Keep Automatic reeling on when stream delay would make it hard to react to a bite.',
+      },
+      {
+        title: 'Try a cast',
+        detail:
+          'In Rehearsal, choose a simulated viewer. Try !chair to sit and !fish to cast. With automatic reeling off, send !reel when a fish bites.',
+      },
+      {
+        title: 'Show the results',
+        detail:
+          'For a live round, connect chat, start Fishing in Live mode and use Copy OBS link for your break scene. Viewers can type !bucket for points. Choose Finish round to see the standings.',
+      },
+    ],
+    features: [
+      'Three baits with different catch odds',
+      'Species points plus one point per full 100 grams',
+      'Optional angler numbers in place of chat names',
+      'Pause, resume or finish a round manually',
+    ],
+  },
+  {
     id: 'voices',
     title: 'Create your voice',
     summary:
@@ -255,9 +479,9 @@ window.mymioGuides = [
   },
   {
     id: 'launchpad',
-    title: 'Put your stream on a board',
+    title: 'Use the earlier Mymio Launchpad extension',
     summary:
-      'Open Launchpad to create button boards for alert delivery, OBS and Larynx-FX controls.',
+      'Use the separate Launchpad add-on in a compatible build for alerts, OBS and Larynx-FX. Lyv! has its own built-in board.',
     steps: [
       {
         title: 'Arrange your controls',
@@ -345,6 +569,62 @@ window.mymioGuides = [
       'Source audio track selection, editable cuts and saved versions',
       'Landscape, vertical and square framing, plus optional SRT export',
       'Cover frames, YouTube chapters, posting copy and a handoff to Voiceover',
+    ],
+  },
+  {
+    id: 'revoice',
+    title: 'Dub a video with Revoice',
+    summary: 'Review who said what, approve the translation and compare the new dialogue against the original.',
+    steps: [
+      {
+        title: 'Prepare the clip',
+        detail:
+          'Open Revoice in Add-ons. Import a video you can use or paste its YouTube link. Choose the languages and an excerpt up to six minutes, then select Prepare audio editor.',
+      },
+      {
+        title: 'Review the voices',
+        detail:
+          'Play the speaker tracks against the picture. Assign any overlapping dialogue, mark the timeline reviewed and prepare the script. Edit the translation before approving it.',
+      },
+      {
+        title: 'Compare the dub',
+        detail:
+          'Assign a verified My Voices profile to each dubbed track and generate the dub. Compare A · Original with B · Translated at the same time. Open Files & downloads to save the result.',
+      },
+    ],
+    features: [
+      'Timestamped speaker tracks and background audio',
+      'Editable dialogue, masks and focused separation',
+      'Track or project A/B playback',
+      'Optional lip-sync and subtitle export',
+    ],
+  },
+  {
+    id: 'akustia',
+    title: 'Turn a song idea into a music video',
+    summary: 'Create a short music preview in the Akustia add-on, then pair the finished audio with your artwork.',
+    steps: [
+      {
+        title: 'Describe the music',
+        detail:
+          'Open Akustia and check Model setup for Create music. Choose an instrumental or a song with vocals. Describe the instruments and mood, then add lyrics if you want singing.',
+      },
+      {
+        title: 'Listen first',
+        detail:
+          'Try a 30-second preview with one verse or chorus. Open the finished job in Render queue to listen, then adjust the direction and render a longer take.',
+      },
+      {
+        title: 'Add your artwork',
+        detail:
+          'Open Quick Video, choose your finished mix and add artwork. Set the timing, preview the visualizer and queue the video. Open the completed render to download your MP4.',
+      },
+    ],
+    features: [
+      'Song prompt helper and singing language',
+      'Create or replace vocals with permitted recordings',
+      'Saved versions and waveform previews',
+      'Artwork, audio-reactive effects and lyric videos',
     ],
   },
   {
