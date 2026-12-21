@@ -209,13 +209,13 @@
       },
     },
     'lyv-games': {
-      headings: ['Rehearse Co-op Farm with a crowd', 'Send orders to the same farm', 'Use two views of one game'],
+      headings: ['Rehearse Chatterfield Farm with a crowd', 'Send orders to the same farm', 'Use two views of one game'],
       render(step) {
         if (step === 0)
-          return strip(21, 235, 'deck', 'Co-op Farm', 'Add players', silver) + pulse(268, 78, 46) +
+          return strip(21, 235, 'deck', 'Chatterfield Farm', 'Add players', silver) + pulse(268, 78, 46) +
             Array.from({ length: 20 }, (_, i) => dot(344 + (i % 5) * 36, 50 + Math.floor(i / 5) * 20, accent, 5)).join('');
         if (step === 1)
-          return card(21, 51, 197, 'Submit crowd orders', '20 players', accent) + pulse(230, 79, 42) +
+          return card(21, 51, 197, 'Play crowd actions', '20 players', accent) + pulse(230, 79, 42) +
             box(283, 45, 236, 72) + grid(283, 45, 236, 72, 6, 2) +
             Array.from({ length: 12 }, (_, i) => {
               const x = 303 + (i % 6) * 39;

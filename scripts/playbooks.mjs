@@ -1,0 +1,83 @@
+// One main action per message. Brackets mark complete Twitch commands in the guide copy.
+export const playbooks = {
+  rift: {
+    pace: 'Up to 5 minutes',
+    mode: 'Team battle',
+    opener: '!class ranger',
+    steps: [
+      ['Pick your champion', 'Choose [!class ranger] in your first six seconds or while you respawn. Your champion moves and fights automatically. Use [!push] to clear minions, [!cut] to target champions or [!guard] to protect an ally.'],
+      ['Cross the river', 'Try [!hunt] for a shield and 15 XP, or [!gank mid] to cross the jungle into the middle lane. A champion kill earns 18 XP. At level 2 use [!skill], then unlock [!dash], [!ult] and [!rally] at levels 3, 4 and 5.'],
+      ['Break through', 'Type [!siege] in range of a tower with an allied minion beside you. Once it falls, follow your wave through that lane and siege the core. Keep enemy champions off your last few minions.'],
+    ],
+    invite: 'Ruby vs Azure! Type !join to pick up a champion, then !push to clear the lane. Who’s going to sneak through the jungle with !gank mid?',
+    host: 'Keep the scoreboard up for 45 seconds if two or more viewers finish. Ask who saved the match. Each player can honor someone on either side with [!honor #8], replacing 8 with a player number. Each honor adds two points to KDA for the MVP award.',
+    help: '[!league] gives a public match update.',
+  },
+  village: {
+    pace: '4 minutes',
+    mode: 'Co-op survival',
+    opener: '!mine',
+    steps: [
+      ['Light the furnace', 'The first job starts the clock. Use [!mine] for coal and [!stoke] to burn it. Workers repeat their jobs every six seconds. Wait for the first batch before switching jobs or you lose that work.'],
+      ['Feed the village', 'Pair [!hunt] with [!cook] for steady meals. Gather timber with [!fell] and use [!build walls] to slow heat loss. The first upgrade costs four timber per group of up to four active workers. Pick another job after building.'],
+      ['Answer a flare', 'When a flare appears, send [!rescue] to bring a survivor home and restore hope. Use [!tend] to warm the coldest teammate or [!rest] to recover indoors before you freeze.'],
+    ],
+    invite: 'Three blizzards, one village. Type !join, then pick a job. We need !mine and !stoke on the furnace, plus !hunt and !cook for dinner. Who’s on rescue?',
+    host: 'Give new arrivals the job the village needs most. Ask miners to call out full stores and switch to rescue duty. Before each storm, check whether the cooks and firekeepers have enough supplies.',
+    help: '[!winter] gives the forecast and a suggested job.',
+  },
+  estate: {
+    pace: '16 markets',
+    seconds: 14,
+    mode: 'Property race',
+    opener: '!roll 2',
+    steps: [
+      ['Choose your landing', 'Start with 13 coins. Send [!roll] to travel one to six spaces for full prizes. For a smaller reward, steer one, two or three spaces with an order like [!roll 2].'],
+      ['Trade instead of rolling', 'Use the circled district number. [!buy 3] buys a Studio deed for 10 coins. [!bid 3 5] offers five for a discount lot. You can bid three, five or seven. Trading moves you one space without a landing prize.'],
+      ['Time the sale', 'Collect rent automatically after each market. Spend seven coins with [!build 3] to upgrade a Studio deed or send [!sell 3] when Studio is hot. Watch the Next sign to plan your exit.'],
+    ],
+    invite: 'Type !join to get your piece and 13 coins. Who can finish richest in 16 markets? Try !roll for a prize or !bid 3 5 to chase a Studio bargain.',
+    host: 'Choose a map before the first order. Ask chat to predict which district will attract the most bids. When a discount lot sells, call out the price and ask if anyone would have paid full value.',
+    help: '[!market 3] quotes Studio. [!portfolio] shares your balance and landing options publicly.',
+  },
+  farm: {
+    pace: 'No time limit',
+    mode: 'Co-op farming',
+    opener: '!talk Pip',
+    steps: [
+      ['Meet the baker', 'Type [!talk Pip] to accept a bread order. He needs two grain and a visit to the mill. Plant [!sow grain], then send [!water] to cut a quarter off the remaining growing time.'],
+      ['Take the long way', 'Visit with [!go mill] and collect eggs with [!coop] while the grain grows. Try [!work] to pick the best-paying available chore. A job left untouched earns an extra coin every 12 seconds, up to four.'],
+      ['Make the delivery', 'Wait for the gold check and type [!reap]. Send [!sell] to sell spare goods. The market keeps Pip’s grain aside. Finish with [!deliver] for 12 coins, two crates and a completed request.'],
+    ],
+    invite: 'The bakery needs grain! Send !join, then !talk Pip to take the order. Plant with !sow grain and visit the mill with !go mill. Who’ll make the first delivery?',
+    host: 'Set a short goal such as three town deliveries. Invite a second group to meet Mara with [!talk Mara]. Ask them to collect apples at [!orchard] and check the pasture while the grain grows.',
+    help: '[!quest] repeats a farmer’s current request.',
+  },
+  climber: {
+    pace: 'First to ledge 28',
+    mode: 'Live race',
+    opener: '!vault left',
+    steps: [
+      ['Pick a ridge', 'Start with five stamina and a rope. Try [!vault left] for two ledges at a cost of two stamina. [!hop right] gains one ledge and restores one stamina. The leader pulls the red line up. Fall below it and you’re out.'],
+      ['Read the wind', 'Spend four stamina with [!dash] for a three-ledge leap. Wind decides your landing side. Equip [!spikes] to stop slipping on ice or [!rope] to shorten a fall. A camp refills stamina.'],
+      ['Dodge or shove', 'Spend two stamina with [!push] to shove a rival on your ridge at your height or one ledge higher. Target a number with [!push #7]. Use [!turn] to dodge across the gap or [!brace] to counter a shove.'],
+    ],
+    invite: 'Race me to ledge 28! Type !join and open with !vault left or !hop right. A nearby rival can !push you down. Can you time a !brace?',
+    host: 'Call the wind before a big dash. If the front two climbers share a ridge, ask whether they’ll shove or race. Give the last person above the red line a shout-out.',
+    help: '[!score] confirms a climber’s player number and points. Height decides the winner.',
+  },
+  dungeon: {
+    pace: 'Up to 60 turns',
+    seconds: 26,
+    mode: 'Co-op adventure',
+    opener: '!strike in 1',
+    steps: [
+      ['Read the next hit', 'Choose [!class warden] before your first turn resolves. Look at the attack in each numbered room. Send [!strike in 1] to attack in room 1 or [!guard in 4] to protect acting heroes in room 4 from a heavy hit.'],
+      ['Steal a rune', 'A guardian doing a Wind-up deals no damage this turn. If room 2 has a Sun or Moon chest, send [!search in 2]. On a later turn use [!flare in 3] to spend the rune against the guardian in room 3.'],
+      ['Open the portal', 'Clear any three rooms on each floor. On floor two, [!path force] strengthens skills and [!path grace] helps heal your room. Your path lasts through the dragon fight. Keep an eye on the turn limit.'],
+    ],
+    invite: 'Six floors, one dragon, 60 turns! Type !join and find your hero. Send !strike in 1 to attack room 1. Who’ll take !class warden and cover a big hit?',
+    host: 'Ask one player in each room to call out the next hit. When a chest is safe, invite several heroes to search it on the same turn. Each eligible hero gets a rune for one shared chest charge.',
+    help: '[!scout] suggests an order for the hero who asks.',
+  },
+};

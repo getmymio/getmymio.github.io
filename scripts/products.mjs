@@ -1,4 +1,5 @@
 import { games } from './games.mjs';
+import { gameCard, shelfGames } from './game-guides.mjs';
 
 // Shared site copy and illustrations are rendered into HTML for direct links and no-JS reading.
 const tools = {
@@ -19,7 +20,7 @@ const tools = {
       ['02', 'On camera', 'Guests & phone cameras', 'Bring guests into a waiting room, check their feed and decide who appears on screen. Share a guest link only with the people joining.', 'lyv-guests'],
       ['03', 'At the controls', 'Launchpad & OBS', 'Put scene switches and repeated actions on a board. Set up a tap, a hold or a toggle, then test the sequence in rehearsal.', 'lyv-launchpad'],
       ['04', 'In the room', 'Live desk & widgets', 'Follow Twitch, YouTube and Kick chats, moderate messages and feature comments. Use widgets to show a vote or a question in OBS.', 'lyv-chat'],
-      ['05', 'Game night', '34 chat games & a quiz', 'Let viewers manage a farm together or take individual turns in a campaign. For a quiz, choose questions, open voting and reveal the score.', 'lyv-games'],
+      ['05', 'Game night', 'Six chat games & a quiz', 'Let viewers manage a farm together or take individual turns in a campaign. For a quiz, choose questions, open voting and reveal the score.', 'lyv-games'],
       ['06', 'Between segments', 'A fishing break', 'Leave the lake on screen. Viewers pull up a chair with !chair, cast with !fish and check their catch with !bucket.', 'lyv-fishing'],
     ],
     extra: 'Want to add a voice to a tip?',
@@ -72,7 +73,7 @@ function preview(id) {
     <div class="mini-head"><b>${tools[id].brand}</b><span>${id === 'lyv' ? 'Live desk' : 'Speech sandbox'}</span><span class="mini-indicator">${id === 'lyv' ? 'Rehearsal' : 'Private'}</span></div>
     ${id === 'lyv' ? `<div class="mini-lyv">
       <div class="mini-poll"><small>Audience poll</small><b>What should we play next?</b>
-        <span>Co-op Farm <b>62%</b></span><span>Fishing <b>38%</b></span></div>
+        <span>Chatterfield Farm <b>62%</b></span><span>Fishing <b>38%</b></span></div>
       <div class="mini-cues"><small>Cue Cards</small><span>01 &nbsp; Opening</span><span>02 &nbsp; Poll</span><span>03 &nbsp; Game</span></div></div>` :
     `<div class="mini-yap"><small>Donation preview</small><b>“That was a close one!”</b><div class="mini-wave">${sound}</div>
       <div class="mini-play">▶ &nbsp; 0:02 <span>Everyday take</span></div></div>`}
@@ -95,10 +96,11 @@ function gameShelf() {
         <button type="button" aria-label="Next games" data-dir="1">${arrow}</button>
       </div>
     </div>
-    <div class="games-list">${games.map(([id,title,genre,description]) =>
-      `<article data-genre="${genre}"><img loading="lazy" alt="" width="480" height="270" src="./assets/lyv-games/${id}.webp">
-         <small>${genre}</small><h3>${title}</h3><p>${description}</p></article>`).join('')}</div>
-    <a class="addon-text-link" href="./guides/#guide/lyv-games">Host your first game ${arrow}</a>
+    <div class="games-list">${shelfGames.map(game => gameCard(game)).join('')}</div>
+    <div class="actions">
+      <a class="button" href="./lyv/games/">Browse video guides ${arrow}</a>
+      <a class="text-action" href="./guides/#guide/lyv-games">Host your first game</a>
+    </div>
   </section>`;
 }
 
@@ -110,7 +112,8 @@ export function productPage(id, template) {
     <div><p class="eyebrow">${product.kind}</p><h1>${product.brand} <span>by Mymio</span></h1>
       <h2>${product.title}</h2><p>${product.intro}</p><div class="actions">
       <a class="button" href="./downloads/#download-${id}">Get ${product.brand} ${arrow}</a>
-      <a class="text-action" href="#${product.id}">${product.first}</a></div>
+      <a class="text-action" href="#${product.id}">${product.first}</a>
+      ${id === 'lyv' ? `<a class="text-action" href="./lyv/games/">Game guides ${arrow}</a>` : ''}</div>
     </div>
     <div class="family-art">${monitor}</div>
   </section>`;

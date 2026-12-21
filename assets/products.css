@@ -139,7 +139,13 @@
 .games-list small { font: 12px var(--mono); color: var(--muted); display:block; margin: 20px 0 6px; }
 .games-list h3 { font-size: clamp(20px,1.8vw,27px); letter-spacing:-.04em; line-height:1.2; }
 .games-list p { color:var(--muted); margin-top: 10px; text-wrap: pretty; }
-.shelf .addon-text-link { display: inline-flex; align-items: center; gap: 8px; }
+.games-list article > a, .game-cover { display: block; position: relative; }
+.game-cover .icon {
+  position: absolute; bottom: 12px; right: 12px; border-radius: 50%; padding: 8px;
+  width: 42px; height: 42px; color: white; fill: currentColor; background: #1a1817da; stroke-width: 1px;
+}
+.games-list a:is(:hover,:focus-visible) :is(h2,h3) { color: var(--accent); }
+.games-list a:is(:hover,:focus-visible) .icon { background: var(--accent); }
 .common-questions h2 { margin-top: 0; }
 .common-questions summary { cursor: pointer; font-size: 18px; font-weight: 600; letter-spacing: -.03em; padding-block: 17px; }
 .common-questions summary:hover { color: var(--accent); }

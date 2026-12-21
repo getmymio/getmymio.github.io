@@ -13,7 +13,7 @@ const documents = new Map(await Promise.all(
 ));
 const downloadPage = documents.get('downloads/index.html');
 const references = (markup) =>
-  Array.from(markup.matchAll(/\b(?:href|src)\s*=\s*(["'])(.*?)\1/g), (match) => match[2]);
+  Array.from(markup.matchAll(/\b(?:href|src|poster)\s*=\s*(["'])(.*?)\1/g), (match) => match[2]);
 
 async function assertPublicFile(filename) {
   const info = await stat(path.join(output, filename)).catch((error) => {
@@ -59,6 +59,38 @@ test('the Pages build includes public resources and excludes local production fi
   for (const filename of ['assets/audio/dry.mp3', 'assets/audio/fx.mp3']) {
     await assertPublicFile(filename);
   }
+});
+
+test('Lyv game guides have a matching clip, playable orders and host instructions', async () => {
+  const shelf = references(documents.get('lyv/index.html'));
+  const library = documents.get('lyv/games/index.html');
+  assert.ok(library && shelf.includes('../lyv/games/'), 'Missing game guide directory on the Lyv page');
+  assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-six-games\.mp4"/);
+  assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-six-games\.vtt"/);
+  const ids = [...library.matchAll(/href="\.\.\/\.\.\/lyv\/games\/([a-z]+)\/"/g)].map(match => match[1]);
+  assert.deepEqual(ids.toSorted(), ['climber', 'dungeon', 'estate', 'farm', 'rift', 'village']);
+  const invitations = new Set();
+  for (const id of ids) {
+    assert.ok(shelf.includes(`../lyv/games/${id}/`));
+    const page = documents.get(`lyv/games/${id}/index.html`);
+    const [player] = page.match(/<video\b[^>]*\bid="game-video"[^>]*>/) ?? [];
+    assert.ok(player?.includes(`src="../../../assets/games/clips/${id}.mp4"`));
+    assert.ok(player.includes(`poster="../../../assets/lyv-games/${id}.webp"`));
+    assert.ok(references(page).includes(`../../../assets/games/clips/${id}-mobile.mp4`));
+    assert.ok(references(page).includes(`../../../assets/games/tutorials/${id}.mp4`));
+    assert.ok(references(page).includes(`../../../assets/games/tutorials/${id}.vtt`));
+    await assertPublicFile(`assets/lyv-games/${id}-mobile.webp`);
+    assert.match(player, /\bcontrols\b/);
+    assert.match(player, /\bplaysinline\b/);
+    assert.doesNotMatch(player, /\bautoplay\b/);
+    assert.match(page, /Start rehearsal.*?Start live round/s);
+    assert.match(page, /1920 × 1080.*?1080 × 1920/s);
+    assert.match(page, /Music.*?Sound effects/s);
+    const invitation = page.match(/<p id="chat-invite">([^<]+)<\/p>/)?.[1];
+    assert.ok(invitation?.includes('!join') && /!\w+/.test(invitation.replace('!join', '')), id);
+    invitations.add(invitation);
+  }
+  assert.equal(invitations.size, ids.length);
 });
 
 function downloadCard(product) {
@@ -119,7 +151,7 @@ test('the game library and the voice previews ship with their own media and cont
   const lyv = documents.get('lyv/index.html');
   const yap = documents.get('yap/index.html');
   const art = references(lyv).filter(url => url.includes('/lyv-games/'));
-  assert.equal(new Set(art).size, 34);
+  assert.equal(new Set(art).size, 6);
   for (const mode of ['poll', 'quiz', 'lake']) {
     assert.ok(lyv.includes('data-view="' + mode + '"') && lyv.includes('data-screen="' + mode + '"'));
   }

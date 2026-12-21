@@ -170,17 +170,17 @@ window.mymioGuides = [
   {
     id: 'lyv-games',
     title: 'Run a co-op game with chat',
-    summary: 'Try Co-op Farm with a simulated crowd, then show a shared round in landscape and portrait.',
+    summary: 'Try Chatterfield Farm with a simulated crowd, then show a shared round in landscape and portrait.',
     steps: [
       {
         title: 'Pick a game',
         detail:
-          'Choose Rehearsal → Games and open Co-op Farm. Start rehearsal, set the rehearsal size to 20 and choose Add players.',
+          'Choose Rehearsal → Games and open Chatterfield Farm. Start rehearsal, set the rehearsal size to 20 and choose Add players.',
       },
       {
-        title: 'Try a crowd turn',
+        title: 'Give the farmers a job',
         detail:
-          'Select Send crowd to work, then Submit crowd orders. Watch the farm change. Under Try a move, send !game for help or !score to check a player’s points.',
+          'Select Send crowd to work, wait a second, then select Play crowd actions. Under Try a move, send !talk Pip to meet the baker and start your own delivery.',
       },
       {
         title: 'Share the round',

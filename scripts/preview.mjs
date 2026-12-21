@@ -25,6 +25,7 @@ const types = {
   '.wav': 'audio/wav',
   '.mp4': 'video/mp4',
   '.webm': 'video/webm',
+  '.vtt': 'text/vtt; charset=utf-8',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain',
@@ -72,22 +73,44 @@ const server = createServer(async (request, response) => {
     }
     const target = await realpath(path.join(root, filename));
     const resolved = path.relative(root, target).split(path.sep).join('/');
+    const file = await stat(target);
     if (
       (!publicFiles.includes(resolved) && !resolved.startsWith('assets/')) ||
-      !(await stat(target)).isFile()
+      !file.isFile()
     ) {
       response.writeHead(404).end();
       return;
     }
-    response.writeHead(200, {
-      'Content-Type': types[path.extname(target).toLowerCase()] || 'application/octet-stream',
+    const type = types[path.extname(target).toLowerCase()] || 'application/octet-stream';
+    const headers = {
+      'Content-Type': type,
+      'Content-Length': file.size,
       'Cache-Control': 'no-store',
-    });
+    };
+    // A browser requests a single byte range when seeking or changing camera layouts.
+    let range;
+    if (type.startsWith('video/')) {
+      headers['Accept-Ranges'] = 'bytes';
+      const match = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range ?? '');
+      if (request.method === 'GET' && match && (match[1] || match[2])) {
+        const start = match[1] ? Number(match[1]) : Math.max(0, file.size - Number(match[2]));
+        const end = match[1] && match[2] ? Math.min(file.size - 1, Number(match[2])) : file.size - 1;
+        if (start > end) {
+          response.writeHead(416, { 'Content-Range': `bytes */${file.size}` }).end();
+          return;
+        }
+        headers['Content-Range'] = `bytes ${start}-${end}/${file.size}`;
+        headers['Content-Length'] = end - start + 1;
+        range = { start, end };
+      }
+    }
+    response.writeHead(range ? 206 : 200, headers);
     if (request.method === 'HEAD') response.end();
-    else
-      createReadStream(target)
-        .on('error', () => response.destroy())
-        .pipe(response);
+    else {
+      const stream = createReadStream(target, range);
+      response.once('close', () => stream.destroy());
+      stream.on('error', () => response.destroy()).pipe(response);
+    }
   } catch (error) {
     response.writeHead(error instanceof URIError ? 400 : 404).end();
   }

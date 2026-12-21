@@ -1,10 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { consoleArt } from './console.mjs';
+import { gamePages } from './game-guides.mjs';
 import { pair, productPage } from './products.mjs';
 import { project } from './public-files.mjs';
 
 const pages = {
+  ...gamePages,
   home: {
     assets: [],
   },
@@ -85,20 +87,22 @@ export async function renderPage(name) {
   if (name === 'home') {
     markup = markup.replace('<!-- console -->', consoleArt).replace('<!-- pair -->', pair);
   } else {
-    let content = await readFile(path.join(project, 'pages', name + '.html'), 'utf8');
+    let content = page.render ? page.render() : await readFile(path.join(project, 'pages', name + '.html'), 'utf8');
     if (name === 'lyv' || name === 'yap') content = productPage(name, content);
     markup = markup
       .replace('data-page="home"', 'data-page="' + name + '"')
       .replace(/<title>[^<]*<\/title>/, '<title>' + page.title + ' | Mymio</title>')
       .replace(/name="description"\s+content="[^"]*"/, 'name="description" content="' + page.description + '"')
       .replace(/(<main id="main">)\s*[\s\S]*?(    <\/main>)/, (_, start, end) => start + '\n' + content + end)
-      .replace(/((?:href|src)=")\.\//g, '$1' + '../'.repeat(name.split('/').length));
+      .replace(/((?:href|src|poster)=")\.\//g, '$1' + '../'.repeat(name.split('/').length));
   }
 
   if (name !== 'guides') {
     markup = markup.replace(/^    <dialog\b[\s\S]*?^    <\/dialog>\r?\n/m, '');
   }
-  if (name === 'facecast' || name.startsWith('addons/')) {
+  if (name.startsWith('lyv/')) {
+    markup = markup.replace('data-destination="lyv"', 'data-destination="lyv" aria-current="location"');
+  } else if (name === 'facecast' || name.startsWith('addons/')) {
     markup = markup.replace('data-destination="addons"', 'data-destination="addons" aria-current="location"');
   } else {
     markup = markup.replace('data-destination="' + name + '"', 'data-destination="' + name + '" aria-current="page"');
