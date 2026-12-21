@@ -3,19 +3,20 @@
   <header class="addon-doc-intro">
     <h1 class="page-title" id="addon-doc-title">Trivioza</h1>
     <p>Host a quiz for your Twitch chat with an OBS scoreboard. Choose from seven game formats and five broadcast looks, then host each round yourself or let a timer run the show.</p>
-    <p>Lyv! includes its own <a href="./guides/#guide/lyv-quiz">multiple-choice quiz</a> and <a href="./guides/#guide/lyv-games">chat games</a>. These instructions cover Trivioza, a separate add-on for compatible Mymio and Yap! builds.</p>
+    <p>Open Trivioza from the Quiz tab in Lyv!, or follow the earlier Mymio setup below.</p>
   </header>
   <div class="addon-doc-grid">
     <aside class="addon-doc-aside" aria-label="Requirements and links">
       <h2>What you need</h2>
       <ul>
-        <li>A Trivioza-compatible build of Mymio</li>
+        <li>Lyv! with Python 3.11 or newer, or a Trivioza-compatible build of Mymio</li>
         <li>A connected Twitch channel for viewer answers</li>
         <li>OBS Studio for the on-stream quiz</li>
       </ul>
       <nav aria-label="On this page">
         <ul>
-          <li><a href="#install">Install and connect Twitch</a></li>
+          <li><a href="#lyv-setup">Open in Lyv!</a></li>
+          <li><a href="#install">Install in Mymio</a></li>
           <li><a href="#first-use">Run a practice round</a></li>
           <li><a href="#obs">Add the quiz to OBS</a></li>
           <li><a href="#troubleshooting">Troubleshooting</a></li>
@@ -24,8 +25,17 @@
       <p><a href="https://github.com/getmymio/mymio-trivioza#readme">Trivioza on GitHub</a> · <a href="https://github.com/getmymio/mymio-trivioza/releases/latest">Latest release</a></p>
     </aside>
     <div class="addon-doc-body">
+      <section id="lyv-setup">
+        <h2>Open in Lyv!</h2>
+        <ol>
+          <li>Start <a href="./downloads/">Lyv!</a> with Python 3.11 or newer installed on your computer. Choose <strong>Quiz → Open Trivioza</strong>.</li>
+          <li>Choose a format and language, then select <strong>Start show</strong> in Rehearsal. Use <strong>Test a chat answer</strong> to try a round.</li>
+          <li>Connect Twitch in <strong>Live desk</strong> before hosting for viewers. Switch Trivioza to Live and copy that mode’s OBS Browser Source URL.</li>
+        </ol>
+        <p>Lyv! loads the bundled question bank locally. Price Check uses saved shop prices.</p>
+      </section>
       <section id="install">
-        <h2>Install and connect Twitch</h2>
+        <h2>Install in Mymio</h2>
         <p>If your Mymio build already lists Trivioza, use that installation. Otherwise, download the <a href="https://github.com/getmymio/mymio-trivioza/releases/latest/download/mymio-trivioza-host.zip">Trivioza-compatible Mymio bundle</a>. The <a href="./addons/akustia/#install">Akustia bundle</a> also supports Trivioza if you want both tools.</p>
         <ol>
           <li>For the compatibility bundle, quit any running Mymio instance first. Extract the ZIP into a new folder and open <code>setup.bat</code> on Windows or <code>setup.command</code> on macOS.</li>
@@ -60,7 +70,7 @@
         <ol>
           <li>In Trivioza’s <strong>OBS Browser Source</strong> panel, select 1280 × 720 or 1920 × 1080 and choose <strong>Copy URL</strong>. Enable <strong>Stage sound</strong> if you want the show cues.</li>
           <li>In OBS, add a <strong>Browser Source</strong> to your scene. Paste the copied URL into <strong>URL</strong> and set the source width and height to the resolution selected in Trivioza.</li>
-          <li>Start a practice show to preview the scene before broadcasting. Keep Mymio running while OBS uses the source. The overlay is transparent while the show is stopped.</li>
+          <li>Start a practice show to preview the scene before broadcasting. Keep Lyv! or Mymio running while OBS uses the source. The overlay is transparent while the show is stopped.</li>
         </ol>
       </section>
       <section id="troubleshooting">
