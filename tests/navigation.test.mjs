@@ -28,20 +28,14 @@ test('each product can start its own demo and visitors can skip directly to setu
   }
 });
 
-test('the broadcast has a readable first frame without JS and only runs on the home page', async () => {
+test('the illustration has a static alternative and loads only on the cover', async () => {
   const home = await renderPage('home');
-  assert.match(home, /<svg [^>]*data-broadcast[^>]*data-index="0"/);
-  assert.deepEqual([...home.matchAll(/data-scene="(\d)"/g)].map(match => match[1]), ['0', '1', '2']);
-  assert.ok(home.includes('!fish') && home.includes('Yap!') && home.includes('data-next-scene'));
-  assert.match(home, /assets\/broadcast\.js/);
-  assert.doesNotMatch(home, /duet\.webp|data-remix|<canvas/);
-  const ids = [...home.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(ids.length, new Set(ids).size);
-  for (const [, id] of home.matchAll(/url\(#([-\w]+)\)/g)) assert.ok(ids.includes(id), id);
+  assert.match(home, /<noscript><img src="\.\/assets\/duet.webp"/);
+  assert.match(home, /data-remix/);
+  assert.match(home, /assets\/duet.js/);
   for (const name of pageNames) {
     const page = await renderPage(name);
-    assert.ok(!page.includes('assets/broadcast.js') && !page.includes('data-broadcast'), name);
-    assert.ok(page.includes('assets/print.css'), name);
+    assert.ok(!page.includes('assets/duet.js') && page.includes('assets/print.css'), name);
   }
 });
 

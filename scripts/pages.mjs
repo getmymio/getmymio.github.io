@@ -1,6 +1,5 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { broadcast } from './broadcast.mjs';
 import { consoleArt } from './console.mjs';
 import { gamePages } from './game-guides.mjs';
 import { pair, productPage } from './products.mjs';
@@ -9,7 +8,7 @@ import { project } from './public-files.mjs';
 const pages = {
   ...gamePages,
   home: {
-    assets: ['broadcast'],
+    assets: ['duet'],
   },
   lyv: {
     title: 'Lyv! by Mymio — Stream control and audience games',
@@ -86,8 +85,7 @@ export async function renderPage(name) {
   let markup = await readFile(path.join(project, 'index.html'), 'utf8');
 
   if (name === 'home') {
-    markup = markup.replace('<!-- broadcast -->', () => broadcast)
-      .replace('<!-- console -->', consoleArt).replace('<!-- pair -->', pair);
+    markup = markup.replace('<!-- console -->', consoleArt).replace('<!-- pair -->', pair);
   } else {
     let content = page.render ? page.render() : await readFile(path.join(project, 'pages', name + '.html'), 'utf8');
     if (name === 'lyv' || name === 'yap') content = productPage(name, content);
