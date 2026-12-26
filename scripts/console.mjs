@@ -86,9 +86,10 @@ const voice = `<g transform="matrix(.94 -.29 .59 .76 27 351)">
       `class="signal-bar" style="--offset:-${i * 173}ms"`);
   })}
   ${key(30, 164, 55, 28, 'REC', coral, ink)}
-  ${key(96, 164, 55, 28, '▶', ivory, ink)}
-  ${key(162, 164, 55, 28, 'Ⅱ', ivory, ink)}
-  ${key(228, 164, 51, 28, '■', ivory, ink)}
+  ${key(96, 164, 55, 28, '', ivory, ink)}
+  ${key(162, 164, 55, 28, '', ivory, ink)}
+  ${key(228, 164, 51, 28, '', ivory, ink)}
+  <path fill="${ink}" d="M119 171v12l10-6zM185 171h3v12h-3zM191 171h3v12h-3zM248 172h10v10h-10z"/>
   ${knob(347, 119)}
   ${label(327, 189, 'GAIN', ink, 11)}
 </g>`;

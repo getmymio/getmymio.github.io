@@ -2,91 +2,89 @@
         <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Launchpad</span></nav>
         <header class="addon-doc-intro">
           <h1 class="page-title" id="addon-doc-title">Launchpad</h1>
-          <p>Put useful stream controls on a button board. Trigger alerts, switch OBS scenes, start a poll or hand queue controls to a moderator.</p>
-          <p>Use the <a href="./guides/#guide/lyv-launchpad">Launchpad guide</a> to build a board in Lyv!, or install the Launchpad add-on in an earlier Mymio or Yap! build.</p>
+          <p>Tap once to advance your notes. Hold the same button to go back. Build your own controls in Lyv! and run them from a window, a phone or a Stream Deck.</p>
+          <p>Launchpad comes with Lyv! If you still use the earlier Mymio extension, follow the <a href="#install">earlier setup instructions</a>.</p>
         </header>
         <div class="addon-doc-grid">
           <aside class="addon-doc-aside" aria-label="Requirements and links">
             <h2>What you need</h2>
             <ul>
-              <li>Mymio with Launchpad built in or installed, running on your streaming computer.</li>
-              <li>OBS connected in Mymio for OBS controls, or a supported platform connected for its poll and chat actions.</li>
-              <li>Devices on the same local network for phone or tablet pairing.</li>
+              <li><a href="./downloads/#download-lyv">Lyv!</a> running on your streaming computer.</li>
+              <li>A shared private network if you want to use a second device.</li>
+              <li>An OBS connection in Live mode if you want buttons to switch scenes.</li>
             </ul>
             <nav aria-label="On this page">
               <ul>
-                <li><a href="#lyv-pair">Pair a device with Lyv!</a></li>
-                <li><a href="#install">Install Launchpad</a></li>
                 <li><a href="#first-use">Make your first button</a></li>
-                <li><a href="#pair">Pair a phone or tablet</a></li>
+                <li><a href="#lyv-pair">Pair a device with Lyv!</a></li>
                 <li><a href="#stream-deck">Assign a Stream Deck key</a></li>
                 <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li><a href="#install">Earlier Mymio setup</a></li>
+                <li><a href="#pair">Earlier Mymio pairing</a></li>
               </ul>
             </nav>
             <h2>More resources</h2>
             <ul>
-              <li><a href="./guides/#guide/launchpad">Watch the Launchpad guide</a></li>
-              <li><a href="./downloads/#download-larynx">Install Larynx for OBS audio effects</a></li>
-              <li><a href="https://github.com/getmymio/mymio-launchpad">Launchpad on GitHub</a></li>
-              <li><a href="https://github.com/getmymio/mymio-launchpad/releases/latest">Latest Launchpad release</a></li>
-              <li><a href="https://github.com/getmymio/mymio-launchpad/tree/main/tools/streamdeck">Stream Deck plugin and instructions</a></li>
+              <li><a href="./guides/#guide/lyv-launchpad">Watch the Lyv! walkthrough</a></li>
+              <li><a href="./guides/#guide/lyv-obs">Connect OBS</a></li>
+              <li><a href="https://github.com/getmymio/lyv/tree/main/tools/streamdeck">Lyv! Stream Deck plugin and instructions</a></li>
             </ul>
           </aside>
           <div class="addon-doc-body">
-            <section id="lyv-pair">
-              <h2>Pair a phone or tablet with Lyv!</h2>
-              <ol>
-                <li>In Live or Rehearsal, open <strong>Launchpad</strong>. Under <strong>Phone and tablet Launchpad</strong>, select the computer’s local network address and enable device access.</li>
-                <li>Generate a one-time code. On your device, connect to the same local network and open the displayed address in its browser.</li>
-                <li>Enter the code and tap <strong>Pair device</strong>. The device controls the Lyv! mode that enabled access.</li>
-              </ol>
-            </section>
-            <section id="install">
-              <h2>Install Launchpad</h2>
-              <p>In the public v0.2.2 preview, select <strong>Launchpad</strong> in the Mymio sidebar to open the included board.</p>
-              <ol>
-                <li>In a compatible Mymio build, open <strong>Add-ons</strong> or <strong>Settings → Extensions</strong> and find <strong>Launchpad</strong>.</li>
-                <li>Choose <strong>Install</strong> if it is available to install. If it is already ready, choose <strong>Open</strong>.</li>
-                <li>After installation, the Launchpad shortcut opens the desktop board. The desktop board is where you configure buttons and paired devices.</li>
-              </ol>
-              <p><a href="./addons/#install-addons">See the shared installation and update instructions</a>.</p>
-            </section>
             <section id="first-use">
               <h2>Make and test your first button</h2>
               <ol>
-                <li>Open <strong>Board</strong> and choose <strong>Edit board</strong> if needed. Choose <strong>Add button</strong> and select a preset that matches the job you want, such as changing an OBS scene.</li>
-                <li>Fill in the action’s settings. For an OBS scene, connect OBS in Mymio and select the scene. For a Larynx-FX action, add the filter to an OBS audio source first.</li>
-                <li>Choose how the button responds. Start with a regular press for one action. Use a toggle to cycle choices or a momentary action to trigger and restore an effect on release.</li>
-                <li>Save the button and test it away from the live scene. Keep <strong>Queue</strong> and <strong>Quick Controls</strong> handy for alert and stream controls.</li>
+                <li>In <strong>Rehearsal</strong>, open <strong>Cue Cards</strong>. Select a plan with at least two cues and choose <strong>Start cues</strong>.</li>
+                <li>Open <strong>Launchpad → New board</strong>. Name the board and choose <strong>Add button</strong>. Name the button “Notes” and set its action to <strong>Next cue</strong>.</li>
+                <li>Under <strong>Behavior and shortcut</strong>, choose <strong>Tap and hold</strong>. Set the hold action to <strong>Previous cue</strong> and save the board.</li>
+                <li>Choose <strong>Open desktop Launchpad</strong>. Keep Cue Cards visible in the main window. Tap Notes to advance, then hold it for at least 0.6 seconds and release to go back.</li>
               </ol>
+              <p>Pin a button to keep it on every board. In <strong>Live</strong>, you can also switch OBS scenes or connect Yap! to pause spoken alerts.</p>
+            </section>
+            <section id="lyv-pair">
+              <h2>Pair a phone, tablet or second computer</h2>
+              <ol>
+                <li>Connect both devices to the same trusted network. In Lyv!, choose the workspace you want to control and open <strong>Launchpad</strong>.</li>
+                <li>Under <strong>Phone, tablet and PC Launchpad</strong>, select the local network address and choose <strong>Enable and get a code</strong>. Keep this screen off your stream.</li>
+                <li>For quiz controls or live Yap! alerts, select the permissions under <strong>Extra controls for the next code</strong> and choose <strong>Generate a new code</strong>. For alerts, choose <strong>Connect Yap!</strong> on the desktop first.</li>
+                <li>Scan the QR code or open the displayed address and type the eight digits. Choose <strong>Pair device</strong>. Each invitation expires after five minutes or one successful pairing.</li>
+              </ol>
+              <p>Each session lasts one hour. Devices stay in the original workspace when you switch the dashboard. To change workspaces, choose <strong>Turn off device access</strong>, then pair again in the other mode.</p>
+            </section>
+            <section id="stream-deck">
+              <h2>Assign a Stream Deck key</h2>
+              <ol>
+                <li>Run Stream Deck 7.1 or later on the same computer as Lyv! (Windows 10+ or macOS 13+). Download and open the <a href="https://raw.githubusercontent.com/getmymio/lyv/main/tools/streamdeck/com.getmymio.lyv.streamDeckPlugin">Lyv! plugin</a> and approve installation.</li>
+                <li>In Stream Deck, drag <strong>Lyv! Launchpad → Run Lyv! button</strong> onto a key. Choose <strong>Rehearsal</strong>. Keep port <code>8780</code> unless you changed it in Lyv!</li>
+                <li>Choose <strong>Refresh</strong>, select a board and button, then choose <strong>Assign key</strong>. Check that the key says <strong>TEST</strong> before you press it.</li>
+              </ol>
+              <p>Assign a separate key for Live. A key marked <strong>LIVE</strong> still operates the live show when the dashboard is in Rehearsal.</p>
+            </section>
+            <section id="troubleshooting">
+              <h2>Fix common problems</h2>
+              <dl>
+                <dt>The pairing page won’t open</dt>
+                <dd>Check that both devices are on the same private network. If <code>mymio.local</code> fails, enter the numeric address shown in Launchpad.</dd>
+                <dt>An OBS button does nothing</dt>
+                <dd>In Live, check the <a href="./guides/#guide/lyv-obs">OBS connection</a> and verify that the scene name still matches the button.</dd>
+                <dt>A Stream Deck key shows a warning</dt>
+                <dd>Check the result in Lyv! before retrying. After renaming a button or changing its behavior, use <strong>Refresh</strong> and <strong>Assign key</strong> again.</dd>
+              </dl>
+            </section>
+            <section id="install">
+              <h2>Earlier Mymio setup</h2>
+              <p>In the Mymio v0.2.2 preview, open <strong>Launchpad</strong> in the sidebar. For builds with an extension manager, open <strong>Add-ons</strong> or <strong>Settings → Extensions</strong>, find Launchpad and choose <strong>Install</strong>, then <strong>Open</strong>.</p>
+              <p>Use <strong>Board → Edit board → Add button</strong> to choose a preset. For Larynx-FX, add the filter to an OBS audio source first. Use <strong>Pop out</strong> to open a small desktop board.</p>
+              <p><a href="./guides/#guide/launchpad">Earlier Launchpad guide</a> · <a href="./addons/#install-addons">Installation help</a> · <a href="https://github.com/getmymio/mymio-launchpad">Extension source</a> · <a href="https://github.com/getmymio/mymio-launchpad/releases/latest">Extension release</a></p>
             </section>
             <section id="pair">
-              <h2>Pair a phone or tablet</h2>
+              <h2>Pair a device in earlier Mymio builds</h2>
               <ol>
                 <li>In desktop Launchpad, choose <strong>Devices</strong> and turn on <strong>Wi-Fi sharing</strong>.</li>
                 <li>Choose <strong>Operator</strong> for full Launchpad control or <strong>Moderator</strong> for alerts, polls and predictions.</li>
                 <li>On the same Wi-Fi, open the address shown in <strong>Devices</strong> on the phone or tablet and enter the six-digit code. Choose <strong>New code</strong> on the desktop if it has expired.</li>
               </ol>
-              <p>For a small window on your streaming computer, use <strong>Pop out</strong> in desktop Launchpad.</p>
-            </section>
-            <section id="stream-deck">
-              <h2>Assign a button to Stream Deck</h2>
-              <ol>
-                <li>Keep Mymio running alongside Stream Deck 7.1 or later. Download the <a href="https://raw.githubusercontent.com/getmymio/mymio-launchpad/main/tools/streamdeck/local.mymio.launchpad.streamDeckPlugin">separate Stream Deck installer</a> and open it on Windows or macOS.</li>
-                <li>In Stream Deck, drag <strong>Run Launchpad Button</strong> from <strong>Mymio Launchpad</strong> onto a key. Select the key and choose a saved button from your board.</li>
-                <li>Give momentary actions their own key so they can receive a release. Test the key and check its status in Stream Deck.</li>
-              </ol>
-            </section>
-            <section id="troubleshooting">
-              <h2>Fix common problems</h2>
-              <dl>
-                <dt>The phone cannot open the pairing page</dt>
-                <dd>Confirm both devices are on the same local network. In <strong>Devices</strong>, expand <strong>Use an IP address instead</strong> and try the numeric address displayed there.</dd>
-                <dt>An OBS button does nothing</dt>
-                <dd>Check the OBS connection in Mymio and make sure the selected scene, source or filter still exists. Edit the button if you renamed it in OBS.</dd>
-                <dt>A Stream Deck key shows a warning</dt>
-                <dd>Check that Mymio is running on the same computer and the saved Launchpad button still exists. Select the key and press it again to read the warning in the inspector.</dd>
-              </dl>
+              <p>Earlier builds use the <a href="https://github.com/getmymio/mymio-launchpad/tree/main/tools/streamdeck">Mymio Stream Deck plugin</a>. If you move to Lyv!, assign your keys again with the Lyv! plugin.</p>
             </section>
           </div>
         </div>

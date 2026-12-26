@@ -16,7 +16,7 @@ export function gameCard([id, title, genre, description], directory = false) {
   const card = `${guide ? `<span class="game-cover">${image}${play}</span>` : image}
     <small>${label}</small><${heading}>${title}</${heading}><p>${description}</p>`;
   return `<article data-genre="${genre}">${guide
-    ? `<a href="./lyv/games/${id}/" aria-label="Watch ${title} and learn how to play">${card}</a>`
+    ? `<a href="./lyv/games/${id}/">${card}</a>`
     : card}</article>`;
 }
 

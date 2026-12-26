@@ -9,13 +9,13 @@
   inset-block-end: 1px;
   height: 2px;
   content: '';
-  background-color: #a84127;
+  background-color: var(--rust);
   opacity: 0;
   pointer-events: none;
 }
 
 .lab-router > button::before {
-  background-color: #e58b6b;
+  background-color: var(--signal-text);
 }
 
 :where(.scope-modes, .lab-router, .filter-set, .guide-selectors, .desk-switches) > button[aria-pressed='true']::before {

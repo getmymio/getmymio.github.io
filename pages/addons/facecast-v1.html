@@ -2,13 +2,13 @@
         <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Facecast V1</span></nav>
         <header class="addon-doc-intro">
           <h1 class="page-title" id="addon-doc-title">Facecast V1</h1>
-          <p>Build a lightweight on-stream avatar, or leave your camera on screen and let viewers send effects over it.</p>
+          <p>Use a talking avatar in place of your webcam or keep your own face on screen and let viewers send props. Each option has its own OBS link.</p>
         </header>
         <div class="addon-doc-grid">
           <aside class="addon-doc-aside" aria-label="Requirements and links">
             <h2>What you need</h2>
             <ul>
-              <li>Mymio with Facecast V1 built in or installed, running on your streaming computer.</li>
+              <li>Yap! with Facecast V1 on your streaming computer.</li>
               <li>A webcam for face and gesture tracking, or a microphone for speech-reactive movement.</li>
               <li>OBS Studio for a live browser source. You can preview privately in Facecast.</li>
             </ul>
@@ -32,13 +32,11 @@
           <div class="addon-doc-body">
             <section id="install">
               <h2>Install Facecast V1</h2>
-              <p>Facecast V1 comes with the public v0.2.2 preview. In that build, go to <strong>Streamer → Facecast</strong> and choose <strong>Open avatar studio</strong> or <strong>Open camera effects</strong>.</p>
               <ol>
-                <li>In <a href="./downloads/#download-yap">Yap!</a>, open <strong>Add-ons</strong> and find <strong>Facecast V1</strong>. Earlier builds may use <strong>Settings → Extensions</strong>.</li>
-                <li>Choose <strong>Install</strong> if it appears under <strong>Available to install</strong>. If it is under <strong>Your add-ons</strong> and ready, choose <strong>Open</strong>.</li>
-                <li>Choose <strong>Open</strong> once the install finishes. You can also open Facecast V1 from its new sidebar shortcut.</li>
+                <li>In <a href="./downloads/#download-yap">Yap!</a>, open <strong>Add-ons</strong>. Under <strong>Available to install</strong>, find <strong>Facecast V1</strong> and choose <strong>Install</strong>.</li>
+                <li>Under <strong>Your add-ons</strong>, choose <strong>Open</strong>. Use <a href="#first-use">Avatar studio</a> to show a character or <a href="#camera-effects">Camera effects</a> to keep using your webcam.</li>
               </ol>
-              <p><a href="./addons/#install-addons">See the shared installation and update instructions</a>.</p>
+              <p>The earlier Mymio v0.2.2 preview includes V1 under <strong>Streamer → Facecast</strong>. See <a href="./addons/#install-addons">installation and updates</a> for the current app.</p>
             </section>
             <section id="first-use">
               <h2>Put an avatar in OBS</h2>
@@ -54,9 +52,10 @@
               <h2>Add effects over your camera</h2>
               <ol>
                 <li>Switch to <strong>Camera effects</strong>. Use <strong>Play preview</strong> to test an effect inside Facecast.</li>
-                <li>In <strong>OBS output</strong>, select <strong>Copy effects URL</strong>. Add a second <strong>Browser</strong> source in OBS and place it above your camera. Use the guide mark to line up your head.</li>
+                <li>In <strong>OBS output</strong>, select <strong>Copy effects URL</strong>. Add a <strong>Browser</strong> source in OBS, paste the link and place it above your camera. Use the guide mark to line up your head.</li>
                 <li>Start camera tracking for ducking or turn on <strong>Track hands</strong> for catching. Use <strong>Interactions</strong> and <strong>Viewer inputs</strong> to configure donation tags or map Twitch Channel Points rewards.</li>
               </ol>
+              <p>Test an effect before going live. If a character appears over your camera, replace the avatar link with the one from <strong>Copy effects URL</strong>.</p>
             </section>
             <section id="troubleshooting">
               <h2>Fix common problems</h2>

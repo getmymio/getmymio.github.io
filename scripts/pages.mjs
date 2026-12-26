@@ -8,7 +8,7 @@ import { project } from './public-files.mjs';
 const pages = {
   ...gamePages,
   home: {
-    assets: [],
+    assets: ['duet'],
   },
   lyv: {
     title: 'Lyv! by Mymio — Stream control and audience games',
@@ -22,7 +22,7 @@ const pages = {
   },
   workflows: {
     title: 'Streaming workflows',
-    description: 'Follow an alert from a microphone recording to OBS and explore other Mymio workflows.',
+    description: 'Try Lyv! chat and guest controls, follow a Yap! alert into OBS or see how to review clips in Studio.',
     assets: ['first-broadcast-art', 'broadcast-story', 'workflow-art'],
   },
   addons: {
@@ -97,6 +97,24 @@ export async function renderPage(name) {
       .replace(/((?:href|src|poster)=")\.\//g, '$1' + '../'.repeat(name.split('/').length));
   }
 
+  const origin = 'https://getmymio.github.io/';
+  const canonical = origin + (name === 'home' ? '' : name + '/');
+  const share = name.startsWith('lyv') || ['addons/launchpad', 'addons/trivioza'].includes(name) ? 'lyv'
+    : name === 'yap' || name === 'facecast' || name.startsWith('addons/') ? 'yap' : 'home';
+  const title = markup.match(/<title>([^<]+)<\/title>/)[1];
+  const description = markup.match(/name="description"\s+content="([^"]*)"/)[1];
+  markup = markup.replace('  </head>', `    <link rel="canonical" href="${canonical}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mymio" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${description}" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:image" content="${origin}assets/share-${share}.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>`);
+
   if (name !== 'guides') {
     markup = markup.replace(/^    <dialog\b[\s\S]*?^    <\/dialog>\r?\n/m, '');
   }
@@ -107,7 +125,7 @@ export async function renderPage(name) {
   } else {
     markup = markup.replace('data-destination="' + name + '"', 'data-destination="' + name + '" aria-current="page"');
   }
-  const enabledAssets = new Set(['editorial-motion', 'products', ...page.assets]);
+  const enabledAssets = new Set(['editorial-motion', 'products', 'print', ...page.assets]);
   return markup.replace(/^    <(?:link|script)\b[^\n]*assets\/([\w-]+)\.(?:css|js)"[^\n]*\r?\n/gm,
     (line, name) => enabledAssets.has(name) ? line : '');
 }

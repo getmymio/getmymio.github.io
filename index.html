@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#faf9f6" />
+    <meta name="theme-color" content="#f8f6ef" />
     <meta
       name="description"
       content="Run a live show with Lyv! by Mymio. Make voices, spoken alerts and dubbed videos with Yap! by Mymio. Explore the two open-source apps and get started."
     />
-    <title>Mymio — Lyv! for live shows and Yap! for voice</title>
+    <title>Mymio | Lyv! for live shows and Yap! for voice</title>
     <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./assets/products.css" />
@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="./assets/output-preview.css" />
     <link rel="stylesheet" href="./assets/broadcast-story.css" />
     <link rel="stylesheet" href="./assets/facecast-demo.css" />
+    <link rel="stylesheet" href="./assets/print.css" />
+    <script defer src="./assets/duet.js"></script>
     <script defer src="./assets/first-broadcast-art.js"></script>
     <script defer src="./assets/projects.js"></script>
     <script defer src="./assets/download-stats.js"></script>
@@ -81,38 +83,52 @@
       </div>
     </header>
     <main id="main">
-      <section class="wrap duo" id="top" aria-labelledby="hero-title">
-        <div class="duo-copy">
-          <p class="eyebrow"><span class="air-dot"></span> Open-source tools for streamers</p>
-          <h1 id="hero-title">Run the show.<br><em>Give it a voice.</em></h1>
-          <p>Direct your stream with <strong>Lyv!</strong> and turn messages into spoken alerts with <strong>Yap!</strong> Two independent apps that run on your computer.</p>
+      <section class="wrap cover" id="top" aria-labelledby="hero-title">
+        <div class="cover-copy">
+          <h1 id="hero-title">Your show,<br>your voice<span>.</span></h1>
+          <p>Run live shows and games with <strong>Lyv!</strong> Give chat a voice and dub videos with <strong>Yap!</strong> Two open-source apps that run on your computer.</p>
           <div class="actions">
             <a class="button" href="./lyv/">Explore Lyv! <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></a>
-            <a class="text-action" href="./yap/">Explore Yap! <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></a>
+            <a class="button voice-button" href="./yap/">Explore Yap! <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></a>
           </div>
         </div>
-        <div class="rig-art">
-          <!-- console -->
-          <button id="motion-control" class="scope-switch" type="button" aria-label="Pause site animations" hidden></button>
+        <figure class="duet">
+          <canvas data-duet="3" width="1440" height="1080" role="img" aria-label="Interlocking coils in ink and orange" hidden></canvas>
+          <noscript><img src="./assets/duet.webp" alt="Interlocking coils in ink and orange" width="1440" height="1080"></noscript>
+          <figcaption class="duet-controls">
+            <button type="button" data-remix hidden><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Remix</button>
+            <button id="motion-control" class="scope-switch" type="button" aria-label="Pause site animations" hidden></button>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="editions" aria-label="Choose an app" id="apps">
+        <div class="wrap editions-grid"><!-- pair --></div>
+      </section>
+      <section class="wrap patch" id="connect">
+        <div class="rig-art"><!-- console --></div>
+        <div>
+          <h2>One stream,<br>two control rooms.</h2>
+          <p>Control Yap! alerts from Lyv! on the same computer.</p>
+          <ol>
+            <li>Try the <a href="./guides/#guide/sandbox">Speech sandbox</a>. Set <a href="./guides/#guide/live-alerts">alert rules</a>.</li>
+            <li>In Lyv!, choose <strong>Live → Launchpad → Connect Yap!</strong></li>
+            <li>Test the <a href="./guides/#guide/lyv-obs">widget</a> and <a href="./guides/#guide/overlays">alert overlay</a> in OBS offline.</li>
+          </ol>
+          <a class="text-action" href="./downloads/#use-both">Connect both apps <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></a>
         </div>
-      </section>
-      <section class="wrap pair" aria-label="Choose an app" id="apps">
-        <!-- pair -->
-      </section>
-      <section class="wrap route-row">
-        <div><p class="eyebrow">One OBS scene</p><h2>Use them together.</h2></div>
-        <div><p>Add a Lyv! browser source for the show and a Yap! browser source for spoken alerts. Rehearse a poll, preview the voice, then check both sources in OBS before you go live.</p>
-        <div class="extra-links"><a href="./lyv/#first-show">Set up Lyv!</a><a href="./workflows/">Rehearse an alert</a><a href="./downloads/#download-larynx">Add Larynx mic filters</a></div></div>
       </section>
     </main>
     <footer>
-      <div class="wrap footer-row">
-        <a href="./" class="brand" aria-label="Mymio home"
-          ><img src="./assets/mark.svg" alt="" width="30" height="30" />mymio</a
-        ><span>Voice &amp; broadcast tools</span
-        ><a id="github-org" href="https://github.com/getmymio"
-          >GitHub <svg class="icon"><use href="#ne" /></svg></a
-        ><a class="back-top" href="#main">Back to top ↑</a>
+      <div class="wrap directory">
+        <div>
+          <a href="./" class="brand" aria-label="Mymio home"><img src="./assets/mark.svg" alt="" width="34" height="34"/>mymio</a>
+          <p>Open-source tools for streamers and creators.</p>
+          <a id="github-org" href="https://github.com/getmymio">GitHub <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+        </div>
+        <nav aria-label="Lyv! resources"><a href="./lyv/">Lyv!</a><a href="./lyv/#first-show">First rehearsal</a><a href="./lyv/games/">Chat games</a><a href="./addons/launchpad/">Launchpad</a></nav>
+        <nav aria-label="Yap! resources"><a href="./yap/">Yap!</a><a href="./yap/#first-voice">Your first voice</a><a href="./guides/#guide/revoice">Video dubbing</a><a href="./addons/studio/">Studio &amp; Clip Farm</a></nav>
+        <nav aria-label="Get started"><a href="./downloads/">Downloads</a><a href="./addons/">Add-ons</a><a href="./workflows/">Workflows</a><a href="./guides/">Guides</a></nav>
+        <a class="back-top" href="#main">Back to top ↑</a>
       </div>
     </footer>
     <dialog id="guide-dialog" aria-labelledby="dialog-title">

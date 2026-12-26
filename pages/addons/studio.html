@@ -1,16 +1,16 @@
       <article class="wrap addon-doc" aria-labelledby="addon-doc-title">
         <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Studio</span></nav>
         <header class="addon-doc-intro">
-          <h1 class="page-title" id="addon-doc-title">Mymio Studio</h1>
-          <p>Turn a recording into a clip, add timed captions or produce a voiceover from a saved Mymio voice.</p>
+          <h1 class="page-title" id="addon-doc-title">Yap! Studio</h1>
+          <p>Turn a recording into a landscape clip and a vertical Short, then add captions or a voiceover. For a whole stream, the newer source build adds Clip Farm and a YouTube publishing queue.</p>
         </header>
         <div class="addon-doc-grid">
           <aside class="addon-doc-aside" aria-label="Requirements and links">
             <h2>What you need</h2>
             <ul>
-              <li>Yap! with Studio installed, and a local recording for your first edit.</li>
-              <li>OBS connected with Replay Buffer enabled for grabbing the last moments of a stream.</li>
-              <li>Whisper for transcript-based editing, or a saved voice and a ready Mymio speech model to generate narration.</li>
+              <li>Yap! with Studio and a local recording for your first edit.</li>
+              <li>OBS with Replay Buffer enabled only if you want to capture a replay.</li>
+              <li>Whisper for transcription. For narration, set up speech in Yap! and save a profile in My Voices.</li>
             </ul>
             <nav aria-label="On this page">
               <ul>
@@ -18,6 +18,10 @@
                 <li><a href="#first-use">Cut and export a recording</a></li>
                 <li><a href="#obs-replays">Save a replay from OBS</a></li>
                 <li><a href="#voiceover">Make a voiceover</a></li>
+                <li><a href="#source-build">Get the newer source tools</a></li>
+                <li><a href="#clip-farm">Find and review highlights</a></li>
+                <li><a href="#youtube">Plan YouTube uploads</a></li>
+                <li><a href="#product-demo">Make a product demo</a></li>
                 <li><a href="#troubleshooting">Troubleshooting</a></li>
               </ul>
             </nav>
@@ -33,13 +37,12 @@
           <div class="addon-doc-body">
             <section id="install">
               <h2>Install Studio</h2>
-              <p>In the public v0.2.2 preview, choose <strong>Open Mymio Studio</strong> from the Mymio system tray menu.</p>
+              <p>The published Studio v0.1.0 package covers editing, OBS replays and voiceovers. For Clip Farm, YouTube scheduling or product demos, read the <a href="#source-build">source build instructions</a> before installing.</p>
               <ol>
-                <li>In <a href="./downloads/#download-yap">Yap!</a>, open <strong>Add-ons</strong> and find <strong>Studio</strong>. Earlier builds may use <strong>Settings → Extensions</strong>.</li>
-                <li>Select <strong>Install</strong> if it is available to install, then choose <strong>Open</strong> when ready. If Studio is already in <strong>Your add-ons</strong>, open it from there or the sidebar.</li>
-                <li>Studio uses the voices already saved in <strong>My Voices</strong>. Follow the in-app speech setup if you need a model for narration.</li>
+                <li>In <a href="./downloads/#download-yap">Yap!</a>, open <strong>Add-ons</strong>. Under <strong>Available to install</strong>, find <strong>Studio</strong> and choose <strong>Install</strong>.</li>
+                <li>Once Studio appears in <strong>Your add-ons</strong>, choose <strong>Open</strong>. You can start cutting a recording without setting up a voice.</li>
               </ol>
-              <p><a href="./addons/#install-addons">See the shared installation and update instructions</a>.</p>
+              <p>Still on the earlier Mymio v0.2.2 preview? Choose <strong>Open Mymio Studio</strong> from its tray menu. See <a href="./addons/#install-addons">installation and updates</a> for the current app.</p>
             </section>
             <section id="first-use">
               <h2>Cut and export a recording</h2>
@@ -53,8 +56,8 @@
             <section id="obs-replays">
               <h2>Save the last moments from OBS</h2>
               <ol>
-                <li>Connect OBS in Mymio. In OBS <strong>Settings</strong> under <strong>Output</strong>, enable <strong>Replay Buffer</strong>. Start the buffer before the moment you want to keep.</li>
-                <li>After the moment, select <strong>Save replay to Studio</strong> or use a Launchpad replay button. Find the clip in <strong>Video editor</strong> under <strong>Recent recordings</strong>.</li>
+                <li>Connect Yap! to OBS. In OBS <strong>Settings → Output</strong>, enable <strong>Replay Buffer</strong>. Start the buffer before the moment you want to keep.</li>
+                <li>After the moment, select <strong>Save replay to Studio</strong>. Find the clip in <strong>Video editor</strong> under <strong>Recent recordings</strong>.</li>
               </ol>
               <p>For Twitch clips or Kick moments, open <strong>Stream sources</strong> and connect the supported platform first.</p>
             </section>
@@ -65,6 +68,44 @@
                 <li>Run a <strong>Quick test</strong> to hear the voice, then compile the timeline. Check each caption against the generated narration.</li>
                 <li>Open <strong>Preview &amp; export</strong> to download WAV audio, SRT or WebVTT captions, or render an MP4 with the narration.</li>
               </ol>
+            </section>
+            <section id="source-build">
+              <h2>Get the newer Studio tools</h2>
+              <p>Clip Farm, YouTube scheduling and Product demo are in the current source. The Studio v0.1.0 ZIP in Add-ons predates these features. Installing the Yap! source ZIP alone builds the main app.</p>
+              <details>
+                <summary>Build Studio with the Yap! source</summary>
+                <ol>
+                  <li>Start with a fresh <a href="./downloads/#download-yap">Yap! source setup</a> in a separate folder. Skip installing Studio from Add-ons. An installed Studio package takes priority over the local build.</li>
+                  <li>Quit MyMio Core from the tray. With Node.js 22 installed, open a terminal in the Yap! folder containing <code>package.json</code>. Run <code>npm ci</code>, then <code>npm run build --workspace "@mymio/studio"</code>.</li>
+                  <li>After both commands finish, reopen Yap! and choose <strong>Add-ons → Studio → Open</strong>. Look for <strong>Clip Farm</strong> in <strong>Video editor</strong>.</li>
+                </ol>
+                <p>See the <a href="https://github.com/getmymio/mymio-app/blob/main/CONTRIBUTING.md">Yap! development setup</a> for prerequisites and the <a href="https://github.com/getmymio/mymio-studio#readme">Studio source guide</a> for the separate add-on build.</p>
+              </details>
+            </section>
+            <section id="clip-farm">
+              <h2>Find highlights with Clip Farm</h2>
+              <p>In the <a href="#source-build">source build</a>, open <strong>Video editor → Clip Farm</strong>. Use recordings you have permission to download and publish.</p>
+              <ol>
+                <li>Choose a recording or import a public YouTube video or Twitch VOD. Local uploads and YouTube imports support up to four hours and 32 GiB. For a Twitch VOD, select <strong>Download chat replay</strong> to score chat activity. You can include channel and global 7TV emotes.</li>
+                <li>Under <strong>Scan</strong>, choose a length range, categories, minimum score and layout. Use local transcription or upload SRT or WebVTT captions. If you have chat, try <strong>Recording + Twitch</strong>. Choose <strong>Find clips</strong>.</li>
+                <li>In <strong>Review</strong>, check the start and end of each cut. Use <strong>Regions</strong> to correct a camera or chat box when the scene changes. Press <kbd>A</kbd> to accept or <kbd>R</kbd> to reject and advance.</li>
+                <li>In <strong>Exports</strong>, render your picks and download the MP4s and available subtitles. Missed a line? Use <strong>Scan → Find by phrase</strong> to search the saved captions.</li>
+              </ol>
+              <p>Already have clips on Twitch? Paste your channel’s clips page to save the available public clips under <strong>Saved clips → Twitch originals</strong>. Large channels can use several gigabytes. Repeating the import skips saved clips.</p>
+            </section>
+            <section id="youtube">
+              <h2>Review and schedule YouTube Shorts</h2>
+              <ol>
+                <li>In <strong>Clip Farm → Prepare my week</strong>, choose a recording, a saved clip or a YouTube or Twitch link. For a link, select <strong>Prepare Shorts after import</strong>. To collect new finished Twitch streams while Yap! runs, enable <strong>Watch a Twitch channel</strong>.</li>
+                <li>Play each draft under <strong>Review</strong>. Edit its title and description, then choose <strong>Approve &amp; next</strong>. Approval saves your picks locally.</li>
+                <li>Open <strong>Connect YouTube</strong>. Follow the first-time instructions to enable YouTube Data API v3 and create a Google desktop OAuth client. Select <strong>Choose desktop client JSON</strong>, open your downloaded file and sign in to the channel.</li>
+                <li>Under <strong>Approved</strong>, choose your audience and visibility. For scheduled videos, check the local release times. Choose <strong>Review upload</strong> and confirm the channel and clips before sending.</li>
+              </ol>
+              <p>Keep Yap! running until transfers finish. Scheduled videos upload now and become public at the chosen times. Check <strong>Uploads</strong> before retrying an interrupted transfer.</p>
+            </section>
+            <section id="product-demo">
+              <h2>Turn a screen recording into a walkthrough</h2>
+              <p>Open <strong>Video editor → Product demo</strong>. Add screenshots and clips or record a tab. Choose <strong>Plan a walkthrough</strong> for suggested moments, then check each scene for private information. Use <strong>Mouse → Draw path</strong> to show a click or drag. Preview the movement, save a version and export the video with separate captions or chapters.</p>
             </section>
             <section id="troubleshooting">
               <h2>Fix common problems</h2>

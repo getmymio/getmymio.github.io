@@ -813,7 +813,7 @@
         if (step === 1)
           return (
             tag(21, 45, 141, 'Microphone', pearl) +
-            tag(21, 82, 141, 'Mymio alert audio', steel) +
+            tag(21, 82, 141, 'Yap! alert audio', steel) +
             path('M173 57h29q10 0 13 16m-42 21h29q10 0 13-16', pearl) +
             pulse(221, 76, 34, pearl) +
             card(268, 49, 251, 'Larynx-SC trigger', 'Loudest selected signal leads', accent)
@@ -873,12 +873,28 @@
         );
       },
     },
+    'clip-farm': {
+      headings: ['Choose the recording', 'Check the cut', 'Review before sending'],
+      render(step) {
+        if (step === 0) return (
+          selection(['Local recording', 'Twitch VOD', 'YouTube video'], 1) + pulse(227, 82, 32) +
+          card(278, 50, 241, 'Clip Farm', 'Prepare my week', accent)
+        );
+        if (step === 1) return (
+          box(21, 53, 285, 56) + box(104, 53, 118, 56, accent, '#593e35') +
+          meter(28, 82, 262, sound, pearl, 25) + caret(104, 52, 57, 118) +
+          pulse(320, 81, 22) + card(360, 53, 159, 'Approve &amp; next', 'Check title and cut', accent)
+        );
+        return card(21, 51, 208, 'Approved clips', 'Export locally or upload', pearl) +
+          pulse(242, 82, 33) + card(290, 51, 229, 'Review upload', 'YouTube · Private', accent);
+      },
+    },
     'studio-clips': {
       headings: ['Capture the play', 'Review the cut', 'Export both sizes'],
       render(step) {
         if (step === 0) return (
           card(21, 49, 152, 'OBS Replay Buffer', 'Keep the last moments', accent) + pulse(183, 76, 31) +
-          card(226, 49, 293, 'Save replay to Studio', 'Use Studio, Launchpad or an armed voice command', pearl)
+          card(226, 49, 293, 'Save replay to Studio', 'Use Studio or an armed voice command', pearl)
         );
         if (step === 1) return (
           txt(21, 58, 'Source recording', 'gs-key') + box(21, 68, 498, 41) +

@@ -128,7 +128,7 @@ test('each download matches the advertised version and includes its installer in
   assert.ok(larynx.card.includes('%PROGRAMDATA%\\obs-studio\\plugins'));
 });
 
-test('each current app has a working path from home to setup, the right source archive and an independent first run', () => {
+test('each app links to its current setup path, source archive and first run', () => {
   const home = documents.get('index.html');
   for (const [app, name, repo, start, guide] of [
     ['lyv', 'Lyv!', 'lyv', 'Open Lyv!.cmd', 'lyv-rehearsal'],
@@ -142,9 +142,35 @@ test('each current app has a working path from home to setup, the right source a
     assert.ok(references(page).includes('../guides/#guide/' + guide));
     const card = downloadPage.split('id="download-' + app + '"')[1].split('</article>')[0];
     assert.ok(card.includes(start));
-    assert.equal(references(card)[0], 'https://github.com/getmymio/' + repo + '/archive/refs/heads/main.zip');
+    const source = 'https://github.com/getmymio/' + repo + '/archive/refs/heads/main.zip';
+    assert.ok(references(card).includes(source));
+    const primary = card.match(/<a class="button primary" href="([^"]+)"/)?.[1];
+    if (app === 'lyv') {
+      assert.equal(primary, 'https://github.com/getmymio/lyv/releases/latest/download/Lyv-Windows-x64.zip');
+      assert.match(card, /Windows x64.*?Portable ZIP/s);
+      assert.match(card, /Node\.js 22 or newer.*?npm start/s);
+      assert.match(card, /Rehearsal.*?Start rehearsal/s);
+    } else {
+      assert.equal(primary, source);
+      for (const command of ['setup.bat', 'setup.command', 'sh setup.sh']) {
+        assert.ok(card.includes(`<code>${command}</code>`));
+      }
+      assert.match(card, /Apple silicon/);
+      assert.match(card, /My Voices.*?Speech sandbox/s);
+    }
     assert.ok(!card.includes('v0.2.2'));
   }
+});
+
+test('download statistics distinguish older release assets from the current apps', async () => {
+  const stats = downloadPage.split('id="download-stats"')[1];
+  assert.match(stats, /Mymio release ZIP.*?Larynx package.*?exclude Lyv! and Yap! downloads/s);
+  const context = { window: {} };
+  runInNewContext(await read('assets/projects.js'), context);
+  const projects = context.window.mymioProjects;
+  assert.equal(projects.lyv, 'https://github.com/getmymio/lyv');
+  assert.equal(projects.mymio, 'https://github.com/getmymio/mymio-app');
+  assert.equal(projects.larynx, 'https://github.com/getmymio/Larynx');
 });
 
 test('the game library and the voice previews ship with their own media and controls', () => {

@@ -2,13 +2,13 @@
   <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Akustia</span></nav>
   <header class="addon-doc-intro">
     <h1 class="page-title" id="addon-doc-title">Akustia</h1>
-    <p>Make music and singing on your computer. Generate a full track, create an isolated vocal, or replace the singer in a recording.</p>
+    <p>Make a track from a description, separate the singers in a recording or turn your finished mix into a lyric video. Akustia runs on your computer.</p>
   </header>
   <div class="addon-doc-grid">
     <aside class="addon-doc-aside" aria-label="Requirements and links">
       <h2>What you need</h2>
       <ul>
-        <li>Yap! or an earlier Mymio build that lists Akustia</li>
+        <li>Yap! with Akustia installed</li>
         <li>Internet access and free disk space for the initial model downloads</li>
         <li>Audio and voice recordings you have permission to use</li>
       </ul>
@@ -17,7 +17,10 @@
           <li><a href="#install">Install and set up models</a></li>
           <li><a href="#first-use">Make your first track</a></li>
           <li><a href="#singing">Create or replace vocals</a></li>
+          <li><a href="#quick-video">Make a lyric video</a></li>
+          <li><a href="#remix">Check available remix tools</a></li>
           <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#compatibility">Earlier Mymio setup</a></li>
         </ul>
       </nav>
       <p><a href="https://github.com/getmymio/mymio-akustia#readme">Akustia on GitHub</a> · <a href="https://github.com/getmymio/mymio-akustia/releases/latest">Latest release</a></p>
@@ -25,37 +28,60 @@
     <div class="addon-doc-body">
       <section id="install">
         <h2>Install and set up models</h2>
-        <p>Start with <a href="./downloads/#download-yap">Yap!</a> and open Add-ons. If you need the earlier Mymio host, you can download the <a href="https://github.com/getmymio/mymio-akustia/releases/latest/download/mymio-akustia-host.zip">Akustia-compatible Mymio bundle</a>.</p>
         <ol>
-          <li>For the compatibility bundle, quit any running Mymio instance first. Extract the ZIP into a new folder and open <code>setup.bat</code> on Windows or <code>setup.command</code> on macOS. Follow the bundled README. You can leave OmniVoice unselected if you only need music and vocals.</li>
-          <li>Open <strong>Add-ons</strong> in Yap!, or <strong>Settings → Extensions</strong> in the compatibility bundle. Find <strong>Akustia</strong> and select <strong>Install</strong>, then <strong>Open</strong>. Quit and reopen the app if it shows <strong>Restart required</strong>.</li>
-          <li>Open Akustia setup. Choose music generation for a new song, vocal separation to isolate singers, or voice replacement to use a profile from <strong>My Voices</strong>. Install only the tools needed for your task.</li>
+          <li>In <a href="./downloads/#download-yap">Yap!</a>, open <strong>Add-ons</strong>. Find <strong>Akustia</strong> and select <strong>Install</strong>, then <strong>Open</strong>.</li>
+          <li>Choose <strong>Model setup</strong>. Pick music generation for a song, vocal separation to isolate singers or voice replacement to use a saved voice. Check the download sizes before installing the tools you need.</li>
+          <li>Open <strong>Workflow guide</strong> in your chosen task to see which files to supply and what you’ll get back.</li>
         </ol>
-        <p>Check download sizes in setup before installing. Music generation uses several gigabytes and the largest optional weights take about 20 GB each. See the <a href="https://github.com/getmymio/mymio-akustia#models-and-hardware">hardware guide</a> for CPU and GPU options and the <a href="./addons/#install-addons">shared installation guide</a> for earlier app versions.</p>
+        <p>Allow several gigabytes for music generation. The first render takes longer while the model loads. See <a href="https://github.com/getmymio/mymio-akustia#models-and-hardware">model and hardware options</a> or <a href="./addons/#install-addons">how to update an add-on</a>.</p>
       </section>
       <section id="first-use">
         <h2>Make your first track</h2>
         <ol>
           <li>Open <strong>Create music</strong> and choose <strong>Instrumental</strong>. In <strong>Describe your track</strong>, enter a short description such as “Warm synth chords, a steady beat and a soft bass line.”</li>
-          <li>Set <strong>Length</strong> to 10–30 seconds and choose <strong>Generate music</strong>. The first render may take longer as the model loads.</li>
-          <li>In <strong>Renders</strong>, listen to the result and download the WAV. For a sung track, choose <strong>Song with vocals</strong>, then add lyrics or let Akustia generate them from the description.</li>
+          <li>Set <strong>Length</strong> to 10–30 seconds and choose <strong>Generate music</strong>. Open <strong>Render queue → Finished</strong> to play the result and download the WAV.</li>
+          <li>For a sung track, choose <strong>Song with vocals</strong> and enter your lyrics. Try <strong>Song prompt helper</strong> to combine your idea, singing language and genres into a description you can edit.</li>
         </ol>
         <p>New tracks can run 10–180 seconds. <strong>Singing language</strong> and <strong>Interface language</strong> each support English, Polish, German, French, Italian, Swedish and Spanish. An uploaded vocal guide keeps its existing words and timing.</p>
       </section>
       <section id="singing">
         <h2>Create or replace vocals</h2>
         <h3>Create a vocal stem</h3>
-        <p>Open <strong>Create vocals</strong>. Use <strong>Designed voice</strong> with a voice description and lyrics, or choose <strong>My Voices</strong> and select a <strong>Voice profile</strong> and <strong>Reference take</strong>. For the saved voice, Akustia can generate the sung guide or use an isolated performance you supply under <strong>Use a recorded vocal guide</strong>. The reference gives the singer its sound. The sung guide gives it the melody, words and timing.</p>
-        <h3>Replace the vocal in a song</h3>
-        <p>Open <strong>Replace vocals</strong> and upload the <strong>Original track</strong>. Select <strong>My Voices</strong> to convert the original singer, or <strong>New vocal file</strong> to use an isolated replacement. Align a replacement file to the original from 0:00, including any silence before the singer starts. Confirm permission, render, then preview the replacement vocal, backing and new mix in <strong>Renders</strong>.</p>
+        <p>Open <strong>Create vocals</strong>. For a new singer, choose <strong>Designed voice</strong> and describe the sound. For a saved voice, select <strong>My Voices</strong>, a <strong>Voice profile</strong> and a <strong>Reference take</strong>. The reference supplies the tone. A generated or recorded vocal guide supplies the melody, words and timing.</p>
+        <h3>Replace one or more singers</h3>
+        <ol>
+          <li>Open <strong>Replace or split vocals</strong>. Upload the original track or choose up to six minutes from a YouTube video you have permission to use.</li>
+          <li>For one singer, choose a profile in <strong>My Voices</strong> or supply a <strong>New vocal file</strong>. Keep any opening silence in that file so the vocal starts at the right moment.</li>
+          <li>For a duet, choose <strong>Split singers first</strong> and set the expected singer count to two. After the split, listen to each track and the shared passages. Select <strong>Choose replacement voices</strong> and assign only the singers you want to change.</li>
+          <li>Use <strong>Adjust pitch</strong> if the guide sits too high or low. Confirm permission and render. In <strong>Render queue</strong>, compare the vocal, backing and new mix before saving.</li>
+        </ol>
+      </section>
+      <section id="quick-video">
+        <h2>Make a lyric video</h2>
+        <ol>
+          <li>Choose <strong>Render queue → Quick Video</strong>. Browse finished mixes or upload an MP3 or WAV, then add artwork and pick a landscape, portrait or square frame.</li>
+          <li>With multiple images, choose a transition under <strong>Between images</strong>. For movement in time with your track, try <strong>Pulse with the music</strong> or an <strong>Audio visualizer</strong>.</li>
+          <li>Open <strong>Lyrics and karaoke</strong> and add your lyrics. Choose <strong>Detect timing</strong> with transcription set up, or <strong>Time lines manually</strong>. Play the chorus and check the word highlights.</li>
+          <li>Choose <strong>Create MP4</strong>. Find the result in <strong>Render queue → Videos</strong> and select <strong>Download MP4</strong>.</li>
+        </ol>
+      </section>
+      <section id="remix">
+        <h2>Which remix tools are available?</h2>
+        <p>Akustia v0.1.7 includes <strong>Remix audio</strong> for adjusting the vocal and backing levels, EQ, compression and reverb on a finished mix. Keep the first version so you can compare.</p>
+        <p>The newer <a href="https://github.com/getmymio/mymio-akustia#readme">source build</a> adds <strong>Remix &amp; edit</strong>. Choose <strong>Cover</strong> for a new arrangement, <strong>Repaint</strong> to regenerate a section, <strong>Mashup</strong> to blend references or <strong>Accompaniment</strong> to build backing around a vocal. These four tools require a newer build than the v0.1.7 package.</p>
       </section>
       <section id="troubleshooting">
         <h2>Troubleshooting</h2>
         <ul>
-          <li><strong>Akustia is missing from the catalog.</strong> Start Mymio from the folder containing the compatibility bundle. If you move to a separate installation, export and import your saved voices through <strong>My Voices</strong>.</li>
+          <li><strong>Akustia is missing from the catalog.</strong> Open the current Yap! installation. If you use the earlier Mymio preview, see the <a href="#compatibility">compatibility notes</a>.</li>
           <li><strong>Generate is unavailable.</strong> Review the requirement message and check <strong>Model setup</strong>. When a task uses a recording or saved voice, complete the permission check. Uploaded files can be at most 10 minutes and 200 MB each.</li>
           <li><strong>A voice conversion is slow or you can still hear the original singer.</strong> Start with a short clip. Even a short conversion can take minutes on CPU. Try a cleaner vocal guide or a different source mix if the backing retains traces of the original vocal.</li>
         </ul>
+      </section>
+      <section id="compatibility">
+        <h2>Using the earlier Mymio preview?</h2>
+        <p>If your older version lacks Akustia, download the <a href="https://github.com/getmymio/mymio-akustia/releases/latest/download/mymio-akustia-host.zip">Akustia-compatible Mymio bundle</a>. Export your profiles from <strong>My Voices</strong> before switching installations.</p>
+        <p>Quit Mymio, extract the bundle into a new folder and run <code>setup.bat</code> on Windows or <code>setup.command</code> on macOS. You can skip OmniVoice for music alone. Open <strong>Settings → Extensions</strong>, install Akustia and import your saved voices in <strong>My Voices</strong>.</p>
       </section>
     </div>
   </div>

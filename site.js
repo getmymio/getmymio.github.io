@@ -35,12 +35,13 @@
     const button = $('#motion-control');
     if (button) {
       button.disabled = reduced.matches;
-      button.innerHTML = icon(on ? 'pause' : 'play') + '<span>Motion ' + (on ? 'on' : 'off') + '</span>';
+      button.innerHTML = icon(on ? 'pause' : 'play') + '<span>' +
+        (reduced.matches ? 'Motion off' : on ? 'Pause motion' : 'Resume motion') + '</span>';
       button.setAttribute(
         'aria-label',
         reduced.matches
-          ? 'Motion is off in your device settings'
-          : (on ? 'Pause' : 'Resume') + ' site animations',
+          ? 'Motion off in your device settings'
+          : (on ? 'Pause' : 'Resume') + ' motion across the site',
       );
       button.title = button.getAttribute('aria-label');
     }
@@ -71,12 +72,36 @@
   });
 
   const storybook = {
+    chat: {
+      guide: 'lyv-chat',
+      steps: [
+        ['Connect a channel', 'In Lyv!, open Live desk in Live mode. Connect your channel and check that messages are arriving. Kick needs a signed webhook.', 'Live desk'],
+        ['Check the message', 'Hold messages with Audience → Message filter. Approve a question after checking it. It still needs a separate action to go on screen.', 'Moderation'],
+        ['Bring it on air', 'Choose Feature and check Live display. Put the Featured chat source from Widgets in OBS. Choose Clear feature when you finish answering.', 'Audience view'],
+      ],
+    },
+    guests: {
+      guide: 'lyv-guests',
+      steps: [
+        ['Invite a guest', 'Start Guest Room with HTTPS access. Send the private invite to your guest or open a phone camera link on a second device.', 'Invite'],
+        ['Check backstage', 'Preview the guest and check their microphone using talkback. Keep this private view out of your screen capture.', 'Backstage'],
+        ['Take the guest live', 'Add only the guest output link to an OBS browser source. Choose Take live when the guest is ready, then check the program view.', 'Program'],
+      ],
+    },
+    highlights: {
+      guide: 'clip-farm',
+      steps: [
+        ['Scan your recording', 'Use the current Studio source for Clip Farm. Choose Prepare my week and load a local video, Twitch VOD or YouTube recording you can use.', 'Recording'],
+        ['Choose the highlights', 'Check the cut, framing, suggested title and optional captions for each clip. Approve the ones worth keeping.', 'Review'],
+        ['Save or schedule', 'Keep local exports or connect YouTube. Check the channel and visibility before confirming. A private upload stays private unless you change the settings.', 'Export'],
+      ],
+    },
     donation: {
       guide: 'live-alerts',
       steps: [
         [
           'Donation received',
-          'A tip from a viewer arrives in Live. The message and amount determine which saved alert rules apply.',
+          'A tip from a viewer arrives in Yap! Live. The message and amount determine which saved alert rules apply.',
           'Message input',
         ],
         [
@@ -136,7 +161,7 @@
       steps: [
         [
           'Save the last moments',
-          'Start the OBS Replay Buffer before streaming. Save a replay from Studio or a Launchpad button, or arm the microphone command and say “record video”.',
+          'Start the OBS Replay Buffer before streaming. Save a replay from Studio, or arm the microphone command and say “record video”. If you trigger a replay in Lyv!, open the saved OBS file in Studio.',
           'OBS replay',
         ],
         [
@@ -156,7 +181,7 @@
       steps: [
         [
           'Write a voiceover',
-          'Open Studio → Voiceover from Live. Choose a saved voice, add your video and paste the lines you want it to say.',
+          'Open Studio from Add-ons in Yap!, then choose Voiceover. Choose a saved voice, add your video and paste the lines you want it to say.',
           'Script input',
         ],
         [
@@ -198,11 +223,12 @@
     btn.type = 'button';
     const number = document.createElement('span');
     number.className = 'route-number';
-    number.setAttribute('aria-hidden', 'true');
+    const hint = document.createElement('span');
+    hint.className = 'sr';
     number.textContent = String(n + 1);
     const label = document.createElement('span');
     label.className = 'route-name';
-    btn.append(number, label);
+    btn.append(number, ' ', label, hint);
     btn.addEventListener('click', () => {
       stopLab();
       showStep(n);
@@ -225,10 +251,7 @@
     stepButtons.forEach((b, i) => {
       b.querySelector('.route-name').textContent = data.steps[i][2];
       b.classList.toggle('route-complete', i < step);
-      b.setAttribute(
-        'aria-label',
-        'Stage ' + (i + 1) + ', ' + data.steps[i][2] + '. ' + data.steps[i][0],
-      );
+      b.querySelector('.sr').textContent = '. ' + data.steps[i][0];
       if (i === step) b.setAttribute('aria-current', 'step');
       else b.removeAttribute('aria-current');
     });
@@ -278,6 +301,11 @@
     b.addEventListener('click', () => {
       stopLab();
       story = b.dataset.story;
+      const url = new URL(location.href);
+      if (url.searchParams.get('story') !== story && (url.searchParams.has('story') || story !== 'chat')) {
+        url.searchParams.set('story', story);
+        history.replaceState(null, '', url);
+      }
       showStep(0);
       all('[data-story]').forEach((el) => el.setAttribute('aria-pressed', String(el === b)));
     }),
@@ -304,7 +332,7 @@
   const categories = (id) => {
     if (id.startsWith('lyv-')) return id === 'lyv-launchpad' ? ['Lyv', 'Launchpad'] : ['Lyv'];
     if (id.startsWith('larynx-')) return ['Larynx'];
-    if (id.startsWith('studio')) return ['Studio'];
+    if (id.startsWith('studio') || id === 'clip-farm') return ['Studio'];
     if (id.startsWith('facecast')) return ['Facecast', 'Live'];
     if (id === 'launchpad') return ['Launchpad'];
     if (['voices', 'engines', 'media-import'].includes(id)) return ['Live', 'Studio'];
@@ -312,7 +340,7 @@
   };
   const productName = (id) =>
     categories(id)
-      .map((c) => (c === 'Lyv' ? 'Lyv!' : c === 'Live' ? 'Yap!' : c === 'Studio' ? 'Mymio Studio' : c))
+      .map((c) => (c === 'Lyv' ? 'Lyv!' : c === 'Live' ? 'Yap!' : c))
       .join(' / ');
   let filter = 'All';
   function renderGuides() {
@@ -334,7 +362,12 @@
       const product = document.createElement('span');
       product.className = 'guide-badge';
       product.textContent = productName(g.id);
-      link.append(title, product);
+      const summary = document.createElement('span');
+      summary.className = 'guide-abstract';
+      summary.textContent = g.summary;
+      const label = document.createElement('span');
+      label.append(title, summary);
+      link.append(label, product);
       root.append(link);
     });
     if (!results.length) {
@@ -359,6 +392,10 @@
       el.setAttribute('aria-pressed', String(el.dataset.filter === filter)),
     );
     renderGuides();
+    const url = new URL(location.href);
+    if (value === 'All') url.searchParams.delete('product');
+    else url.searchParams.set('product', value);
+    history.replaceState(null, '', url);
   }
   all('[data-filter]').forEach((b) =>
     b.addEventListener('click', () => chooseFilter(b.dataset.filter, false)),
@@ -420,9 +457,29 @@
       g.title +
       '</h2><p>' +
       g.summary +
-      '</p><div class="guide-screen"><div id="guide-art" aria-hidden="true"></div><div class="guide-trans"><span id="guide-active"></span><button id="guide-run" class="transport"></button></div></div><div class="guide-selectors" aria-label="Walkthrough steps"></div><div class="guide-description"><h3 id="guide-step-title"></h3><p id="guide-step-copy"></p></div><h3 class="guide-features-title">Tools in this workflow</h3><ul class="capabilities">' +
+      '</p><div class="guide-screen"><div id="guide-art" aria-hidden="true"></div><div class="guide-trans"><span id="guide-active"></span><button id="guide-run" class="transport"></button></div></div><div class="guide-selectors" aria-label="Walkthrough steps"></div><div class="guide-description" aria-live="polite"><h3 id="guide-step-title"></h3><p id="guide-step-copy"></p></div><h3 class="guide-features-title">Tools in this workflow</h3><ul class="capabilities">' +
       g.features.map((f) => '<li>' + f + '</li>').join('') +
       '</ul>';
+    const paths = {
+      'clip-farm': ['addons/studio/#source-build', 'Get the Clip Farm source build'],
+      'studio-clips': ['addons/studio/#first-use', 'Edit your first recording'],
+      studio: ['addons/studio/', 'Set up Studio'],
+      akustia: ['addons/akustia/', 'Set up Akustia'],
+      'lyv-games': ['lyv/games/', 'Browse the six games'],
+      'lyv-quiz': ['addons/trivioza/', 'Open the Trivioza guide'],
+      'lyv-launchpad': ['addons/launchpad/', 'Set up Launchpad'],
+      launchpad: ['addons/launchpad/', 'See the current Launchpad in Lyv!'],
+    };
+    const [target, text] = paths[g.id] ||
+      (g.id.startsWith('lyv-') ? ['downloads/#download-lyv', 'Get Lyv!'] :
+        g.id.startsWith('facecast') ? ['addons/facecast-v1/', 'Set up Facecast V1'] :
+        g.id.startsWith('larynx-') ? ['downloads/#download-larynx', 'Get Larynx for OBS'] :
+        ['downloads/#download-yap', 'Get Yap!']);
+    const link = document.createElement('a');
+    link.className = 'addon-text-link guide-next';
+    link.href = new URL(target, home);
+    link.textContent = text;
+    $('#dialog-body').append(link);
     g.steps.forEach((s, i) => {
       const b = document.createElement('button');
       b.className = 'guide-step-select';
@@ -543,7 +600,11 @@
     $('#source-strip').hidden = sources.childElementCount === 0;
   }
   applyMotion();
-  if (labFrame) showStep(0);
+  if (labFrame) {
+    const requested = new URLSearchParams(location.search).get('story');
+    const active = all('[data-story]').find(button => button.dataset.story === requested);
+    (active || $('[data-story][aria-pressed="true"]')).click();
+  }
   if (dialog) {
     const product = new URLSearchParams(location.search).get('product');
     const selected = all('[data-filter]').find((option) => option.dataset.filter === product);

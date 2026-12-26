@@ -7,17 +7,17 @@ window.mymioGuides = [
       {
         title: 'Start in Rehearsal',
         detail:
-          'Run Lyv! with Node.js 22 or newer. Open the dashboard at 127.0.0.1:8780, leave Control mode on Rehearsal and check the readiness list.',
+          'On Windows x64, extract the portable ZIP and run Open Lyv!.cmd. Keep Lyv! running. Open the dashboard at http://127.0.0.1:8780/ and choose Rehearsal.',
       },
       {
         title: 'Run your cues',
         detail:
-          'In Cue Cards, create a plan or select an existing one. Start it, open the teleprompter and use Next cue to move through your notes.',
+          'In Cue Cards, create a plan or pick an existing one. Choose Start cues, open the teleprompter and use Next cue to move through your notes.',
       },
       {
         title: 'Check the display',
         detail:
-          'In Audience → Simulate chat, send a test message. Approve it if held, choose Feature and open the rehearsal display. Live has its own workspace.',
+          'In Audience → Simulate chat, send a test message. Approve it if held, choose Feature and check Rehearsal display. Live has its own workspace.',
       },
     ],
     features: [
@@ -35,7 +35,7 @@ window.mymioGuides = [
       {
         title: 'Connect chat',
         detail:
-          'Switch Control mode to Live. Open Live desk and choose Connect for your platform. Follow the provider prompts and check that chat is arriving.',
+          'Switch to Live. In Live desk, choose Connect for your platform. Follow the prompts for account access, then check that new messages appear.',
       },
       {
         title: 'Review a message',
@@ -45,11 +45,11 @@ window.mymioGuides = [
       {
         title: 'Feature and clear',
         detail:
-          'Choose Feature, then Open live display to check the question. Use Clear feature when you’re done. For OBS, copy the Featured chat source from Widgets.',
+          'Choose Feature, then check Live display. Use Clear feature when you’re done. For OBS, copy the Featured chat source from Widgets.',
       },
     ],
     features: [
-      'Twitch, Kick and YouTube connections',
+      'Twitch and YouTube chat, plus Kick through a signed webhook',
       'Moderation actions depend on your channel permissions',
       'A dedicated OBS source for the featured message',
       'Channel polls where the provider supports them',
@@ -63,7 +63,7 @@ window.mymioGuides = [
       {
         title: 'Send an invite',
         detail:
-          'Open Guest Room. For another device, set up HTTPS under Guest access. Choose Invite guest or Add phone camera, then share only the invitation link.',
+          'In Guest Room → Guest access, choose Create temporary HTTPS link or enter your own HTTPS address. Choose Invite guest or Add phone camera. Share only the invitation link.',
       },
       {
         title: 'Check backstage',
@@ -78,7 +78,7 @@ window.mymioGuides = [
     ],
     features: [
       'Temporary HTTPS link or your own public address',
-      'Private talkback and host recording',
+      'Private talkback and optional host recording with guest permission',
       'A separate OBS address for each feed',
       'Reusable camera presets',
     ],
@@ -119,7 +119,7 @@ window.mymioGuides = [
       {
         title: 'Make a board',
         detail:
-          'In Rehearsal, open Launchpad and choose New board. Give it a name, add a button for your show notes and set its action to Next cue.',
+          'In Rehearsal, open Launchpad → New board. Name the board, choose Add button and label it Notes. Set the action to Next cue.',
       },
       {
         title: 'Set a hold action',
@@ -129,14 +129,15 @@ window.mymioGuides = [
       {
         title: 'Test both actions',
         detail:
-          'Choose Open desktop Launchpad. Start a plan with two or more cues in Cue Cards. Tap once to advance, then hold for 0.6 seconds to go back.',
+          'Choose Open desktop Launchpad. In Cue Cards, start a plan with at least two cues. Tap Notes to advance. Hold it for 0.6 seconds and release to go back.',
       },
     ],
     features: [
       'Custom buttons, action sequences and shortcuts',
       'Pin a button to every board',
       'Cycle options or run actions on press and release',
-      'Desktop pop-out and paired remote control',
+      'Desktop window, paired devices and Stream Deck keys',
+      'Optional Trivioza controls and spoken alert controls for Yap! in Live',
     ],
   },
   {
@@ -161,7 +162,7 @@ window.mymioGuides = [
       },
     ],
     features: [
-      'Built into Lyv! with no add-on installation',
+      'Choose Open Trivioza in Quiz for seven other game formats',
       'Optional teams and configurable points',
       'Timed or untimed questions',
       'Dedicated quiz output for OBS',
@@ -180,12 +181,12 @@ window.mymioGuides = [
       {
         title: 'Give the farmers a job',
         detail:
-          'Select Send crowd to work, wait a second, then select Play crowd actions. Under Try a move, send !talk Pip to meet the baker and start your own delivery.',
+          'Select Send crowd to work, wait a second, then select Play crowd actions. Under Try a move, send !talk baker to meet Pip and start your own delivery.',
       },
       {
         title: 'Share the round',
         detail:
-          'In Live, connect chat and start a round. Use Copy 16:9 OBS or Copy 9:16 OBS and paste each URL into its own Browser Source. Select Show on OBS when ready.',
+          'In Live, connect chat and start a round. Open OBS sources. Use Copy 16:9 link or Copy 9:16 link and paste each URL into its own Browser Source. Select Show on OBS when ready.',
       },
     ],
     features: [
@@ -382,7 +383,7 @@ window.mymioGuides = [
     id: 'facecast',
     title: 'Set up Facecast in OBS',
     summary:
-      'Open Facecast from Add-ons or from the Facecast tab in Streamer. Choose Avatar studio to stream as a character or Camera effects to add effects over your webcam.',
+      'Open Facecast V1 from Add-ons in Yap! Choose Avatar studio to stream as a character or Camera effects to add effects over your webcam.',
     steps: [
       {
         title: 'Go on stream as an avatar',
@@ -397,7 +398,7 @@ window.mymioGuides = [
       {
         title: 'Let viewers join in',
         detail:
-          'Open Interactions → Viewer inputs to enable donation tags or map Twitch Channel Points rewards. Keep Facecast open while you stream. Open Facecast game and scoreboard in Streamer → Facecast to track landed throws or viewer levels.',
+          'Open Interactions → Viewer inputs to enable donation tags or map Twitch Channel Points rewards. Keep Facecast open while you stream. Use Facecast game and scoreboard to track landed throws or viewer levels.',
       },
     ],
     features: [
@@ -479,9 +480,9 @@ window.mymioGuides = [
   },
   {
     id: 'launchpad',
-    title: 'Use the earlier Mymio Launchpad extension',
+    title: 'Set up Launchpad in earlier Mymio builds',
     summary:
-      'Use the separate Launchpad add-on in a compatible build for alerts, OBS and Larynx-FX. Lyv! has its own built-in board.',
+      'These steps cover alerts, OBS and Larynx-FX in the earlier Mymio extension. In Lyv!, use the built-in Launchpad guide.',
     steps: [
       {
         title: 'Arrange your controls',
@@ -494,7 +495,7 @@ window.mymioGuides = [
           'Connect OBS in Streamer. Add Larynx-FX to an OBS audio input, then use the Launchpad kit to select, cycle or temporarily hold an effect.',
       },
       {
-        title: 'Operate wherever you sit',
+        title: 'Choose a controller',
         detail:
           'Open the desktop pop-out for buttons or combined chat. Pair a phone or tablet on your network, or assign a saved button to a Stream Deck key.',
       },
@@ -533,7 +534,7 @@ window.mymioGuides = [
     ],
     features: [
       'Script drafting and private voice tests',
-      'Saved Mymio voice profiles and speaking styles',
+      'Saved Yap! voice profiles and speaking styles',
       'Timed caption cues and timeline preview',
       'Reusable audio for unchanged cues',
       'Video trimming and voiceover mix',
@@ -549,7 +550,7 @@ window.mymioGuides = [
       {
         title: 'Capture the moment',
         detail:
-          'Connect OBS and enable its Replay Buffer. Use Save replay to Studio, a Launchpad button or the armed “record video” voice command. You can also open a local recording.',
+          'Connect OBS and enable its Replay Buffer. Use Save replay to Studio or the armed “record video” voice command. If you saved a replay from Lyv! Launchpad, open that OBS recording in Studio.',
       },
       {
         title: 'Find the best cut',
@@ -569,6 +570,30 @@ window.mymioGuides = [
       'Source audio track selection, editable cuts and saved versions',
       'Landscape, vertical and square framing, plus optional SRT export',
       'Cover frames, YouTube chapters, posting copy and a handoff to Voiceover',
+    ],
+  },
+  {
+    id: 'clip-farm',
+    title: 'Review highlights and plan YouTube uploads',
+    summary: 'Use Clip Farm in the current Studio source. The Studio v0.1.0 release does not include this workflow.',
+    steps: [
+      {
+        title: 'Load a stream',
+        detail: 'Open Video editor → Clip Farm → Prepare my week. Use your own recording, a Twitch VOD or a completed YouTube video. Choose the time range to scan.',
+      },
+      {
+        title: 'Choose the cuts',
+        detail: 'Review each suggestion. Check the title, the cut and vertical framing. Adjust subtitles if you enabled transcription. Approve the highlights you want to keep.',
+      },
+      {
+        title: 'Export or schedule',
+        detail: 'Keep the files locally or connect a YouTube channel using desktop OAuth credentials. Check the channel, visibility and dates. Uploads start only after you confirm.',
+      },
+    ],
+    features: [
+      'Vertical clips from longer sources',
+      'Twitch chat activity alongside the recording when available',
+      'Private uploads by default and optional scheduling',
     ],
   },
   {
@@ -636,7 +661,7 @@ window.mymioGuides = [
       {
         title: 'Prepare the workspace',
         detail:
-          'Open Set up Mymio to check the local speech engine and install OmniVoice. Add tools for media import or persona replies when you need them.',
+          'Open Set up Yap! to check the local speech engine and install OmniVoice. Add tools for media import or persona replies when you need them.',
       },
       {
         title: 'Match the hardware',

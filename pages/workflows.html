@@ -1,12 +1,55 @@
-      <section id="how-it-works" class="first-broadcast" aria-labelledby="broadcast-title">
+      <section id="lab" class="lab-section" aria-labelledby="workflow-title">
         <div class="wrap section">
           <header class="section-intro">
             <div>
-              <div class="eyebrow">How it works</div>
-              <h1 id="broadcast-title" class="page-title">Rehearse an alert.</h1>
+              <div class="eyebrow">Lyv! and Yap!</div>
+              <h1 id="workflow-title" class="page-title">Try a workflow.</h1>
             </div>
-            <div class="page-support"><p>Follow one microphone take through a private rehearsal and into your OBS scene.</p><button type="button" id="motion-control" class="scope-switch" aria-label="Pause site animations"><svg class="icon"><use href="#pause" /></svg><span>Motion on</span></button></div>
+            <div class="page-support"><p>Choose a task and play it step by step. These examples run here in your browser without connecting any accounts.</p><button type="button" id="motion-control" class="scope-switch" aria-label="Pause site animations"><svg class="icon"><use href="#pause" /></svg><span>Motion on</span></button></div>
           </header>
+          <div class="lab-router" role="group" aria-label="Choose a walkthrough">
+            <button data-story="chat" aria-pressed="true">Feature chat</button>
+            <button data-story="guests" aria-pressed="false">Host a guest</button>
+            <button data-story="highlights" aria-pressed="false">Clip Farm</button>
+            <button data-story="donation" aria-pressed="false">Donation to overlay</button
+            ><button data-story="video" aria-pressed="false">Video to voice</button
+            ><button data-story="persona" aria-pressed="false">Persona reply</button
+            ><button data-story="clips" aria-pressed="false">OBS replay to clips</button
+            ><button data-story="studio" aria-pressed="false">Script to video</button
+            ><button data-story="launchpad" aria-pressed="false">Earlier Mymio FX</button>
+          </div>
+          <div class="lab-frame">
+            <div class="lab-stage">
+              <div class="lab-display-head">
+                <span><i class="indicator"></i> Workflow simulation</span
+                ><span id="lab-stage-label">Input</span>
+              </div>
+              <div id="lab-art" aria-hidden="true"></div>
+              <div class="lab-transport">
+                <button class="transport" id="lab-play">
+                  <svg class="icon"><use href="#play" /></svg><span>Play sequence</span>
+                </button>
+              </div>
+            </div>
+            <div class="lab-readout" aria-live="polite">
+              <div class="eyebrow" id="stage-counter">Step 1 of 3</div>
+              <h3 id="stage-title">Connect a channel</h3>
+              <p id="stage-detail">
+                Open Live desk in Lyv! and choose a channel to connect.
+              </p>
+              <a id="stage-guide" class="card-link" href="./guides/#guide/lyv-chat"
+                >Read the guide <svg class="icon"><use href="#arr" /></svg
+              ></a>
+            </div>
+          </div>
+
+          <div id="step-dots" role="group" aria-label="Walkthrough stages"></div>
+        </div>
+      </section>
+      <section id="how-it-works" class="first-broadcast" aria-labelledby="broadcast-title">
+        <div class="wrap section">
+          <h2 id="broadcast-title">Rehearse a spoken alert.</h2>
+          <p class="walk-lead">Try a donation in Yap! before you put it on screen in OBS.</p>
           <div class="broadcast-spread">
             <div class="broadcast-desk">
               <figure class="broadcast-frame" aria-label="Illustrated signal path">
@@ -39,8 +82,8 @@
                 <div class="chapter-copy">
                   <h3>Save a voice.</h3>
                   <p>
-                    Record one clean phrase or upload a WAV. Enter the exact words and save the take as
-                    your Everyday voice.
+                    In My Voices, record one clear phrase or upload a WAV. Enter the exact words
+                    you spoke and save the take as your Everyday voice.
                   </p>
                   <a href="./guides/#guide/voices">Open the voice guide</a>
                 </div>
@@ -54,8 +97,8 @@
                 <div class="chapter-copy">
                   <h3>Test a donation.</h3>
                   <p>
-                    Send Ari’s sample tip to the Speech sandbox. Hear the message in your saved voice and
-                    check the alert’s timing in a private overlay preview.
+                    Choose Donations under Speech sandbox → Voices. Try “Love the new setup!”
+                    in your saved voice and check the timing in the private overlay preview.
                   </p>
                   <a href="./guides/#guide/sandbox">Open the sandbox guide</a>
                 </div>
@@ -69,61 +112,14 @@
                 <div class="chapter-copy">
                   <h3>Take it on air.</h3>
                   <p>
-                    Add the overlay’s Browser Source to OBS. When a real donation clears your queue, the
-                    message and voice play together. Optional Larynx ducking lowers the music during
-                    speech.
+                    Connect your tip provider in Streamer and select the voice in Voice rules.
+                    Paste the overlay URL into an OBS Browser Source. Check the queue before you approve a held message.
                   </p>
                   <a href="./guides/#guide/overlays">Open the OBS guide</a>
                 </div>
               </li>
             </ol>
           </div>
-        </div>
-      </section>
-      <section id="lab" class="lab-section">
-        <div class="wrap section">
-          <div class="section-intro">
-            <div>
-              <div class="eyebrow">Signal lab</div>
-              <h2>Trace the signal.</h2>
-            </div>
-            <p>
-              Choose a route. Step through it to see which app receives the input and where it sends the result.
-            </p>
-          </div>
-          <div class="lab-router" role="group" aria-label="Choose a walkthrough">
-            <button data-story="donation" aria-pressed="true">Donation to overlay</button
-            ><button data-story="video" aria-pressed="false">Video to voice</button
-            ><button data-story="persona" aria-pressed="false">Persona reply</button
-            ><button data-story="clips" aria-pressed="false">OBS replay to clips</button
-            ><button data-story="studio" aria-pressed="false">Script to video</button
-            ><button data-story="launchpad" aria-pressed="false">Launchpad to FX</button>
-          </div>
-          <div class="lab-frame">
-            <div class="lab-stage">
-              <div class="lab-display-head">
-                <span><i class="indicator"></i> Workflow simulation</span
-                ><span id="lab-stage-label">Input</span>
-              </div>
-              <div id="lab-art" aria-hidden="true"></div>
-              <div class="lab-transport">
-                <button class="transport" id="lab-play">
-                  <svg class="icon"><use href="#play" /></svg><span>Play sequence</span>
-                </button>
-              </div>
-            </div>
-            <div class="lab-readout">
-              <div class="eyebrow" id="stage-counter">Step 1 of 3</div>
-              <h3 id="stage-title">Receive a donation</h3>
-              <p id="stage-detail">
-                A viewer sends a tip. Mymio receives the message and looks up the alert rules.
-              </p>
-              <a id="stage-guide" class="card-link" href="./guides/#guide/live-alerts"
-                >Read the guide <svg class="icon"><use href="#arr" /></svg
-              ></a>
-            </div>
-          </div>
-
-          <div id="step-dots" role="group" aria-label="Walkthrough stages"></div>
+          <p>Running the show in Lyv! too? Keep both apps open on the same computer. In Lyv!, choose <strong>Live → Launchpad → Connect Yap!</strong> to pause, resume or mute spoken alerts. You can also <a class="addon-text-link" href="./addons/launchpad/#lyv-pair">control alerts from your phone</a>.</p>
         </div>
       </section>

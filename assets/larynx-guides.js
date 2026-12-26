@@ -107,7 +107,7 @@ window.larynxGuides = [
     id: 'larynx-ducking',
     title: 'Duck music under speech',
     summary:
-      'Let a microphone or Mymio alert turn the background music down, then bring it back automatically.',
+      'Let a microphone or Yap! alert turn the background music down, then bring it back automatically.',
     steps: [
       {
         title: 'Put Larynx-SC on the music',
@@ -117,7 +117,7 @@ window.larynxGuides = [
       {
         title: 'Choose the triggers',
         detail:
-          'Select up to four other OBS sources, such as your microphone and a Mymio alert source. The loudest selected signal controls the ducking. Reselect an input after renaming it.',
+          'Select up to four other OBS sources, such as your microphone and a Yap! alert source. The loudest selected signal controls the ducking. Reselect an input after renaming it.',
       },
       {
         title: 'Listen to the handoff',

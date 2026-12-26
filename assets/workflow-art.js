@@ -536,7 +536,57 @@
     );
   }
 
-  const stories = { donation, video, persona, clips, studio, launchpad };
+  function chat(step) {
+    if (step === 2) return (
+      box(112, 31, 456, 160, '#173c35') +
+      textAt(138, 62, 'OBS  /  Featured chat', 'wf-meta') +
+      fade(box(138, 88, 404, 78, '#1f2420') + dot(164, 110) +
+        textAt(180, 115, 'Ari', 'wf-accent') +
+        textAt(157, 147, 'How did you get that sound?', 'wf-large wf-bright'))
+    );
+    return box(24, 22, 314, 178) + textAt(42, 52, 'Live desk', 'wf-bright') +
+      ['Great set!', 'How did you get that sound?', 'One more!'].map((item,i) =>
+        fade(box(39, 65 + i * 40, 283, 34, i === 1 ? '#533f33' : '#252422') +
+          dot(57, 82 + i * 40, i === 1 ? accent : steel) + textAt(75, 87 + i * 40, item), 60*i)).join('') +
+      flow(350, 122, 46) + box(407, 64, 246, 115) +
+      textAt(427, 95, step ? 'Message held' : 'Connected channels', 'wf-bright') +
+      (step ? pill(427, 111, 96, 'Approve') + pill(532, 111, 96, 'Dismiss', 'steel') + textAt(427, 156, 'Private until featured', 'wf-meta')
+        : pill(427, 116, 67, 'Twitch') + pill(501, 116, 68, 'YouTube', 'pearl') + pill(576, 116, 55, 'Kick', 'steel'));
+  }
+  function guests(step) {
+    const portrait = (x,y,w,h,label,tone) => fade(
+      box(x,y,w,h,'#343330') +
+      dot(x+w/2,y+h*.38,tone,21) +
+      `<path d="M${x+w/2-42} ${y+h*.38+56}a42 27 0 0 1 84 0" fill="${tone}"/>` +
+      textAt(x+w/2,y+h-12,label,'wf-meta','middle'));
+    if (step === 0) return box(60, 45, 250, 132) +
+      textAt(84, 86, 'Guest Room', 'wf-large wf-bright') + pill(84, 111, 130, 'Private invite') +
+      flow(328, 108, 78) + portrait(424, 20, 190, 182, 'Guest', accent);
+    if (step === 1) return portrait(44, 19, 248, 184, 'Backstage', accent) +
+      box(320, 41, 314, 140) + textAt(342, 73, 'Talkback', 'wf-bright') +
+      speech.slice(0,35).map((v,i) => line(343+i*7.5,108-v,343+i*7.5,108+v,accent)).join('') +
+      textAt(342,157,'Private mic check','wf-meta');
+    return portrait(64, 19, 268, 184, 'Host', pearl) + portrait(348, 19, 268, 184, 'Guest', accent) +
+      pill(81, 34, 72, 'Live');
+  }
+  function highlights(step) {
+    const ranges = [[63,64],[177,125],[367,76],[479,111]];
+    if (step === 2) return (
+      ['A close finish', 'The comeback', 'One more round'].map((name,i) =>
+        fade(box(44, 26+i*60, 254, 48) + textAt(62, 56+i*60, name, 'wf-bright') +
+          pill(201,39+i*60,78,'Approved'),i*65)).join('') +
+      flow(319,110,62) + box(401,47,242,128) + textAt(420,83,'YouTube', 'wf-large wf-bright') +
+      textAt(420,108,'Check channel and visibility','wf-meta') + pill(420,131,86,'Private'));
+    return textAt(40, 39, step ? 'Review a suggestion' : 'Clip Farm', 'wf-large wf-bright') +
+      box(38, 64, 604, 92) +
+      ranges.map(([x,w],i) => fade(box(x,73,w,74,step && i !== 1 ? '#35332e' : '#624137'),i*50)).join('') +
+      source.map((v,i) => line(51+i*8.8,110-v,51+i*8.8,110+v,pearl)).join('') +
+      (step ? line(177,60,177,160,accent) + line(302,60,302,160,accent) +
+        textAt(40, 189, 'Check title and framing', 'wf-meta') + pill(504,172,138,'Approve &amp; next')
+        : pill(38,172,156,'Prepare my week') + textAt(642,188,'Suggested moments','wf-meta','end'));
+  }
+
+  const stories = { chat, guests, highlights, donation, video, persona, clips, studio, launchpad };
   window.renderWorkflowArt = (container, storyId, stepIndex) => {
     const draw = stories[storyId];
     if (
