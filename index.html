@@ -21,7 +21,8 @@
     <link rel="stylesheet" href="./assets/broadcast-story.css" />
     <link rel="stylesheet" href="./assets/facecast-demo.css" />
     <link rel="stylesheet" href="./assets/print.css" />
-    <script defer src="./assets/duet.js"></script>
+    <link rel="stylesheet" href="./assets/broadcast.css" />
+    <script defer src="./assets/broadcast.js"></script>
     <script defer src="./assets/first-broadcast-art.js"></script>
     <script defer src="./assets/projects.js"></script>
     <script defer src="./assets/download-stats.js"></script>
@@ -92,11 +93,10 @@
             <a class="button voice-button" href="./yap/">Explore Yap! <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></a>
           </div>
         </div>
-        <figure class="duet">
-          <canvas data-duet="3" width="1440" height="1080" role="img" aria-label="Interlocking coils in ink and orange" hidden></canvas>
-          <noscript><img src="./assets/duet.webp" alt="Interlocking coils in ink and orange" width="1440" height="1080"></noscript>
-          <figcaption class="duet-controls">
-            <button type="button" data-remix hidden><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Remix</button>
+        <figure class="broadcast-art">
+          <!-- broadcast -->
+          <figcaption class="broadcast-controls">
+            <button type="button" data-next-scene hidden>Next scene <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></button>
             <button id="motion-control" class="scope-switch" type="button" aria-label="Pause site animations" hidden></button>
           </figcaption>
         </figure>
