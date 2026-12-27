@@ -3,6 +3,54 @@ import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { renderPage, pageNames } from '../scripts/pages.mjs';
 
+test('all eight Lyv guides lead with a captioned tutorial and keep gameplay separate', async () => {
+  const library = await renderPage('lyv/games');
+  const ids = [...library.matchAll(/href="\.\.\/\.\.\/lyv\/games\/([a-z]+)\/"/g)].map(match => match[1]);
+  assert.deepEqual(ids, ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop']);
+  assert.match(library, /<track kind="chapters"[^>]*src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.chapters\.vtt"/);
+  assert.match(library, /<form id="game-chapters" hidden>/);
+  assert.match(library, /<label for="chapter-choice">Chapter<\/label>\s*<select id="chapter-choice"/);
+  const pages = [library, ...await Promise.all(ids.map(id => renderPage('lyv/games/' + id)))];
+  for (const [i, html] of pages.entries()) {
+    const id = i ? ids[i - 1] : 'lyv-eight-games';
+    const [tutorial] = html.match(/<video\b[^>]*>[\s\S]*?<\/video>/) ?? [];
+    assert.ok(tutorial?.includes(`assets/games/tutorials/${id}.mp4`), id);
+    assert.ok(tutorial.includes(`assets/games/tutorials/${id}.vtt`), id);
+    assert.match(tutorial, /<track\b[^>]*kind="captions"[^>]*srclang="en"[^>]*\bdefault\b/);
+    assert.match(tutorial, /<video\b[^>]*controls[^>]*playsinline[^>]*preload="none"/);
+    assert.doesNotMatch(tutorial, /\bautoplay\b/);
+    assert.doesNotMatch(html, /class="game-short"|\bundefined\b|\blyv-six-games\b/);
+    if (!i) continue;
+    assert.doesNotMatch(html, /kind="chapters"|id="game-chapters"/);
+    assert.match(tutorial, /width="1080" height="1920"/);
+    assert.match(tutorial, /aria-label="How to play /);
+    assert.ok(html.includes(`href="../../../lyv/games/${ids[i % ids.length]}/"`), id);
+    assert.match(html, /id="game-video"/);
+    assert.match(html, /Start live round.*?OBS sources.*?Copy 16:9 link.*?Copy 9:16 link.*?Show on OBS/s);
+    assert.equal(html.includes('id="climber-race"'), id === 'climber');
+    assert.equal(html.includes('class="game-build-note"'), ['climber', 'tower', 'lastshop'].includes(id));
+  }
+});
+
+test('the new co-op guides teach both phases and Rage Climber explains shared survival', async () => {
+  const climb = await renderPage('lyv/games/climber');
+  assert.match(climb, /!climb (left|right)/);
+  assert.match(climb, /!brace/);
+  assert.match(climb, /!route/);
+  assert.match(climb, /15 seconds/);
+  assert.match(climb, /v0\.2\.0.*?!hop right.*?!vault left/s);
+  assert.match(climb, /href="#climber-race"/);
+  const race = climb.match(/<details id="climber-race">([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(race?.includes('climber-race-mobile.webp'));
+  assert.match(race, /climber-race\.mp4".*?<track kind="captions"[^>]*climber-race\.vtt" default/s);
+  assert.match(race, /!push/);
+  assert.doesNotMatch(climb, /Height decides the winner|First to ledge/);
+  const tower = await renderPage('lyv/games/tower');
+  for (const action of ['!power', '!cover 17', '!claw 17', '!radio']) assert.ok(tower.includes(action));
+  const shop = await renderPage('lyv/games/lastshop');
+  for (const action of ['!forge', '!ward', '!brew', '!rune', '!rush', '!shop']) assert.ok(shop.includes(action));
+});
+
 test('every genre in the filter corresponds to a featured game', async () => {
   const page = await renderPage('lyv');
   const tags = [...page.matchAll(/data-genre="([^"]+)"/g)].map(match => match[1]);

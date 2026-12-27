@@ -79,14 +79,23 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
   const shelf = references(documents.get('lyv/index.html'));
   const library = documents.get('lyv/games/index.html');
   assert.ok(library && shelf.includes('../lyv/games/'), 'Missing game guide directory on the Lyv page');
-  assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-six-games\.mp4"/);
-  assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-six-games\.vtt"/);
+  assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.mp4"/);
+  assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.vtt"/);
   const ids = [...library.matchAll(/href="\.\.\/\.\.\/lyv\/games\/([a-z]+)\/"/g)].map(match => match[1]);
-  assert.deepEqual(ids.toSorted(), ['climber', 'dungeon', 'estate', 'farm', 'rift', 'village']);
+  assert.equal(ids.length, 8);
+  const chapters = await read('assets/games/tutorials/lyv-eight-games.chapters.vtt');
+  assert.match(chapters, /^\uFEFF?WEBVTT\b/);
+  assert.ok(chapters.split('-->').length - 1 >= ids.length + 1, 'Include setup and every game');
+  for (const id of ['lyv-eight-games', 'climber-race', ...ids]) {
+    const captions = await read(`assets/games/tutorials/${id}.vtt`);
+    assert.match(captions, /^\uFEFF?WEBVTT\b[\s\S]*?-->\s*[0-9:.]+[^\n]*\n\S/, id);
+  }
   const invitations = new Set();
   for (const id of ids) {
     assert.ok(shelf.includes(`../lyv/games/${id}/`));
     const page = documents.get(`lyv/games/${id}/index.html`);
+    const title = page.match(/<h1>([^<]+)<\/h1>/)[1];
+    assert.ok(chapters.includes(title), `Missing chapter for ${title}`);
     const [player] = page.match(/<video\b[^>]*\bid="game-video"[^>]*>/) ?? [];
     assert.ok(player?.includes(`src="../../../assets/games/clips/${id}.mp4"`));
     assert.ok(player.includes(`poster="../../../assets/lyv-games/${id}.webp"`));
@@ -191,7 +200,7 @@ test('the game library and the voice previews ship with their own media and cont
   const lyv = documents.get('lyv/index.html');
   const yap = documents.get('yap/index.html');
   const art = references(lyv).filter(url => url.includes('/lyv-games/'));
-  assert.equal(new Set(art).size, 6);
+  assert.equal(new Set(art).size, 8);
   for (const mode of ['poll', 'quiz', 'lake']) {
     assert.ok(lyv.includes('data-view="' + mode + '"') && lyv.includes('data-screen="' + mode + '"'));
   }

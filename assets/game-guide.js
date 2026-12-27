@@ -1,14 +1,59 @@
 (() => {
+  const players = document.querySelectorAll('.clip-frame video');
+  for (const player of players) {
+    const button = player.nextElementSibling;
+    button.hidden = false;
+    button.addEventListener('click', () => player.play().catch(() => { button.hidden = true; }));
+    player.addEventListener('play', () => {
+      button.hidden = true;
+      for (const other of players) if (other !== player && !other.paused) other.pause();
+    });
+    player.addEventListener('ended', () => { button.hidden = false; });
+    player.addEventListener('error', () => { button.hidden = true; });
+  }
+
+  // Request the small chapter track without starting the movie or changing captions.
+  const overview = document.getElementById('game-overview');
+  const chapters = overview?.querySelector('track[kind="chapters"]');
+  if (chapters?.track) {
+    const form = document.getElementById('game-chapters');
+    const choice = document.getElementById('chapter-choice');
+    function populate() {
+      choice.length = 0;
+      for (const cue of Array.from(chapters.track.cues ?? [])) {
+        const title = cue.text.trim();
+        if (!title) continue;
+        const start = Math.floor(cue.startTime);
+        const stamp = Math.floor(start / 60) + ':' + String(start % 60).padStart(2, '0');
+        choice.add(new Option(stamp + ' · ' + title, String(cue.startTime)));
+      }
+      form.hidden = !choice.length;
+    }
+    chapters.addEventListener('load', populate);
+    chapters.addEventListener('error', () => { form.hidden = true; });
+    chapters.track.mode = 'hidden';
+    if (chapters.readyState === chapters.LOADED) populate();
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      overview.currentTime = Number(choice.value);
+      overview.play().catch(() => overview.focus());
+    });
+  }
+
+  const race = document.getElementById('climber-race');
+  if (race) {
+    document.getElementById('watch-race').addEventListener('click', () => { race.open = true; });
+    race.addEventListener('toggle', () => {
+      if (!race.open) race.querySelector('video').pause();
+    });
+  }
+
   const video = document.getElementById('game-video');
   if (!video) return;
 
   const clip = video.closest('.game-clip');
   const links = clip.querySelectorAll('[data-poster]');
   const play = clip.querySelector('.clip-play');
-  play.hidden = false;
-  play.addEventListener('click', () => video.play().catch(() => { play.hidden = true; }));
-  video.addEventListener('play', () => { play.hidden = true; });
-  video.addEventListener('error', () => { play.hidden = true; });
 
   // Both cameras follow the same round. Keep the viewer’s place when they switch.
   function show(link) {

@@ -25,7 +25,10 @@
   letter-spacing: -.015em;
   text-wrap: pretty;
 }
-.game-directory .games-list { margin-top: 38px; row-gap: 48px; }
+.game-directory .games-list { margin-top: 38px; row-gap: 48px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1140px) {
+  .game-directory .games-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .game-directory h2 { font-size: clamp(23px, 1.95vw, 30px); line-height: 1.12; letter-spacing: -.04em; }
 .game-walkthrough {
   display: grid;
@@ -37,28 +40,69 @@
   margin-top: 30px;
 }
 .game-walkthrough p { margin-block: 12px 20px; color: var(--muted); }
-.game-tutorial {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border-radius: 14px;
-  background: var(--ink);
+#game-chapters:not([hidden]) {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap: 8px 12px;
+  font-size: 14px;
+  font-weight: 580;
+  margin-top: 12px;
 }
-.game-short { margin-top: 20px; }
-.game-short summary { cursor: pointer; font-weight: 580; padding-block: 10px; }
-.game-short summary:hover { color: var(--accent); }
-.game-tutorial-portrait { aspect-ratio: 9 / 16; max-width: min(34svh, 340px); }
+#chapter-choice {
+  min-width: 0;
+  min-height: 45px;
+  padding-inline: 10px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--print-edge);
+  border-radius: 5px;
+  cursor: pointer;
+  font: 500 16px var(--sans);
+}
+@media (max-width: 540px), (min-width: 701px) and (max-width: 820px) {
+  #game-chapters:not([hidden]) { grid-template-columns: minmax(0,1fr) auto; }
+  #game-chapters label { grid-column: 1 / -1; }
+  #game-chapters button { padding-inline: 12px; }
+}
+.game-lesson {
+  width: min(100%, clamp(268px, 38svh, 394px));
+  justify-self: center;
+}
+.game-lesson figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.game-lesson figcaption span { font: 12px var(--mono); color: var(--muted); }
+.game-build-note {
+  margin-top: 18px;
+  border-left: 2px solid var(--accent);
+  padding-left: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 54ch;
+  color: var(--muted);
+}
+.game-build-note strong { color: var(--ink); }
+.game-build-note a { text-decoration: underline; text-underline-offset: 3px; color: var(--accent); }
+#climber-race { border-top: 1px solid var(--hair); }
+#climber-race summary { cursor: pointer; padding-block: 20px; font-weight: 600; }
+#climber-race summary:hover { color: var(--accent); }
 @media (max-width: 700px) {
   .game-walkthrough { grid-template-columns: 1fr; }
 }
-.game-intro, .game-rules, .host-game, .game-invite {
+.game-intro, .race-lesson, .game-rules, .host-game, .game-invite {
   display: grid;
   grid-template-columns: minmax(0,.8fr) minmax(0,1.35fr);
   gap: 20px clamp(32px, 5vw, 90px);
   padding-block: var(--section-space);
 }
-.game-intro { align-items: center; padding-top: 16px; }
+.game-intro, .race-lesson { align-items: center; padding-top: 16px; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); }
 .game-intro .eyebrow { color: var(--accent); font-size: 12px; }
 .game-clip figcaption, .game-clip [role="group"] {
   display: flex;
@@ -84,6 +128,7 @@
 .game-clip a[aria-current] { background: var(--ink); color: white; }
 .clip-frame {
   position: relative;
+  width: 100%;
   background: var(--ink);
   border-radius: 14px;
   margin-inline: auto;
@@ -91,7 +136,7 @@
 }
 .clip-frame video { display: block; aspect-ratio: 16 / 9; width: 100%; height: auto; border-radius: inherit; }
 .portrait .clip-frame { max-width: min(38svh, 380px); }
-.portrait video { aspect-ratio: 9 / 16; }
+.portrait video, .tutorial-portrait video { aspect-ratio: 9 / 16; }
 .clip-play {
   display: grid;
   place-items: center;
@@ -112,7 +157,9 @@
 .game-guide h3 { font-size: clamp(21px, 1.65vw, 26px); line-height: 1.18; letter-spacing: -.035em; margin-bottom: 12px; }
 .game-guide code { font: .9em var(--mono); color: #8f321c; background: var(--accent-quiet); padding: 1px 4px; border-radius: 3px; white-space: nowrap; }
 .game-rules, .next-game { border-top: 1px solid var(--hair); }
-.game-rules > p, .game-steps p, .game-invite p { color: var(--muted); line-height: 1.68; text-wrap: pretty; }
+.game-orders { align-self: center; }
+.game-orders > p { margin-top: 16px; }
+.game-orders p, .game-steps p, .game-invite p { color: var(--muted); line-height: 1.68; text-wrap: pretty; }
 .game-steps { padding: 0; list-style: none; margin: 0; display: grid; gap: 30px; }
 .game-rules .game-steps { grid-template-columns: repeat(3,minmax(0,1fr)); grid-column: 1 / -1; margin-top: 12px; }
 .game-steps li { counter-increment: order; }
@@ -148,13 +195,18 @@
 .host-game p a { color: var(--accent); text-underline-offset: 3px; text-decoration: underline; }
 .next-game { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 26px; gap: 10px; }
 @media (max-width: 940px) {
-  .game-intro, .game-rules, .host-game { grid-template-columns: minmax(0,1fr); }
-  .game-intro .actions { margin-top: 20px; }
+  .game-rules, .host-game { grid-template-columns: minmax(0,1fr); }
+  .game-intro, .race-lesson { grid-template-columns: minmax(0,1fr) minmax(268px, 40%); }
+  .game-intro .actions { margin-top: 20px; flex-wrap: wrap; }
   .game-intro h1 { margin: 12px 0; }
+  /* Keep the commands together above the tall portrait replay. */
+  .game-rules .game-clip { order: 1; }
   .game-rules .game-steps { grid-template-columns: minmax(0,1fr); }
   .game-invite { grid-template-columns: minmax(0,1fr); gap: 34px; }
-  .game-directory .games-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .game-rules > p, .game-steps p { max-width: 65ch; }
+  .game-orders p, .game-steps p { max-width: 65ch; }
+}
+@media (max-width: 700px) {
+  .game-intro, .race-lesson { grid-template-columns: minmax(0,1fr); gap: 28px; }
 }
 @media (max-width: 600px) {
   .game-directory .games-list { grid-template-columns: minmax(0,1fr); gap: 36px; }
@@ -196,6 +248,8 @@
   [data-motion="on"] .arcade-art .arcade-smoke { transform-origin: 283px 58px; rotate: calc(var(--angle) * -26deg); }
   [data-motion="on"] .arcade-art .arcade-sword { rotate: calc(var(--angle) * -16deg); }
   [data-motion="on"] .arcade-art .arcade-die { rotate: calc(var(--angle) * 33deg); }
+  [data-motion="on"] .arcade-art .arcade-signal { transform-origin: 244px 34px; scale: calc(1 + var(--angle) * .32); }
+  [data-motion="on"] .arcade-art .arcade-hammer { transform-origin: 351px 24px; rotate: calc(var(--angle) * -8deg); }
 }
 @media (max-width:940px) {
   .game-guide .game-intro h1 { font-size: min(56px,16.7cqi); }

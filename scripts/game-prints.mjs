@@ -89,6 +89,8 @@ const emblems = {
   village: 'M-16 9L-3-4H-11L0-19L11-4H4L17 9H3V17H-3V9Z',
   rift: 'M-16-11L0-17L16-11L14 4Q10 13 0 18Q-11 12-14 4ZM0-11V12Q10 6 11-8Z',
   estate: 'M-20 0L0-17L20 0H14V14H3V3H-4V14H-15V0Z',
+  tower: 'M-4-5A4 4 0 1 0 4-5A4 4 0 1 0 -4-5M-2 0L-8 16H8L2 0ZM0 5L3 12H-3ZM-8-13Q-20-5-8 3L-6 0Q-13-5-6-10ZM8-13Q20-5 8 3L6 0Q13-5 6-10Z',
+  lastshop: 'M-14-13H12V-8H18Q16 0 6 1Q3 5 11 9V13H-12V9Q-4 5-8 0L-14-1ZM-12-9V-6H9V-9Z',
 };
 
 function token(id) {
@@ -277,7 +279,60 @@ const estate = `
   <g transform="translate(46 203) rotate(-15)">${token('estate')}</g>
 `;
 
-const scenes = {dungeon, climber, farm, village, rift, estate};
+// The roof beacon over a block of flats. Three windows have turned red.
+const tower = `
+  ${earth(30,276,420)}
+  ${oval(248,146,108,108,flame)}
+  ${hatch(108,192,14,16,61,-43)}
+  <path d="M33 274V208H71V169H93V198H132V228H360V184H380V136H406V158H420V231H447V274Z"/>
+  ${hatch(39,268,13,7,0,-43)}
+  ${hatch(361,271,12,7,0,-29)}
+  <path d="M128 275V124L244 98L337 119V275ZM175 113V93L217 85V112ZM305 117V71H310V117Z"/>
+  ${cut('M135 133L241 109V271H135Z',paper)}
+  ${cut('M248 109L330 126V269H248Z',flame)}
+  ${repeat(4, row => repeat(3, col => `<g transform="translate(${144 + col * 33} ${139 + row * 32 - col * 4}) skewY(-7)">
+    <path d="M0 0H22V25H0Z"/>
+    ${cut('M4 4H17V17H4Z', [2, 4, 9].includes(row * 3 + col) ? flame : paper)}
+    <path d="M9 2H12V18H9ZM2 8H20V10H2Z"/>
+  </g>`))}
+  ${repeat(4, row => repeat(3, col => cut(`M${256+col*24} ${127+row*33+col*5}l16 3v23l-16-2z`)))}
+  <path d="M219 105L241 35H247L269 111L261 108L244 53L227 103ZM227 77L256 95L257 88L231 71ZM233 69L253 63L258 69L228 76ZM200 97L185 47L188 46L204 96Z"/>
+  ${oval(244,34,11,11)}${oval(244,34,6,6,paper)}
+  <g class="arcade-signal">
+    ${[-1, 1].map(dir => `<g transform="translate(244 34) scale(${dir} 1)">
+      ${cut('M18-21Q41 0 18 21Q31 0 18-21ZM34-31Q69-2 34 33Q58-1 34-31ZM55-33Q98 1 54 43Q86 1 55-33Z',flame)}
+    </g>`).join('')}
+  </g>
+  <g transform="translate(381 231) rotate(8)">${token('tower')}</g>
+`;
+
+// A smith’s hammer, an anvil and a potion waiting for the party.
+const lastshop = `
+  ${earth(34,276,405)}
+  <path d="M82 152H309V177H356Q342 218 267 221Q258 246 294 254V275H120V254Q171 235 134 207L82 201Z"/>
+  ${cut('M88 159H301V173H88ZM282 195L342 183Q322 202 282 205ZM130 260H286V267H130Z',flame)}
+  ${hatch(98,192,13,7,9,-14)}
+  ${cut('M156 201Q207 234 151 255Q186 230 156 201ZM257 218Q232 246 267 250Q245 237 257 218Z',paper)}
+  <g class="arcade-hammer">
+    <path d="M162 103L351 14L366 36L176 116Z"/>
+    ${cut('M176 101L348 20L352 26L182 108Z',flame)}
+    <g transform="translate(169 91) rotate(-24)">
+      <path d="M-39-57H39V-25H31V23H39V52H-39V23H-31V-25H-39Z"/>
+      ${cut('M-32-50H31V-34H-32ZM-31 30H31V45H-31Z',flame)}
+      ${hatch(-22,17,7,6,6,-36)}
+    </g>
+  </g>
+  ${cut('M106 141L43 122L56 109ZM107 125L79 69L67 80ZM217 141L254 83L267 97ZM240 141L299 118L300 135Z',flame)}
+  <g transform="translate(388 224) rotate(12)">
+    <path d="M-20-79H20V-63H14V-42C75-20 61 48 0 48C-61 48-75-20-14-42V-63H-20Z"/>
+    ${cut('M-8-64H8V-37C63-20 51 41 0 41C-51 41-63-20-8-37Z',paper)}
+    ${cut('M-41-6Q-21-12 1-4T41-5C44 44-43 54-41-6Z',flame)}
+    ${oval(-23,9,6,6,paper)}${oval(-8,21,3,3,paper)}
+  </g>
+  <g transform="translate(86 243) rotate(-9)">${token('lastshop')}</g>
+`;
+
+const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop};
 
 export function gameScene(id) {
   return print('arcade-scene', 480, 305, scenes[id]);

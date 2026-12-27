@@ -22,7 +22,7 @@ const tools = {
       ['02', 'On camera', 'Guests & phone cameras', 'Invite guests over HTTPS, talk privately backstage and preview the camera before you take it live. Guests can approve local recording. Turn a phone into a second camera.', 'lyv-guests'],
       ['03', 'At the controls', 'Launchpad & OBS', 'Pair a phone or tablet on your network by QR or one-use code. Test a board in Rehearsal. Switch to Live to control OBS with a tap, hold or toggle.', 'lyv-launchpad'],
       ['04', 'In the room', 'Live desk & widgets', 'Feature comments from Twitch, YouTube and Kick. Run polls and predictions on Twitch. Permissions vary by platform and Kick requires an HTTPS webhook.', 'lyv-chat'],
-      ['05', 'Game night', 'Six chat games & a quiz', 'Start a campaign, run a quick !answer round or open Trivioza from Quiz for seven game show formats. Practice before inviting viewers.', 'lyv-games'],
+      ['05', 'Game night', 'Chat games & quizzes', 'Rehearse a game with simulated chat, run a quick !answer round or open Trivioza from Quiz for seven game show formats.', 'lyv-games'],
       ['06', 'Between segments', 'A fishing break', 'Leave the lake on screen. Viewers pull up a chair with !chair, cast with !fish and check their catch with !bucket.', 'lyv-fishing'],
       ['07', 'Game show', 'Trivioza', 'Rehearse with sample contestants, host a question round and show a scoreboard. Open Quiz → Open Trivioza for the full game show.', 'lyv-quiz'],
       ['08', 'With Yap!', 'Spoken alert controls', 'Open Launchpad in Live and connect Yap! on the same computer. Control the alert queue while directing scenes. Grant alert access only to trusted controllers.', 'lyv-launchpad'],
@@ -74,7 +74,7 @@ const arrow = '<svg class="icon" aria-hidden="true"><use href="#arr"/></svg>';
 function gameShelf() {
   const genres = [...new Set(shelfGames.map(game => game[2]))].sort();
   return `<section class="wrap shelf" id="games" aria-labelledby="game-title">
-    <div class="shelf-header"><div><h2 id="game-title">Play with chat.</h2><p>Pick a game to see the rules, commands and a video walkthrough.</p></div>
+    <div class="shelf-header"><div><h2 id="game-title">Play with chat.</h2><p>Watch eight video guides, including three previews.</p></div>
       ${catchOfTheDay}
       <div class="browse-games" hidden>
         <select aria-label="Game genre"><option value="">All games</option>${genres.map(g => `<option>${g}</option>`).join('')}</select>
@@ -85,7 +85,7 @@ function gameShelf() {
     </div>
     <div class="games-list">${shelfGames.map(game => gameCard(game)).join('')}</div>
     <div class="actions">
-      <a class="button" href="./lyv/games/">All six games ${arrow}</a>
+      <a class="button" href="./lyv/games/">All ${shelfGames.length} video guides ${arrow}</a>
       <a class="text-action" href="./guides/#guide/lyv-games">Host your first game</a>
     </div>
   </section>`;

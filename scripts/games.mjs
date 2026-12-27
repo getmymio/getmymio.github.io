@@ -5,7 +5,7 @@ export const games = [
   ["trails", "Scent Trails", "Strategy", "Lead your ant past beetles, escort carriers and hatch reinforcements."],
   ["aquarium", "Community Aquarium", "Cosy", "Keep a nursery clean and release schools of gobies and angelfish."],
   ["checkpoint", "Border Checkpoint", "Puzzle", "Inspect one ferry each day. Check its seal, date and cargo before you clear it."],
-  ["climber", "Rage Climber", "Skill", "Race to ledge 28. Dodge a shove, jump to the other ridge and stay above the rising red line."],
+  ["climber", "Rage Climber", "Survival", "Outclimb the rising red line and dodge avalanches. The first player to reach ledge 28 gives everyone else 15 seconds to share the win."],
   ["train", "The Midnight Express", "Puzzle", "Staff your carriage and keep the train rolling through each station’s shortage."],
   ["farm", "Chatterfield Farm", "Cosy", "Grow crops, gather eggs and run errands for the townsfolk. Ship enough crates and finish enough requests to earn a market charter together."],
   ["battler", "Voting Auto-Battler", "Strategy", "Draft together, upgrade at your own forge and win eight battles in fourteen rounds."],
@@ -34,4 +34,6 @@ export const games = [
   ["air", "Borrowed Air", "Puzzle", "Run an underground shaft. Expand bunks while keeping heat and oxygen in balance."],
   ["chaser", "The Rain Chaser", "Survival", "Tend a roof garden on a moving giant. Bring rainwater to the valley before the herd tires."],
   ["nonogram", "Community Nonogram", "Puzzle", "Read a stained-glass grid and restore your assigned cell on fourteen different panes."],
+  ["tower", "Dead Air Tower", "Survival", "Charge the rooftop radio to 100% before blackout. Protect your neighbours from the horde, or hunt them if you turn."],
+  ["lastshop", "Last Shop Before the Boss", "Co-op", "Outfit a party of adventurers and keep them alive in battle. You have three rounds to defeat the Cinder King."],
 ];

@@ -465,7 +465,7 @@
       'studio-clips': ['addons/studio/#first-use', 'Edit your first recording'],
       studio: ['addons/studio/', 'Set up Studio'],
       akustia: ['addons/akustia/', 'Set up Akustia'],
-      'lyv-games': ['lyv/games/', 'Browse the six games'],
+      'lyv-games': ['lyv/games/', 'Watch the game guides'],
       'lyv-quiz': ['addons/trivioza/', 'Open the Trivioza guide'],
       'lyv-launchpad': ['addons/launchpad/', 'Set up Launchpad'],
       launchpad: ['addons/launchpad/', 'See the current Launchpad in Lyv!'],
