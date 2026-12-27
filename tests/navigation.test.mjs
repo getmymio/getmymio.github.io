@@ -3,10 +3,10 @@ import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { renderPage, pageNames } from '../scripts/pages.mjs';
 
-test('all thirteen Lyv guides lead with a captioned tutorial and keep gameplay separate', async () => {
+test('all fourteen Lyv guides lead with a captioned tutorial and keep gameplay separate', async () => {
   const library = await renderPage('lyv/games');
   const ids = [...library.matchAll(/href="\.\.\/\.\.\/lyv\/games\/([a-z]+)\/"/g)].map(match => match[1]);
-  assert.deepEqual(ids, ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop', 'seal', 'cork', 'aisle', 'wagons', 'boss']);
+  assert.deepEqual(ids, ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop', 'seal', 'cork', 'aisle', 'wagons', 'boss', 'millwater']);
   assert.match(library, /<track kind="chapters"[^>]*src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.chapters\.vtt"/);
   assert.match(library, /<form id="game-chapters" hidden>/);
   assert.match(library, /<label for="chapter-choice">Chapter<\/label>\s*<select id="chapter-choice"/);
@@ -22,7 +22,7 @@ test('all thirteen Lyv guides lead with a captioned tutorial and keep gameplay s
     assert.doesNotMatch(html, /class="game-short"|\bundefined\b|\blyv-six-games\b/);
     if (!i) continue;
     assert.doesNotMatch(html, /kind="chapters"|id="game-chapters"/);
-    const wide = ['seal', 'cork', 'aisle', 'wagons', 'boss'].includes(id);
+    const wide = ['seal', 'cork', 'aisle', 'wagons', 'boss', 'millwater'].includes(id);
     assert.match(tutorial, wide ? /width="1920" height="1080"/ : /width="1080" height="1920"/);
     const paired = wide && id !== 'seal';
     assert.equal(html.includes('aria-label="Tutorial video layout"'), paired);

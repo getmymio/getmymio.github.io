@@ -5,7 +5,7 @@ import { playbooks } from './playbooks.mjs';
 const arrow = '<svg class="icon" aria-hidden="true"><use href="#arr"/></svg>';
 const play = '<svg class="icon" aria-hidden="true"><use href="#play"/></svg>';
 const commands = text => text.replace(/\[(![^\]]+)\]/g, '<code>$1</code>');
-const dualTutorials = ['cork', 'aisle', 'wagons', 'boss'];
+const dualTutorials = ['cork', 'aisle', 'wagons', 'boss', 'millwater'];
 const featured = ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop', 'seal', ...dualTutorials]
   .map(id => games.find(game => game[0] === id));
 export const shelfGames = featured;
@@ -23,6 +23,8 @@ export function gameCard([id, title, genre, description], directory = false) {
 }
 
 function directory() {
+  const demos = featured.filter(([id]) => playbooks[id].browserDemo)
+    .map(([id, title]) => `<a href="./assets/games/${id}/play.html">${title}</a>`);
   return `<section class="wrap game-directory">
     <a href="./lyv/#games" class="all-games">${arrow} Lyv! game library</a>
     <div class="arcade-intro"><div>
@@ -33,7 +35,7 @@ function directory() {
       <div>
         <h2 id="walkthrough-title">Set up Lyv! and explore eight games</h2>
         <p>Follow Matt from download to rehearsal, then connect Twitch and put the game on stream in OBS.</p>
-        <p>The full library has ${featured.length} games. You can also try ${featured.filter(([id]) => playbooks[id].browserDemo).map(([id, title]) => `<a href="./assets/games/${id}/play.html">${title}</a>`).join(' and ')} in your browser.</p>
+        <p>The full library has ${featured.length} games. Try ${new Intl.ListFormat('en-GB', {type: 'disjunction'}).format(demos)} in your browser.</p>
         <a class="text-action" href="./downloads/#download-lyv">Get Lyv! ${arrow}</a>
       </div>
       <div>

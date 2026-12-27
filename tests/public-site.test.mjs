@@ -82,7 +82,7 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
   assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.mp4"/);
   assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.vtt"/);
   const ids = [...library.matchAll(/href="\.\.\/\.\.\/lyv\/games\/([a-z]+)\/"/g)].map(match => match[1]);
-  assert.equal(ids.length, 13);
+  assert.equal(ids.length, 14);
   const overviewIds = new Set(['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop']);
   const chapters = await read('assets/games/tutorials/lyv-eight-games.chapters.vtt');
   assert.match(chapters, /^\uFEFF?WEBVTT\b/);
@@ -117,7 +117,7 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
   assert.equal(invitations.size, ids.length);
 });
 
-for (const [id, bundle] of [['wagons', 'wagon-preview'], ['boss', 'boss-preview']]) {
+for (const [id, bundle] of [['wagons', 'wagon-preview'], ['boss', 'boss-preview'], ['millwater', 'millwater-preview']]) {
   test(`the ${id} demo works offline and links back to its guide`, async () => {
     const demo = `assets/games/${id}/play.html`;
     const page = documents.get(`lyv/games/${id}/index.html`);
@@ -140,6 +140,19 @@ test('Boss, Catch! chapter links target the captioned lesson, including without 
   assert.ok(cues.length >= 3);
   assert.ok(cues.every((match, i) => !i || +match[1] > +cues[i - 1][1]));
   assert.match(page, /id="game-tutorial"/);
+});
+
+test('Millwater teaches the two-part repair and links each chapter to the captioned film', async () => {
+  const page = documents.get('lyv/games/millwater/index.html');
+  const cues = [...page.matchAll(/tutorials\/millwater\.mp4#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
+  assert.equal(cues.length, 9);
+  assert.ok(cues.every(([_, time], i) => +time < 60 && (!i || +time > +cues[i - 1][1])));
+  for (const order of ['!build mill', '!floor 2', '!works tram', '!mode power', '!mode bread']) {
+    assert.ok(page.includes(order), order);
+  }
+  const captions = await read('assets/games/tutorials/millwater.vtt');
+  assert.equal(captions.split('-->').length - 1, 25);
+  await assertPublicFile('assets/games/tutorials/millwater-mobile.mp4');
 });
 
 function downloadCard(product) {
@@ -238,7 +251,7 @@ test('the game library and the voice previews ship with their own media and cont
   const lyv = documents.get('lyv/index.html');
   const yap = documents.get('yap/index.html');
   const art = references(lyv).filter(url => url.includes('/lyv-games/'));
-  assert.equal(new Set(art).size, 13);
+  assert.equal(new Set(art).size, 14);
   for (const mode of ['poll', 'quiz', 'lake']) {
     assert.ok(lyv.includes('data-view="' + mode + '"') && lyv.includes('data-screen="' + mode + '"'));
   }

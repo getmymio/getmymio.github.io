@@ -96,6 +96,7 @@ const emblems = {
   aisle: 'M-19-5H19L14 13H-14ZM-11-1L-9 9H-6L-7-1ZM-2-1V9H2V-1ZM7-1L6 9H9L11-1ZM-14-7L-5-18L-2-16L-9-7ZM14-7L5-18L2-16L9-7Z',
   wagons: 'M-18 5V-1Q-18-14-6-14H7Q18-14 18-1V5ZM-13 1H-4V-3Q-4-10-9-10Q-13-10-13-3ZM-14 12A5 5 0 1 0-4 12A5 5 0 1 0-14 12ZM4 12A5 5 0 1 0 14 12A5 5 0 1 0 4 12Z',
   boss: 'M-17 10V7Q-12 5-12-2Q-12-12-3-14V-18H3V-14Q12-12 12-2Q12 5 17 7V10ZM-5 12H5A5 5 0 0 1-5 12ZM-9 2L-6 1Q-6-6-3-10Q-9-8-9 2Z',
+  millwater: 'M-15 6V-9Q-15-15-9-15H-3V-18H3V-15H9Q15-15 15-9V6Q15 10 10 10H9L15 17H9L7 14H-7L-9 17H-15L-9 10H-10Q-15 10-15 6ZM-11-10V-2H-2V-10ZM2-10V-2H11V-10ZM-10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0ZM6 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0Z',
 };
 
 function token(id) {
@@ -452,7 +453,31 @@ const boss = `
   ${oval(111,233,17,17)}${oval(111,233,10,10,flame)}
 `;
 
-const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons, boss};
+// A mill wheel dips beneath the arches carrying the first night tram.
+const millwater = `
+  ${earth(24,264,432)}
+  <path d="M34 237V108L102 51L181 112V237ZM45 91V49H65V76Z"/>
+  ${cut('M41 117L102 66L174 121V229H41Z',paper)}
+  ${cut('M18 118L102 42L197 119L185 128L102 61L28 130Z',flame)}
+  ${cut('M96 81H108V96H96ZM53 131H75V164H53ZM53 180H75V230H53Z')}
+  ${hatch(49,231,13,9,10,-8)}
+  ${oval(153,191,72,72)}${oval(153,191,64,64,paper)}
+  ${repeat(12,i=>`<g transform="translate(153 191) rotate(${i*30})">
+    <path d="M-6 1L-3-59H-12V-72H14V-59H3L6 1Z"/></g>`)}
+  ${oval(153,191,21,21)}${oval(153,191,13,13,flame)}
+  ${cut('M214 173H460V253H446C445 183 354 176 351 255H326C324 181 237 185 236 253H215Z')}
+  ${hatch(230,188,25,9,7,-8)}
+  ${cut('M241 255L306 249L288 256ZM354 240L398 236L380 241ZM368 255L441 249L410 256Z',flame)}
+  <path d="M256 162V104Q256 84 276 84H409Q431 84 431 105V162ZM310 78L341 54L371 78H361L341 64L320 78Z"/>
+  ${cut('M263 153V105Q263 92 276 92H409Q424 92 424 105V153Z',flame)}
+  ${repeat(5,i=>`<g transform="translate(${271+30*i} 100)"><path d="M0 0H24V32H0Z"/>${cut('M4 4H20V28H4Z',paper)}</g>`)}
+  ${cut('M267 142H420V146H267Z',paper)}
+  ${repeat(2,i=>oval(284+119*i,163,12,12)+oval(284+119*i,163,5,5,paper))}
+  ${cut('M208 45L457 55L455 60L211 49Z')}
+  <g transform="translate(222 78) rotate(8)">${token('millwater')}</g>
+`;
+
+const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons, boss, millwater};
 
 export function gameScene(id) {
   return print('arcade-scene', 480, 305, scenes[id]);
