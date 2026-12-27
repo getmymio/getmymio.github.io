@@ -4,26 +4,50 @@
             <div>
               <h1 id="download-title" class="page-title">Downloads</h1>
               <p>
-                Choose Lyv! to run a stream or Yap! to make voices and spoken alerts. Both run on your computer and open in your browser. You can use either on its own.
+                Install Lyv! for live shows, Yap! for voices and spoken alerts, or both. On Windows, Mymio Core opens either app from one tray icon.
               </p>
-              <nav class="extra-links download-jumps" aria-label="Jump to download"><a href="#download-lyv">Lyv!</a><a href="#download-yap">Yap!</a><a href="#use-both">Use both apps</a><a href="#download-larynx">Larynx for OBS</a><a href="#download-mymio">Older Mymio preview</a></nav>
+              <nav class="extra-links download-jumps" aria-label="Jump to download"><a href="#download-core">Mymio Core</a><a href="#download-lyv">Lyv!</a><a href="#download-yap">Yap!</a><a href="#use-both">Use both apps</a><a href="#download-larynx">Larynx for OBS</a><a href="#download-mymio">Older Mymio preview</a></nav>
             </div>
             <!-- airmail -->
           </div>
           <div class="start-grid">
+            <article id="download-core" class="joint-setup" aria-labelledby="download-core-title">
+              <div>
+                <h2 id="download-core-title">Mymio Core</h2>
+                <p class="install-platform">Windows x64 · v0.2.3 preview · Launcher ZIP</p>
+                <div class="actions install-links">
+                  <a class="button primary" href="https://github.com/getmymio/mymio-app/releases/download/v0.2.3/Mymio-Launcher.zip">Download Mymio Core <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+                </div>
+                <p class="install-note">Core downloads only the apps you choose. Both Windows app ZIPs below already include Core.</p>
+                <p class="install-note">Before upgrading, <a class="install-inline" href="#backup">back up your work</a> and quit older versions.</p>
+              </div>
+              <div>
+                <ol>
+                  <li>Verify the ZIP came from getmymio on GitHub. Right-click it and open <strong>Properties</strong>. If you see <strong>Unblock</strong>, select it and click <strong>Apply</strong>.</li>
+                  <li>Right-click the ZIP, choose <strong>Extract All</strong> and double-click <code>Open Mymio.cmd</code> in the extracted folder.</li>
+                  <li>Choose <strong>Install Lyv!</strong> or <strong>Install Yap!</strong> and confirm the download.</li>
+                  <li>Choose <strong>Open Lyv!</strong> or <strong>Open Yap!</strong> to finish setup. Each app runs on your computer and opens in your browser.</li>
+                </ol>
+                <details class="install-platform-steps">
+                  <summary>Find an existing app, check for updates or quit</summary>
+                  <p>Expand the app’s tools and choose <strong>Locate</strong> to select its extracted folder. For apps installed through Core, choose <strong>Check for updates</strong>.</p>
+                  <p>Closing the window hides Core in the tray. Reopen it from the tray or search for <strong>Mymio Core</strong> in Start. To stop both apps, right-click the tray icon and choose <strong>Quit Mymio Core</strong>.</p>
+                </details>
+              </div>
+            </article>
             <article id="download-lyv" aria-labelledby="download-lyv-title">
               <h3 id="download-lyv-title">Lyv! by Mymio</h3>
-              <p class="install-platform">Windows x64 · Portable ZIP</p>
+              <p class="install-platform">Windows x64 · v0.2.1 · Portable ZIP</p>
               <div class="actions install-links">
-                <a class="button primary" href="https://github.com/getmymio/lyv/releases/latest/download/Lyv-Windows-x64.zip">Download Lyv! for Windows</a>
-                <a class="card-link" href="https://github.com/getmymio/lyv">GitHub</a>
+                <a class="button primary" href="https://github.com/getmymio/lyv/releases/download/v0.2.1/Lyv-Windows-x64.zip">Download Lyv! for Windows</a>
+                <a class="card-link" href="https://github.com/getmymio/lyv">Lyv! on GitHub</a>
               </div>
-              <p class="install-note">Lyv! v0.2.0 includes Node.js, Python and six games. You can rehearse offline without OBS or a streaming account. The <a class="install-inline" href="./lyv/games/">video guides</a> also show three updates still in development. Those are Dead Air Tower, Last Shop Before the Boss and survival mode for Rage Climber.</p>
+              <p class="install-note">Lyv! includes Launchpad, Guest Room, Trivioza and <a class="install-inline" href="./lyv/games/">chat games</a>. You can rehearse offline without OBS or a streaming account.</p>
               <details class="install-platform-steps" open>
                 <summary>Start on Windows x64</summary>
                 <ol>
                   <li>Right-click the ZIP and choose <strong>Extract All</strong>. Keep the files together, including the <code>.runtime</code> folder.</li>
-                  <li>Open the <strong>Lyv</strong> folder and double-click <code>Open Lyv!.cmd</code>. If your browser stays closed, open <a class="install-inline" href="http://127.0.0.1:8780/">your local dashboard</a>.</li>
+                  <li>Double-click <code>Open Lyv!.cmd</code> to start Lyv! directly or <code>Open Mymio.cmd</code> for the shared launcher. If your browser stays closed, open <a class="install-inline" href="http://127.0.0.1:8780/">your local dashboard</a>.</li>
                   <li>In <strong>Rehearsal</strong>, open <strong>Games</strong>, pick <strong>Chatterfield Farm</strong> and choose <strong>Start rehearsal</strong>. Try <strong>Add players</strong>, then <strong>Send crowd to work</strong>.</li>
                 </ol>
               </details>
@@ -40,25 +64,25 @@
             </article>
             <article id="download-yap" aria-labelledby="download-yap-title">
               <h3 id="download-yap-title">Yap! by Mymio</h3>
-              <p class="install-platform">Windows x64, macOS and Linux · Current source</p>
+              <p class="install-platform">Windows x64, macOS and Linux · v0.2.3 preview · Desktop ZIP</p>
               <div class="actions install-links">
-                <a class="button primary" href="https://github.com/getmymio/mymio-app/archive/refs/heads/main.zip">Download Yap! source ZIP</a>
-                <a class="card-link" href="https://github.com/getmymio/mymio-app">GitHub</a>
+                <a class="button primary" href="https://github.com/getmymio/mymio-app/releases/download/v0.2.3/Yap-desktop.zip">Download Yap! desktop ZIP</a>
+                <a class="card-link" href="https://github.com/getmymio/mymio-app">Yap! on GitHub</a>
               </div>
-              <p class="install-note">Extract the entire ZIP to a folder you’ll keep. Setup builds the app from source and needs an internet connection. Local speech on Mac requires Apple silicon.</p>
+              <p class="install-note">Yap! includes Revoice. Akustia, Studio, Facecast V1 and Facecast V2 are <a class="install-inline" href="./addons/">optional add-ons</a>. Setup needs an internet connection.</p>
               <details class="install-platform-steps" open>
                 <summary>Install on Windows</summary>
                 <ol>
-                  <li>Right-click the ZIP and choose <strong>Extract All</strong>. Open <code>mymio-app-main</code> and double-click <code>setup.bat</code>.</li>
+                  <li>Right-click the ZIP and choose <strong>Extract All</strong>. Pick a folder you’ll keep and double-click <code>setup.bat</code>.</li>
                   <li>Keep <strong>OmniVoice</strong> selected for speech. Choose <strong>Install and open Yap!</strong></li>
-                  <li>Choose your language. Next time, double-click <code>Open Yap!.cmd</code> in the same folder.</li>
+                  <li>Choose your language. Next time, double-click <code>Open Yap!.cmd</code> to start Yap! directly or <code>Open Mymio.cmd</code> for the shared launcher.</li>
                 </ol>
               </details>
               <details class="install-platform-steps">
                 <summary>Install on macOS</summary>
                 <ol>
                   <li>Extract the ZIP and double-click <code>setup.command</code>. If asked to install Python 3.11, finish that installer and reopen the command.</li>
-                  <li>On Apple silicon, keep OmniVoice selected for speech. On an Intel Mac, choose the workspace-only setup.</li>
+                  <li>Local speech requires Apple silicon. Keep OmniVoice selected for speech. On an Intel Mac, choose the workspace-only setup.</li>
                   <li>Choose <strong>Install and open Yap!</strong> to open <a href="http://127.0.0.1:8765/" class="install-inline">your local workspace</a>.</li>
                 </ol>
               </details>
@@ -66,8 +90,13 @@
                 <summary>Install on Linux desktop</summary>
                 <ol>
                   <li>Install Python 3.11 with Tk and check that your desktop has a working system tray.</li>
-                  <li>Open a terminal in the extracted folder and run <code>sh setup.sh</code>. Keep OmniVoice selected for speech and choose <strong>Install and open Yap!</strong></li>
+                  <li>Extract the ZIP. Open a terminal in the extracted folder and run <code>sh setup.sh</code>. Keep OmniVoice selected for speech and choose <strong>Install and open Yap!</strong></li>
                 </ol>
+              </details>
+              <details class="install-platform-steps">
+                <summary>Build from the Yap! source ZIP</summary>
+                <p class="install-note"><a class="install-inline" href="https://github.com/getmymio/mymio-app/archive/refs/heads/main.zip">Download the Yap! source ZIP</a> and follow the steps above for your computer. Setup builds the interface locally.</p>
+                <p class="install-note">For Clip Farm or the YouTube library, follow the <a class="install-inline" href="./addons/studio/#source-build">Studio build steps</a> after setup.</p>
               </details>
               <details class="install-platform-steps">
                 <summary>How much free space do I need?</summary>
@@ -75,7 +104,6 @@
                 <p class="install-note">To explore first, clear the OmniVoice checkbox. To add speech later on a supported computer, run setup again and choose <strong>Repair or change installation</strong>.</p>
               </details>
               <p class="install-note">To try speech, open <strong>My Voices</strong>. Record a phrase or import a WAV, enter the exact words and save. Play a sentence privately in <strong>Speech sandbox</strong>.</p>
-              <p class="install-note">Want Clip Farm or the YouTube library? Follow the <a class="install-inline" href="./addons/studio/#source-build">Studio build steps</a> after setup. These tools need the current source.</p>
               <a class="card-link install-guide" href="./yap/#first-voice">Your first spoken alert</a>
             </article>
             <section id="use-both" class="joint-setup">
@@ -83,13 +111,8 @@
               <div>
                 <p>Open Lyv! and Yap! on the same computer. With your stream offline, switch Lyv! to <strong>Live</strong>, open <strong>Launchpad</strong> and select <strong>Connect Yap!</strong> Try pausing and resuming alerts. A paired phone needs permission to control them.</p>
                 <details class="install-platform-steps">
-                  <summary>Use one Windows tray for both apps</summary>
-                  <p>The portable Lyv! package has its own quiz worker. For a shared tray, set the Windows user environment variables <code>MYMIO_YAP_ROOT</code> and <code>MYMIO_LYV_ROOT</code> to the full paths of your respective installation folders. Restart MyMio Core, then select <strong>Open MyMio Home</strong> in the tray.</p>
-                  <p>If port 80 is busy, use the direct links to <a class="install-inline" href="http://127.0.0.1:8780/">Lyv!</a> and <a class="install-inline" href="http://127.0.0.1:8765/">Yap!</a> on the host computer. See the <a class="install-inline" href="https://github.com/getmymio/lyv#optional-yap-integration-on-windows">shared setup instructions</a>.</p>
-                </details>
-                <details class="install-platform-steps">
                   <summary>Keep your work when updating</summary>
-                  <p>In Lyv!, use <strong>Workspace backup</strong> to export both workspaces. In Yap!, export voice profiles from <strong>My Voices</strong>. Keep a separate backup of your workspace and recordings. Extract updates into a fresh folder and check your work before retiring the previous copy.</p>
+                  <p id="backup">In Lyv!, use <strong>Workspace backup</strong> to export both workspaces. In Yap!, export voice profiles from <strong>My Voices</strong>. Keep a separate backup of your workspace and recordings. Quit the apps before updating. For manual installs, extract each update into a fresh folder and check your work before retiring the previous copy.</p>
                 </details>
               </div>
             </section>
@@ -151,7 +174,7 @@
           </div>
           <details id="download-stats" class="install-platform-steps download-stats">
             <summary>GitHub download statistics for earlier Mymio releases and Larynx</summary>
-            <p class="install-note">GitHub counts each download of a Mymio release ZIP or Larynx package, including repeat downloads. These totals exclude Lyv! and Yap! downloads. They don’t measure installations or active users.</p>
+            <p class="install-note">GitHub counts each download of an earlier Mymio release ZIP or Larynx package, including repeat downloads. These totals exclude Lyv! and Yap! downloads and the Mymio Core launcher. They don’t measure installations or active users.</p>
             <div class="start-grid" data-download-totals aria-live="polite"></div>
             <p class="install-note" data-download-status></p>
             <details class="install-platform-steps" data-download-history hidden>

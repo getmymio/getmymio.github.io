@@ -151,6 +151,16 @@ test('each download matches the advertised version and includes its installer in
   assert.ok(larynx.card.includes('%PROGRAMDATA%\\obs-studio\\plugins'));
 });
 
+test('Windows downloads lead with the shared Core launcher from the Yap! preview', () => {
+  const core = downloadCard('core');
+  const primary = downloadPage.match(/<a class="button primary" href="([^"]+)"/)?.[1];
+  assert.equal(primary, core.download);
+  assert.equal(core.download, `https://github.com/getmymio/mymio-app/releases/download/${core.version}/Mymio-Launcher.zip`);
+  assert.equal(core.version, downloadCard('yap').version);
+  assert.match(core.summary, /Windows x64/);
+  assert.ok(core.card.includes('<code>Open Mymio.cmd</code>'));
+});
+
 test('each app links to its current setup path, source archive and first run', () => {
   const home = documents.get('index.html');
   for (const [app, name, repo, start, guide] of [
@@ -163,18 +173,20 @@ test('each app links to its current setup path, source archive and first run', (
     assert.ok(page.includes('data-destination="' + app + '" aria-current="page"'));
     assert.ok(references(page).includes('../downloads/#download-' + app));
     assert.ok(references(page).includes('../guides/#guide/' + guide));
-    const card = downloadPage.split('id="download-' + app + '"')[1].split('</article>')[0];
+    const { card, download, version } = downloadCard(app);
     assert.ok(card.includes(start));
+    assert.ok(card.includes('<code>Open Mymio.cmd</code>'));
     const source = 'https://github.com/getmymio/' + repo + '/archive/refs/heads/main.zip';
     assert.ok(references(card).includes(source));
     const primary = card.match(/<a class="button primary" href="([^"]+)"/)?.[1];
+    assert.equal(primary, download);
     if (app === 'lyv') {
-      assert.equal(primary, 'https://github.com/getmymio/lyv/releases/latest/download/Lyv-Windows-x64.zip');
+      assert.equal(primary, `https://github.com/getmymio/lyv/releases/download/${version}/Lyv-Windows-x64.zip`);
       assert.match(card, /Windows x64.*?Portable ZIP/s);
       assert.match(card, /Node\.js 22 or newer.*?npm start/s);
       assert.match(card, /Rehearsal.*?Start rehearsal/s);
     } else {
-      assert.equal(primary, source);
+      assert.equal(primary, `https://github.com/getmymio/mymio-app/releases/download/${version}/Yap-desktop.zip`);
       for (const command of ['setup.bat', 'setup.command', 'sh setup.sh']) {
         assert.ok(card.includes(`<code>${command}</code>`));
       }
