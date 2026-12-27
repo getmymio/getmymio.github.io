@@ -14,9 +14,7 @@
   position:relative; background:var(--paper); border:3px solid var(--ink);
   box-shadow:0 5px 0 var(--ink); border-radius:11px;
 }
-.live-demo .show-head { display:flex; align-items:center; gap:10px; justify-content:space-between; margin-bottom:22px }
-.show-head .scope-switch { font:550 13px var(--sans); color:var(--paper); flex-shrink:0; min-height:33px; padding:6px }
-.show-head .scope-switch:hover { color:var(--signal-soft) }
+.live-demo .show-head { display:flex; align-items:center; min-height:33px; margin-bottom:22px }
 .rig-print,.chapter-spot,.last-print,.margin-print { pointer-events:none; user-select:none; display:block; overflow:visible }
 .rig-print { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
 .quiz-mark, .lake-mark { display:none }
@@ -82,7 +80,6 @@
 @media(max-width:1170px) {
   .product-lead .family-art .show-screen { padding:23px }
   .product-lead .show-head { font-size:12px }
-  .show-head .scope-switch span { display:none }
   .product-lead .monitor-foot { justify-content:center }
   .product-lead .instrument-name { display:none }
   .product-lead .scope-modes button { padding-inline:9px }

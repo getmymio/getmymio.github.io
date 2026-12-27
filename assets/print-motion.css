@@ -4,10 +4,3 @@
   pointer-events: none;
   user-select: none;
 }
-.press-controls { display:flex; align-items:center; gap:10px; margin-left:auto }
-.press-controls .scope-switch { padding:9px; border-radius:50%; border:1px solid var(--hair) }
-.press-controls .scope-switch span { display:none }
-.press-controls .scope-switch .icon { width:14px; height:14px }
-.press-controls .scope-switch:hover { border-color:currentColor }
-@media(max-width:520px){.press-controls .scope-switch { display:none }}
-@media print { .press-controls .scope-switch { display:none } }

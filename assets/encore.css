@@ -18,13 +18,6 @@ body { isolation:isolate }
 .encore-stage { position:relative; width:100%; aspect-ratio:4/3; max-height:69vh }
 .encore-stage img { width:94%; height:100%; margin-inline:3%; object-fit:contain }
 .encore-world:not([hidden]) ~ .cover .encore-stage img { opacity:0 }
-.encore-stage figcaption {
-  position:absolute; top:calc(100% + 5px); right:0; display:flex; gap:8px;
-  padding-inline:8px; background:var(--paper); border-radius:30px;
-}
-.encore-stage button { display:inline-flex; align-items:center; gap:6px; color:var(--muted); margin:0; font-size:13px; font-weight:550; padding:10px 6px }
-.encore-stage button:hover:not(:disabled) { color:var(--accent) }
-.encore-stage .icon { width:15px; height:15px }
 .encore-copy h2 { font-size:clamp(49px,5.55vw,95px); font-weight:695; line-height:.97; letter-spacing:-.066em; margin-left:-.04em }
 .encore-copy h2 span { color:var(--flame) }
 .encore-copy .app-name { font-size:clamp(108px,13.3vw,220px); line-height:.91; letter-spacing:-.076em; white-space:nowrap }
@@ -76,7 +69,6 @@ body { isolation:isolate }
   .encore-copy h2 { font-size:clamp(40px,10vw,68px) }
   .encore-copy .app-name { font-size:clamp(68px,19vw,128px) }
   .encore-stage { margin:18px auto 0; max-width:460px }
-  .encore-stage figcaption { top:100% }
   .encore-copy .actions { gap:10px }
 }
 @media(max-width:700px) {
@@ -86,7 +78,7 @@ body { isolation:isolate }
   .encore-copy .button { gap:8px; font-size:14px; padding:12px }
 }
 @media print {
-  .encore-world,.encore-stage figcaption { display:none }
+  .encore-world { display:none }
   .encore-stage img { opacity:1 !important }
   .site-header { position:static }
   [data-encore-scene] { min-height:auto; padding-block:20px; break-inside:avoid }

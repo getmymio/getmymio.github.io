@@ -54,11 +54,18 @@ a.button:focus-visible { outline-color:var(--ink); }
 .patch li a { text-decoration:underline; text-underline-offset:3px; }
 .patch li a:hover { color:var(--accent); }
 footer { color:var(--ink); border-top:1px solid var(--hair); background:var(--print-tint); }
-.directory { display:grid; align-items:start; grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) auto; gap:32px; padding-block:50px 64px; }
+.directory { display:grid; align-items:start; grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)); gap:32px; padding-block:50px 36px; }
 .directory p { color:var(--muted); margin:16px 0 10px; max-width:24ch; font-size:15px; }
 .directory nav { display:grid; gap:7px; justify-items:start; }
 .directory a:not(.brand) { display:inline-flex; align-items:center; gap:5px; font-size:15px; font-weight:510; }
 .directory nav a:first-child { font-weight:730; margin-bottom:5px; }
+.footer-tools { display:flex; align-items:center; flex-wrap:wrap; gap:0 22px; border-top:1px solid var(--hair); padding-block:10px 16px; }
+.footer-tools :is(button,a) { display:inline-flex; align-items:center; min-height:44px; gap:7px; color:var(--muted); font-size:14px; font-weight:550; }
+.footer-tools :is(button:enabled,a):hover { color:var(--accent); }
+.footer-tools button:disabled { cursor:default; }
+.footer-tools .icon { width:15px; height:15px; }
+.footer-tools .back-top { margin-left:auto; }
+@media print { .footer-tools { display:none; } }
 @media (prefers-reduced-motion:no-preference) {
   [data-motion="on"] :is(.button .icon,.text-action .icon) { transition:transform 200ms; }
   [data-motion="on"] :is(.button,.text-action):hover .icon { transform:translateX(4px); }
@@ -92,7 +99,6 @@ footer { color:var(--ink); border-top:1px solid var(--hair); background:var(--pr
   .cover .actions { margin-top:22px; gap:8px; }
   .cover .button { font-size:14px; padding-inline:14px; gap:12px; }
   .directory { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 12px; }
-  .directory .back-top { align-self:end; }
 }
 
 /* Instrument panels */
@@ -157,7 +163,6 @@ footer { color:var(--ink); border-top:1px solid var(--hair); background:var(--pr
 .lab-section .section { padding-block:clamp(40px,4.6vw,75px); }
 .lab-section .section-intro { align-items:center; }
 .lab-section .page-support { color:var(--screen-type); }
-.lab-section .scope-switch { color:var(--screen-type); margin-top:6px; }
 .lab-section .eyebrow,.lab-section .card-link { color:var(--signal-text); }
 .lab-router { display:flex; flex-wrap:wrap; gap:6px; border:none; padding:0; background:none; }
 .lab-router button { border:1px solid var(--screen-rule); padding:10px 14px; border-radius:30px; }

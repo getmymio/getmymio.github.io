@@ -34,9 +34,6 @@
   height: 17px;
   color: var(--accent);
 }
-.output-toolbar .scope-switch {
-  font-size: 12px;
-}
 .monitor-foot {
   border: 0;
   justify-content: flex-start;

@@ -80,6 +80,16 @@ test('only Lyv! and Yap! load the scroll artwork, alongside their own interactiv
   }
 });
 
+test('motion controls are in the footer, with Remix only on the Encore page', async () => {
+  for (const name of ['home', ...pageNames]) {
+    const html = await renderPage(name);
+    const footer = html.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer?.includes('id="motion-control"'), name);
+    assert.equal(footer.includes('data-remix'), name === 'home', name);
+    assert.doesNotMatch(html.replace(footer, ''), /id="motion-control"|data-remix|press-controls/, name);
+  }
+});
+
 test('every illustrated page has one motion control and only its own artwork', async () => {
   for (const name of ['home', ...pageNames]) {
     const html = await renderPage(name);

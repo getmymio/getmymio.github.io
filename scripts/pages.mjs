@@ -95,6 +95,7 @@ export async function renderPage(name) {
     if (name.startsWith('addons/')) content = extensionPrints(name, content);
     if (name === 'downloads') content = downloadPrint(content);
     markup = markup
+      .replace(/^ +<button [^>]*data-remix\b.*<\/button>\r?\n/m, '')
       .replace('data-page="home"', 'data-page="' + name + '"')
       .replace(/<title>[^<]*<\/title>/, '<title>' + page.title + ' | Mymio</title>')
       .replace(/name="description"\s+content="[^"]*"/, 'name="description" content="' + page.description + '"')
@@ -103,10 +104,6 @@ export async function renderPage(name) {
   }
 
   markup = markup.replace(/<!-- print:([a-z-]+) -->/g, (_, id) => prints[id] ?? '');
-  if (!markup.includes('id="motion-control"')) {
-    markup = markup.replace(/<a [^>]*class="button nav-start"[^>]*>.*?<\/a>/, link =>
-      '<div class="press-controls"><button type="button" id="motion-control" class="scope-switch" aria-label="Pause site animations" hidden></button>' + link + '</div>');
-  }
 
   const origin = 'https://getmymio.github.io/';
   const canonical = origin + (name === 'home' ? '' : name + '/');
