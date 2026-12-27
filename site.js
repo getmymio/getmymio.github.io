@@ -91,7 +91,7 @@
     highlights: {
       guide: 'clip-farm',
       steps: [
-        ['Scan your recording', 'Use the current Studio source for Clip Farm. Choose Prepare my week and load a local video, Twitch VOD or YouTube recording you can use.', 'Recording'],
+        ['Scan your recording', 'In Studio, open Video editor → Clip Farm → Prepare my week. Load a local video, Twitch VOD or YouTube recording you can use.', 'Recording'],
         ['Choose the highlights', 'Check the cut, framing, suggested title and optional captions for each clip. Approve the ones worth keeping.', 'Review'],
         ['Save or schedule', 'Keep local exports or connect YouTube. Check the channel and visibility before confirming. A private upload stays private unless you change the settings.', 'Export'],
       ],
@@ -99,7 +99,7 @@
     publishing: {
       guide: 'studio-youtube',
       steps: [
-        ['Choose a finished video', 'In the current Studio source, open YouTube. Find the final cut from Clip Farm or the editor, or use Add MP4 for a local file.', 'Library'],
+        ['Choose a finished video', 'Open Studio → YouTube. Find the final cut from Clip Farm or the editor, or use Add MP4 for a local file.', 'Library'],
         ['Review the draft', 'Play the cut and edit the title and description. Approve moves the draft to Ready. Your video stays on this computer.', 'Approval'],
         ['Set a release time', 'Choose Upload or schedule. Check the channel, audience, visibility and time before confirming. After transfer, scheduled videos appear in Upcoming.', 'Schedule'],
       ],
@@ -469,7 +469,7 @@
       g.features.map((f) => '<li>' + f + '</li>').join('') +
       '</ul>';
     const paths = {
-      'clip-farm': ['addons/studio/#source-build', 'Get the Clip Farm source build'],
+      'clip-farm': ['addons/studio/#clip-farm', 'Find highlights with Clip Farm'],
       'studio-youtube': ['addons/studio/#youtube', 'Set up the YouTube library'],
       'studio-clips': ['addons/studio/#first-use', 'Edit your first recording'],
       studio: ['addons/studio/', 'Set up Studio'],

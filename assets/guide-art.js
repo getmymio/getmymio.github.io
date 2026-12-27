@@ -902,7 +902,7 @@
           tag(313, 70, 82, 'Approve', accent) + pulse(406, 82, 31) + check(451, 82) + txt(475, 86, 'Ready', 'gs-head')
         );
         return (
-          card(21, 51, 137, 'Transfers', 'Upload now', steel) + pulse(170, 78, 26) +
+          card(21, 51, 137, 'Transfers', 'Private upload', steel) + pulse(170, 78, 26) +
           card(207, 51, 144, 'Upcoming', 'Fri · 18:00', accent) + pulse(363, 78, 26) +
           card(400, 51, 119, 'History', 'Local record', pearl)
         );

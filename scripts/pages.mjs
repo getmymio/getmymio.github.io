@@ -50,7 +50,7 @@ const pages = {
   },
   'addons/studio': {
     title: 'Studio setup guide',
-    description: 'Edit recordings and add voiceovers in Yap! Studio. Learn how to build the current source to review clips, schedule YouTube uploads and track releases.',
+    description: 'Install Yap! Studio, find highlights in Clip Farm, connect a YouTube channel and set different release times for full videos and Shorts.',
     assets: [],
   },
   'addons/trivioza': {

@@ -2,13 +2,13 @@
         <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Studio</span></nav>
         <header class="addon-doc-intro">
           <h1 class="page-title" id="addon-doc-title">Yap! Studio</h1>
-          <p>Cut a recording into a landscape video and a vertical Short. The current source build adds Clip Farm and a YouTube library where you can review both cuts and choose when each goes public.</p>
+          <p>Cut one recording into a full video and several Shorts. Review the cuts together, then set a weekly release for your main video and a daily slot for each Short.</p>
         </header>
         <div class="addon-doc-grid">
           <aside class="addon-doc-aside" aria-label="Requirements and links">
             <h2>What you need</h2>
             <ul>
-              <li>Yap! with Studio and a local recording for your first edit.</li>
+              <li>Yap! v0.2.4 and Studio v0.1.1 or newer for batch publishing.</li>
               <li>OBS with Replay Buffer enabled only if you want to capture a replay.</li>
               <li>Whisper for transcription. For narration, set up speech in Yap! and save a profile in My Voices.</li>
             </ul>
@@ -18,9 +18,10 @@
                 <li><a href="#first-use">Cut and export a recording</a></li>
                 <li><a href="#obs-replays">Save a replay from OBS</a></li>
                 <li><a href="#voiceover">Make a voiceover</a></li>
-                <li><a href="#source-build">Get the newer source tools</a></li>
                 <li><a href="#clip-farm">Find and review highlights</a></li>
                 <li><a href="#youtube">Use the YouTube library</a></li>
+                <li><a href="#connect-youtube">Connect your channel</a></li>
+                <li><a href="#release-plan">Schedule a series</a></li>
                 <li><a href="#weekly-shorts">Prepare a week of Shorts</a></li>
                 <li><a href="#product-demo">Make a product demo</a></li>
                 <li><a href="#troubleshooting">Troubleshooting</a></li>
@@ -33,15 +34,16 @@
               <li><a href="./guides/#guide/voices">Set up your first saved voice</a></li>
               <li><a href="https://github.com/getmymio/mymio-studio">Studio on GitHub</a></li>
               <li><a href="https://github.com/getmymio/mymio-studio/releases/latest">Latest Studio release</a></li>
+              <li><a href="https://github.com/getmymio/mymio-studio/releases/download/v0.1.1/studio.zip">Studio v0.1.1 ZIP for Yap!</a></li>
             </ul>
           </aside>
           <div class="addon-doc-body">
             <section id="install">
               <h2>Install Studio</h2>
-              <p>The published Studio v0.1.0 package covers editing, OBS replays and voiceovers. For Clip Farm, YouTube scheduling or product demos, read the <a href="#source-build">source build instructions</a> before installing.</p>
               <ol>
-                <li>In <a href="./downloads/#download-yap">Yap!</a>, open <strong>Add-ons</strong>. Under <strong>Available to install</strong>, find <strong>Studio</strong> and choose <strong>Install</strong>.</li>
-                <li>Once Studio appears in <strong>Your add-ons</strong>, choose <strong>Open</strong>. You can start cutting a recording without setting up a voice.</li>
+                <li>Install or update <a href="./downloads/#download-yap">Yap!</a> first. Open <strong>Add-ons</strong> and find <strong>Studio</strong>.</li>
+                <li>Choose <strong>Install</strong>. Already have Studio? Choose <strong>Check for update</strong>, then <strong>Update</strong> if offered. Yap! downloads the package for you.</li>
+                <li>Choose <strong>Open</strong>. You can start editing a recording or planning a release without setting up a voice or connecting a channel.</li>
               </ol>
               <p>Still on the earlier Mymio v0.2.2 preview? Choose <strong>Open Mymio Studio</strong> from its tray menu. See <a href="./addons/#install-addons">installation and updates</a> for the current app.</p>
             </section>
@@ -71,8 +73,8 @@
               </ol>
             </section>
             <section id="source-build">
-              <h2>Get the newer Studio tools</h2>
-              <p>Clip Farm, the YouTube library and Product demo need the current Yap! and Studio source. The Studio v0.1.0 ZIP in Add-ons predates these tools. The Yap! source ZIP includes the Studio code, which you build separately.</p>
+              <h2>Building Studio yourself?</h2>
+              <p>The <a href="#install">Studio add-on</a> includes Clip Farm, YouTube scheduling and Product demo. Use the source instructions only if you want to work on the code.</p>
               <details>
                 <summary>Build Studio with the Yap! source</summary>
                 <ol>
@@ -85,7 +87,7 @@
             </section>
             <section id="clip-farm">
               <h2>Find highlights with Clip Farm</h2>
-              <p>In the <a href="#source-build">source build</a>, open <strong>Video editor → Clip Farm</strong>. Use recordings you have permission to download and publish.</p>
+              <p>Open <strong>Video editor → Clip Farm</strong>. Use recordings you have permission to download and publish.</p>
               <ol>
                 <li>Choose a recording or import a public YouTube video or Twitch VOD. Local uploads and YouTube imports support up to four hours and 32 GiB. For a Twitch VOD, select <strong>Download chat replay</strong> to score chat activity. You can include channel and global 7TV emotes.</li>
                 <li>Under <strong>Scan</strong>, choose a length range, categories, minimum score and layout. Use local transcription or upload SRT or WebVTT captions. If you have chat, try <strong>Recording + Twitch</strong>. Choose <strong>Find clips</strong>.</li>
@@ -96,25 +98,50 @@
             </section>
             <section id="youtube">
               <h2>Review and publish from the YouTube library</h2>
-              <p>Open <strong>Studio → YouTube</strong> in the <a href="#source-build">current source build</a>. You can prepare drafts before connecting a channel. <a href="./workflows/?story=publishing#lab">Try the publishing walkthrough</a>.</p>
+              <p>Open <strong>Studio → YouTube</strong>. You can prepare drafts before connecting a channel. <a href="./workflows/?story=publishing#lab">Try the publishing walkthrough</a>.</p>
               <ol>
                 <li><strong>Choose a video.</strong> Finished edits, voiceover videos and Clip Farm exports appear in <strong>All videos</strong>. Use <strong>Add MP4</strong> to save a local copy of another video up to 2 GB. From a finished edit, choose <strong>Review for YouTube</strong> or pick the landscape or vertical version.</li>
                 <li><strong>Check the cut.</strong> Under <strong>Needs review</strong>, play the video and edit the title and description. Choose <strong>Save draft</strong> to come back later or <strong>Approve</strong> to move it to <strong>Ready</strong>. Both actions stay local.</li>
-                <li><strong>Connect your channel.</strong> Open <strong>Connect YouTube</strong> and follow the instructions to enable YouTube Data API v3 and create a Google desktop OAuth client. Click <strong>Choose desktop client JSON</strong>, open the file and sign in to your channel.</li>
-                <li><strong>Choose a release.</strong> Under <strong>Ready</strong>, pick <strong>Upload or schedule</strong> for one video or plan several together. Select the audience and visibility. Private is the default. For a public schedule, choose local times more than ten minutes ahead.</li>
-                <li><strong>Confirm the upload.</strong> Choose <strong>Review upload</strong>. Check the channel, selected videos and release times before confirming. Scheduled videos upload now and become public at the chosen times.</li>
+                <li><strong>Try one private upload.</strong> <a href="#connect-youtube">Connect your channel</a>. Under <strong>Ready</strong>, choose <strong>Upload or schedule</strong> and set visibility to <strong>Private</strong>. Choose the audience, select <strong>Review upload</strong> and check the channel before confirming.</li>
               </ol>
-              <p>Follow upload progress in <strong>Transfers</strong> and keep Yap! open until the uploads finish. <strong>Upcoming</strong> shows scheduled releases. <strong>History</strong> keeps upload records from this installation. Check YouTube Studio for later visibility changes or before retrying a failed transfer under <strong>Needs attention</strong>.</p>
+            </section>
+            <section id="connect-youtube">
+              <h2>Connect your YouTube channel</h2>
+              <p>Google uses a small JSON file to identify your desktop app. You then sign in on Google to choose the channel. Keep the file private. Everyone using Yap! can create their own.</p>
+              <ol>
+                <li>Sign in with the Google account that manages your channel. Open <a href="https://console.cloud.google.com/auth/overview/personal">Google Personal setup</a> and create a project. Only that Google account can use a <a href="https://support.google.com/cloud/answer/15549945?hl=en">Personal project</a>.</li>
+                <li>Choose <strong>Desktop app</strong>. Read the terms, accept if you agree and click <strong>Continue</strong>. Choose <strong>Download JSON</strong> before closing the window.</li>
+                <li>Select the same project in <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com">YouTube Data API v3</a>. Click <strong>Enable</strong>. If you see <strong>Manage</strong>, it’s already enabled.</li>
+                <li>In Studio, choose <strong>Connect YouTube → Choose desktop client JSON</strong> and open the downloaded file. Click <strong>Connect YouTube</strong> again, sign in on Google and review the channel and upload permissions. Connecting sends no videos.</li>
+              </ol>
+              <p>Using an External project? Expand the External setup instructions inside <strong>Connect YouTube</strong>. Google’s Testing mode can require you to reconnect after seven days.</p>
+            </section>
+            <section id="release-plan">
+              <h2>Schedule a series</h2>
+              <p>Try a full video every Wednesday at 18:00 and one Short every day at noon. The planner uses your local time zone.</p>
+              <ol>
+                <li>In <strong>All videos</strong>, filter and sort your saved drafts and approved videos in the order you want. Click <strong>Plan</strong> beside the release count. Deselect anything you want to keep back.</li>
+                <li>Choose <strong>Schedule public releases</strong>. For a mix of full videos and Shorts, check <strong>Separate schedule for Shorts</strong>.</li>
+                <li>Set the first date for each group. Under <strong>Long videos</strong>, choose <strong>Selected weekdays → Wed</strong>, one video per day and 18:00. Under <strong>Shorts</strong>, choose <strong>Day</strong>, one video per day and 12:00.</li>
+                <li>Adjust individual dates last. Changing a schedule clears its individual time edits. Leave more than ten minutes before each release and allow time for large uploads.</li>
+                <li>Choose the audience for the batch. Click <strong>Review upload</strong> to check the channel and publication order. Confirming also approves every selected draft. If audiences differ, schedule separate batches.</li>
+              </ol>
+              <p>Yap! starts private uploads up to seven days before release. Keep your computer awake and Yap! open when transfers are due. Check <strong>Transfers</strong>, then <strong>Upcoming</strong>. Once YouTube confirms a date, it handles publication.</p>
+              <details>
+                <summary>Already uploaded a video privately?</summary>
+                <p>Open <strong>History → Plan private uploads</strong> to set dates without sending the files again. This works for <a href="https://developers.google.com/youtube/data/reference/rest/v3/videos#status.publishAt">private videos that have never been published</a> and have an upload record on this computer.</p>
+                <p>Google asks for extra video management permission, which also allows editing and deleting content. Choose <strong>Allow scheduling</strong> to review it, or set dates directly in <a href="https://studio.youtube.com/">YouTube Studio</a>. In Yap!, select <strong>Review schedule</strong> and confirm the dates.</p>
+              </details>
             </section>
             <section id="weekly-shorts">
               <h2>Prepare a week of Shorts</h2>
               <ol>
                 <li>In <strong>Clip Farm → Prepare my week</strong>, choose a recording, a saved clip or a YouTube or Twitch link. For a link, select <strong>Prepare Shorts after import</strong>. To collect new finished Twitch streams while Yap! runs, enable <strong>Watch a Twitch channel</strong>.</li>
                 <li>Play each draft under <strong>Review</strong>. Edit its title and description, then choose <strong>Approve &amp; next</strong>. Approval saves your picks locally.</li>
-                <li>Use <a href="#youtube">Connect YouTube</a> if you haven’t linked a channel yet. The weekly planner keeps your Clip Farm picks separate from unrelated videos in the library.</li>
+                <li>Use <a href="#connect-youtube">Connect YouTube</a> if you haven’t linked a channel yet. The weekly planner keeps your Clip Farm picks separate from unrelated videos in the library.</li>
                 <li>Under <strong>Approved</strong>, choose your audience and visibility. For scheduled videos, check the local release times. Choose <strong>Review upload</strong> and confirm the channel and clips before sending.</li>
               </ol>
-              <p>Keep Yap! running until transfers finish. Scheduled videos upload now and become public at the chosen times. Check <strong>Uploads</strong> before retrying an interrupted transfer.</p>
+              <p>Keep Yap! running when transfers are due. Check <strong>Uploads</strong> before retrying an interrupted transfer.</p>
             </section>
             <section id="product-demo">
               <h2>Turn a screen recording into a walkthrough</h2>
@@ -124,7 +151,9 @@
               <h2>Fix common problems</h2>
               <dl>
                 <dt>I can’t see the YouTube tab</dt>
-                <dd>Check the <a href="#source-build">source build instructions</a>. An older Studio package can take priority over your local build. After updating Yap! and Studio, quit MyMio Core in the system tray and reopen Yap!</dd>
+                <dd><a href="#install">Update Yap! and Studio</a>. Save your work, stop Yap! in the Mymio Core tray menu and start Yap! again. Refresh the editor.</dd>
+                <dt>An upload stopped</dt>
+                <dd>Check <strong>Transfers</strong> and <strong>Needs attention</strong>. Reconnect the same channel if prompted. Check <a href="https://studio.youtube.com/">YouTube Studio</a> before retrying to avoid posting twice.</dd>
                 <dt>A file is missing or a video opens an earlier review</dt>
                 <dd>Use <strong>Add MP4</strong> with the original file to restore a missing copy. If Studio recognizes an identical video, it opens the existing entry and keeps its review and upload history.</dd>
                 <dt>There is no replay to open</dt>

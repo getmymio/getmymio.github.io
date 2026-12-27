@@ -575,7 +575,7 @@ window.mymioGuides = [
   {
     id: 'clip-farm',
     title: 'Find and review highlights in Clip Farm',
-    summary: 'Use Clip Farm in the current Studio source. The Studio v0.1.0 release does not include this workflow.',
+    summary: 'Turn a recording into a week of Shorts. Check each suggested cut before saving or scheduling it.',
     steps: [
       {
         title: 'Load a stream',
@@ -599,7 +599,7 @@ window.mymioGuides = [
   {
     id: 'studio-youtube',
     title: 'Plan a YouTube release',
-    summary: 'Review a finished video today and schedule it for Friday. The YouTube library needs the current Yap! and Studio source.',
+    summary: 'Schedule one video for Friday or plan a whole series with separate times for Shorts.',
     steps: [
       {
         title: 'Find the right cut',
@@ -611,12 +611,12 @@ window.mymioGuides = [
       },
       {
         title: 'Confirm and track the release',
-        detail: 'Connect your channel. Under Ready, choose Upload or schedule. Set the audience, select Schedule public releases and pick a local time. Choose Review upload and confirm. Keep Yap! open until the transfer finishes.',
+        detail: 'Connect your channel. Under Ready, choose Upload or schedule. Set the audience, select Schedule public releases and pick a local time. Choose Review upload and confirm. Keep Yap! open when the transfer is due.',
       },
     ],
     features: [
       'Search and filter by source or review stage',
-      'Private uploads by default, with single or batch scheduling',
+      'Separate days and times for Shorts and full videos',
       'Track transfers, upcoming releases and local upload history',
     ],
   },
