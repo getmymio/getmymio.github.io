@@ -117,7 +117,7 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
   assert.equal(invitations.size, ids.length);
 });
 
-for (const [id, bundle] of [['wagons', 'wagon-preview'], ['boss', 'boss-preview'], ['millwater', 'millwater-preview'], ['borrowed-walls', 'borrowed-walls-preview'], ['ferry-hungry', 'ferry-hungry-preview']]) {
+for (const [id, bundle] of [['wagons', 'wagon-preview'], ['boss', 'boss-preview'], ['millwater', 'millwater-preview'], ['empty-saddle', 'empty-saddle-preview'], ['ferry-hungry', 'ferry-hungry-preview']]) {
   test(`the ${id} demo works offline and links back to its guide`, async () => {
     const demo = `assets/games/${id}/play.html`;
     const page = documents.get(`lyv/games/${id}/index.html`);
@@ -155,18 +155,30 @@ test('Millwater teaches the two-part repair and links each chapter to the captio
   await assertPublicFile('assets/games/tutorials/millwater-mobile.mp4');
 });
 
-test('Borrowed Walls pairs the gate and shelter commands with the corresponding tutorial scenes', async () => {
-  const page = documents.get('lyv/games/borrowed-walls/index.html');
-  assert.ok(page, 'Missing siege guide');
-  const cues = [...page.matchAll(/tutorials\/borrowed-walls\.mp4#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
-  assert.deepEqual(cues.map(match => +match[1]), [0, 7.267, 13.267, 21.233, 29.233, 37.367, 43.633, 51.767, 59.833, 68.033, 74.1]);
-  for (const order of ['!make stakes', '!make chain', '!make bread', '!watch G1', '!strip G2', '!mend', '!host 17', '!host self']) {
-    assert.ok(page.includes(`<code>${order}</code>`), order);
+test('The Empty Saddle teaches the same political choices in both layouts and preserves old links', async () => {
+  const page = documents.get('lyv/games/empty-saddle/index.html');
+  assert.ok(page, 'Missing succession guide');
+  const cues = [...page.matchAll(/tutorials\/empty-saddle\.mp4#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
+  const starts = cues.map(match => +match[1]);
+  assert.deepEqual(starts, [0, 8.03, 14.77, 22.67, 33.2, 42.17, 50.17, 58.9, 66.83, 73.57, 82.3]);
+  for (const order of ['!back fox', '!ride ford', '!bribe', '!expose', '!pact 17', '!me']) {
+    assert.ok(page.includes('<code>' + order + '</code>'), order);
   }
-  assert.match(page, /Effects only/);
-  const captions = await read('assets/games/tutorials/borrowed-walls.vtt');
-  assert.equal(captions.split('-->').length - 1, 33);
-  await assertPublicFile('assets/games/tutorials/borrowed-walls-mobile.mp4');
+  assert.doesNotMatch(page, /Rookford|!watch G1|!mend|roof|cottage/i);
+  const captions = await read('assets/games/tutorials/empty-saddle.vtt');
+  for (const order of ['!join', '!ride', '!back', '!bribe', '!expose', '!pact']) assert.ok(captions.includes(order), order);
+  await assertPublicFile('assets/games/tutorials/empty-saddle-mobile.mp4');
+  const demo = await read('assets/games/empty-saddle/play.html');
+  for (const id of ['wide','tall','chat','message','choices','pause','skip','reset','outcome']) {
+    assert.ok(demo.includes('id="' + id + '"'), id);
+  }
+  for (const [file,target] of [['lyv/games/borrowed-walls/index.html','../empty-saddle/'],
+    ['assets/games/borrowed-walls/play.html','../empty-saddle/play.html']]) {
+    const html = await read(file);
+    assert.ok(html.includes('http-equiv="refresh" content="0;url=' + target + '"'));
+    assert.ok(references(html).includes(target));
+    await assertPublicFile(localResource(new URL('https://example.test/project/'), file, target));
+  }
 });
 
 test('Ferry Hungry chapter links land on the matching cooking, rescue and cooling commands', async () => {
@@ -255,7 +267,7 @@ test('each app links to its current setup path, source archive and first run', (
     assert.equal(primary, download);
     if (app === 'lyv') {
       const [major, minor, patch] = version.slice(1).split('.').map(Number);
-      assert.ok(major > 0 || minor > 3 || (minor === 3 && patch >= 6), 'Ferry Hungry needs Lyv v0.3.6 or newer');
+      assert.ok(major > 0 || minor > 3 || (minor === 3 && patch >= 7), 'The Empty Saddle needs Lyv v0.3.7 or newer');
       assert.equal(primary, `https://github.com/getmymio/lyv/releases/download/${version}/Lyv-Windows-x64.zip`);
       assert.match(card, /Windows x64.*?Portable ZIP/s);
       assert.match(card, /Node\.js 22 or newer.*?npm start/s);

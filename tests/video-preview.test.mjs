@@ -124,7 +124,7 @@ test('the local preview serves caption tracks and supports seeking in gameplay c
   const captions = await fetch(origin + '/mymio-web/assets/games/tutorials/rift.vtt');
   assert.match(captions.headers.get('content-type'), /^text\/vtt/);
   assert.match(await captions.text(), /^WEBVTT\b/);
-  for (const id of ['millwater', 'borrowed-walls', 'ferry-hungry']) {
+  for (const id of ['millwater', 'empty-saddle', 'ferry-hungry']) {
     for (const kind of ['tutorials', 'clips']) {
       for (const layout of ['', '-mobile']) {
         const media = `${origin}/mymio-web/assets/games/${kind}/${id}${layout}.mp4`;

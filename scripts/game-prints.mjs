@@ -96,7 +96,7 @@ const emblems = {
   aisle: 'M-19-5H19L14 13H-14ZM-11-1L-9 9H-6L-7-1ZM-2-1V9H2V-1ZM7-1L6 9H9L11-1ZM-14-7L-5-18L-2-16L-9-7ZM14-7L5-18L2-16L9-7Z',
   wagons: 'M-18 5V-1Q-18-14-6-14H7Q18-14 18-1V5ZM-13 1H-4V-3Q-4-10-9-10Q-13-10-13-3ZM-14 12A5 5 0 1 0-4 12A5 5 0 1 0-14 12ZM4 12A5 5 0 1 0 14 12A5 5 0 1 0 4 12Z',
   boss: 'M-17 10V7Q-12 5-12-2Q-12-12-3-14V-18H3V-14Q12-12 12-2Q12 5 17 7V10ZM-5 12H5A5 5 0 0 1-5 12ZM-9 2L-6 1Q-6-6-3-10Q-9-8-9 2Z',
-  'borrowed-walls': 'M-14-13H-8V-7H-3V-13H3V-7H8V-13H14V-2L11 0L13 13H5V6A5 5 0 0 0-5 6V13H-13L-11 0L-14-2ZM-9-4H9V-2H-9Z',
+  'empty-saddle': 'M-12 14C-23-8-11-17 0-17S23-8 12 14H5V10C14-10-1-16-7-5Q-10 0-5 10V14ZM-11-4L-13-3L-12 0L-10-1ZM11-4L13-3L12 0L10-1ZM-2-13V-10H2V-13Z',
   'ferry-hungry': 'M-17-2H17Q15 9 5 11V14H-5V11Q-15 9-17-2ZM-7-5C-15-9-4-11-8-15C0-11-11-9-7-5ZM1-5C-7-10 5-13 0-18C9-13-3-9 1-5ZM9-5C1-9 12-11 8-15C16-11 5-9 9-5Z',
   millwater: 'M-15 6V-9Q-15-15-9-15H-3V-18H3V-15H9Q15-15 15-9V6Q15 10 10 10H9L15 17H9L7 14H-7L-9 17H-15L-9 10H-10Q-15 10-15 6ZM-11-10V-2H-2V-10ZM2-10V-2H11V-10ZM-10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0ZM6 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0Z',
 };
@@ -479,37 +479,29 @@ const millwater = `
   <g transform="translate(222 78) rotate(8)">${token('millwater')}</g>
 `;
 
-// Two lit windows for the host and guest. The missing roof now bars the gate.
-const borrowedWalls = `
-  ${earth(20,265,439)}
-  ${oval(320,136,112,112,flame)}
-  ${cut('M246 53H279V77H304V53H337V77H362V53H395V77H420V53H453V109L442 126L451 263H248L257 126L246 109Z')}
-  ${hatch(259,108,21,9,10,-23)}
-  ${cut('M254 113H445L441 119H258ZM267 148H284V177H267ZM415 148H432V177H415ZM293 262V199A56 56 0 0 1 405 199V262Z',paper)}
-  ${cut('M301 263V199A48 48 0 0 1 397 199V263Z')}
-  ${repeat(5,i=>cut(`M${315+17*i} ${158+4*(i-2)**2}l2 5V252l-3 9Z`,paper))}
-  <g transform="rotate(-4 349 209)">
-    ${cut('M274 195H424V222H274Z',paper)}
-    ${cut('M277 198H421V219H277Z',flame)}
-    ${cut('M288 204L344 202L315 205ZM358 214L407 211L400 214ZM292 193H300V224H292ZM398 193H406V224H398Z')}
+// A riderless horse returns to the abbey. The vacant saddle still bears the duke’s seal.
+const emptySaddle = `
+  ${earth(18,259,445)}
+  ${oval(206,131,107,107,flame)}
+  ${cut('M29 180L52 167V105L73 38L90 105V149L109 122L145 169V206L72 186L31 217ZM391 180V110H403V120H414V110H426V120H437V110H448V172L465 185V226Z')}
+  ${cut('M65 122V108Q71 90 77 108V122ZM67 152V133H76V152ZM403 139H410V160H403ZM430 139H437V160H430Z',paper)}
+  ${cut('M18 224Q103 155 208 211Q343 136 463 215L453 247Q352 191 202 240Q110 192 20 247Z')}
+  ${hatch(30,241,11,8,25,-34)}
+  ${hatch(345,220,12,8,11,-36)}
+  <g stroke="${paper}" stroke-width="7" stroke-linejoin="round" paint-order="stroke fill">
+    <path d="M228 149L233 191L214 250L232 255L257 180L263 157ZM307 159L330 198L374 205L383 189L371 181L358 190L344 183L342 139Z"/>
+    <path d="M158 130C133 109 117 122 103 151L79 200L105 184L99 211C128 199 129 149 158 147C142 175 172 191 154 215L128 247L145 256L192 202L209 176Q242 187 277 176L305 201L302 246L319 255L328 189L306 167Q333 148 325 112L344 98L370 120L389 116L392 102L361 64L360 34L347 51L334 30L331 53Q296 55 270 89L258 112C212 124 182 101 158 130Z"/>
   </g>
-  ${cut('M22 268V164L94 96L167 164V268Z',paper)}
-  ${cut('M32 266V173L94 112L156 173V266ZM47 153V94H64V135ZM43 97V89H68V97Z')}
-  ${cut('M51 84C58 62 13 78 35 47C29 72 69 50 51 84ZM61 71Q56 61 48 61Q62 58 61 71Z')}
-  ${cut('M50 100H53L50 131Z',paper)}
-  ${cut('M40 260V177L94 127L148 177V260Z',paper)}
-  ${cut('M14 177L94 99L174 177L165 187L94 120L23 187Z',flame)}
-  ${cut('M79 265V218A15 15 0 0 1 109 218V265ZM88 150H100V166H88Z')}
-  ${repeat(2,i=>`<g transform="translate(${49+i*68} 190)">
-    <path d="M0 0H23V32H0Z"/>
-    ${cut('M4 4H19V28H4Z',flame)}
-    ${cut('M10 1H13V31H10ZM2 13H20V16H2Z')}
-  </g>`)}
-  ${hatch(47,255,11,9,7,-10,ink)}
-  ${cut('M169 257V190H179V211H227V190H237V258Z')}
-  ${cut('M179 217H227V253H179Z',paper)}
-  ${hatch(182,253,5,9,8,-29,ink)}
-  <g transform="translate(181 81) rotate(-8)">${token('borrowed-walls')}</g>
+  ${cut('M322 64L294 104L302 79L278 108Q286 78 322 64ZM362 79L383 101L359 86ZM326 132Q321 156 298 163L284 185L278 179ZM162 144Q173 118 201 122L176 135ZM307 204L311 227L315 191ZM142 233L175 202L161 224Z',paper)}
+  ${oval(350,74,3,2,paper)}
+  ${cut('M321 56L326 54L350 95L373 85L376 89L355 99Q285 145 239 116L240 112Q286 137 340 95Z',flame)}
+  ${cut('M188 109Q199 115 258 109L257 153L224 171L194 155Z',paper)}
+  ${cut('M194 117Q215 123 252 115L252 150L225 165L199 153Z',flame)}
+  ${cut('M182 97Q190 88 199 104Q222 112 249 99L256 87L265 89L255 117Q222 128 190 114Z')}
+  ${cut('M227 121L232 120L226 157H231L235 173H211L216 157H220ZM218 161L216 169H230L227 161Z')}
+  ${hatch(262,159,4,7,7,-25)}
+  ${cut('M19 70L27 56L48 52L27 65ZM386 42L408 47L445 31L409 55Z')}
+  <g transform="translate(422 75) rotate(10)">${token('empty-saddle')}</g>
 `;
 
 // A breakfast ferry steaming past a bowl of egg noodles.
@@ -541,7 +533,7 @@ const ferryHungry = `
   <g transform="translate(46 106) rotate(9)">${token('ferry-hungry')}</g>
 `;
 
-const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons, boss, millwater, 'borrowed-walls': borrowedWalls, 'ferry-hungry': ferryHungry};
+const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons, boss, millwater, 'empty-saddle': emptySaddle, 'ferry-hungry': ferryHungry};
 
 export function gameScene(id) {
   return print('arcade-scene', 480, 305, scenes[id]);

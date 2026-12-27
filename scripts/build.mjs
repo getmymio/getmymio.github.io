@@ -38,5 +38,14 @@ for (const page of pageNames) {
   await mkdir(directory, { recursive: true });
   await writeFile(path.join(directory, 'index.html'), await renderPage(page));
 }
+// Keep old guide and demo bookmarks working under root and project Pages URLs.
+for (const [file,target] of [['lyv/games/borrowed-walls/index.html','../empty-saddle/'],
+  ['assets/games/borrowed-walls/play.html','../empty-saddle/play.html']]) {
+  const redirect = path.join(destination, file);
+  await mkdir(path.dirname(redirect), {recursive: true});
+  await writeFile(redirect, `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url=${target}"><title>The Empty Saddle</title></head>
+<body><a href="${target}">Open The Empty Saddle</a></body></html>`);
+}
 await writeFile(path.join(destination, '.nojekyll'), '');
 console.log(`GitHub Pages files are ready in ${destination}`);

@@ -47,6 +47,10 @@ const server = createServer(async (request, response) => {
       ? pathname.slice(projectPrefix.length)
       : pathname.slice(1);
     const directory = relative.replace(/\/(?:index\.html)?$/, '');
+    if (directory === 'lyv/games/borrowed-walls' || directory === 'assets/games/borrowed-walls/play.html') {
+      response.writeHead(308, {Location: url.pathname.replace('/borrowed-walls', '/empty-saddle') + url.search}).end();
+      return;
+    }
     const page = !relative || relative === 'index.html'
       ? 'home'
       : pageNames.includes(directory) ? directory : null;
