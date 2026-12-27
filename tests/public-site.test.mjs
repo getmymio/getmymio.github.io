@@ -98,7 +98,7 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
     const title = page.match(/<h1>([^<]+)<\/h1>/)[1];
     if (overviewIds.has(id)) assert.ok(chapters.includes(title), `Missing chapter for ${title}`);
     const [player] = page.match(/<video\b[^>]*\bid="game-video"[^>]*>/) ?? [];
-    const version = id === 'boss' || id === 'cork' ? '?v=0.3.9' : '';
+    const version = id === 'boss' ? '?v=0.3.9-moves' : id === 'cork' ? '?v=0.3.9' : '';
     assert.ok(player?.includes(`src="../../../assets/games/clips/${id}.mp4${version}"`));
     assert.ok(player.includes(`poster="../../../assets/lyv-games/${id}.webp${version}"`));
     assert.ok(references(page).includes(`../../../assets/games/clips/${id}-mobile.mp4${version}`));
@@ -170,14 +170,31 @@ test('Boss, Catch! teaches the same fighter controls in the guide and the playab
 
 test('Boss, Catch! chapter links target the captioned keyboard lesson, including without JS', async () => {
   const page = documents.get('lyv/games/boss/index.html');
-  const cues = [...page.matchAll(/tutorials\/boss\.mp4\?v=0\.3\.9#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
-  assert.deepEqual(cues.map(match => +match[1]), [0, 6.43, 14.67, 23.17, 31.6, 40.13, 48.27, 55.8, 64.53, 76.73, 86.07, 93.5, 105, 110.93]);
+  const cues = [...page.matchAll(/tutorials\/boss\.mp4\?v=0\.3\.9-moves#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
+  assert.deepEqual(cues.map(match => +match[1]), [0, 6.43, 14.67, 23.17, 31.6, 40.13, 48.27, 55.8, 64.53, 76.73, 86.07, 93.5, 105, 110.93,
+    120, 124, 128, 132, 136, 140, 144, 148, 152]);
   assert.match(page, /id="game-tutorial"/);
   const captions = await read('assets/games/tutorials/boss.vtt');
   for (const phrase of ['Fight as boss', 'A A S', 'A S D', 'pressing E', 'press R', 'press Q', '!cannon high hook']) {
     assert.ok(captions.includes(phrase), phrase);
   }
   await assertPublicFile('assets/games/tutorials/boss-mobile.mp4');
+  const specials = page.match(/<nav class="game-cues" aria-label="Fighter specials">([\s\S]+?)<\/nav>/)?.[1];
+  assert.ok(specials);
+  const names = ['Vey · Dusk Reversal', 'Razek · Slag Trail', 'Brann · Chain Haul',
+    'Soryn · Rime Spear', 'Varro · Crimson Orbit', 'Silt · Sun Snare',
+    'Morrow · Pack Howl', 'Orrin · Last Appeal', 'Jinra · Thunder Heel'];
+  for (const [i, move] of names.entries()) {
+    const link = specials.match(new RegExp('data-seek="' + (120 + 4 * i) + '"[^\\n]+?</a>'))?.[0];
+    assert.ok(link?.includes(move), move);
+  }
+  assert.equal([...captions.matchAll(/^00:02:\d\d\.\d+ --> /gm)].length, 9);
+  assert.match(page, /poster="\.\.\/\.\.\/\.\.\/assets\/lyv-games\/boss-guide\.webp\?v=0\.3\.9-moves"/);
+  for (const suffix of ['', '-mobile']) {
+    const file = 'assets/lyv-games/boss-guide' + suffix + '.webp';
+    await assertPublicFile(file);
+    assert.ok(page.includes(`data-poster="../../../${file}?v=0.3.9-moves"`));
+  }
 });
 
 test('Millwater teaches the two-part repair and links each chapter to the captioned film', async () => {

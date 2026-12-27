@@ -167,6 +167,17 @@ export const playbooks = {
       [105.00, 'Survive the last 30 seconds'],
       [110.93, 'Defend the last bell'],
     ],
+    specials: [
+      [120, 'Vey · Dusk Reversal'],
+      [124, 'Razek · Slag Trail'],
+      [128, 'Brann · Chain Haul'],
+      [132, 'Soryn · Rime Spear'],
+      [136, 'Varro · Crimson Orbit'],
+      [140, 'Silt · Sun Snare'],
+      [144, 'Morrow · Pack Howl'],
+      [148, 'Orrin · Last Appeal'],
+      [152, 'Jinra · Thunder Heel'],
+    ],
     controls: [
       'Try the controls in the browser demo. In Lyv! v0.3.9 or later, select Fight as boss and keep the arena focused. Move and turn with [←] or [→]. Double-tap to dash. Hold [↓] to crouch or jump with [↑] and tap [S] for a flying kick.',
       'Face the shot. Tap [A] to jab at the belt, [S] to kick mid or high, or [D] for a heavy high punch. Catch with [G]. Hold [F] to guard or [↓ + F] to guard low. Guarding drains stamina.',

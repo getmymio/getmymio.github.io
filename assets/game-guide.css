@@ -125,6 +125,10 @@
 }
 .game-cues a:hover, .game-cues a:focus-visible { color: var(--accent); }
 .game-cues time { font: 13px var(--mono); color: var(--accent); }
+.move-chapters { margin-top: 10px; border-top: 1px solid var(--hair); }
+.move-chapters summary { padding-block: 16px; cursor: pointer; font-weight: 600; }
+.move-chapters summary:hover { color: var(--accent); }
+.move-chapters .game-cues { margin-top: 0; }
 #game-tutorial { scroll-margin-block: 85px 16px; }
 @media (max-width: 760px) {
   .game-cues { grid-template-columns: repeat(2, minmax(0,1fr)); }

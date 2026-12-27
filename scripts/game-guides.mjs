@@ -7,7 +7,9 @@ const play = '<svg class="icon" aria-hidden="true"><use href="#play"/></svg>';
 const commands = text => text.replace(/\[(![^\]]+)\]/g, '<code>$1</code>');
 const keys = text => text.replace(/\[([^\]]+)\]/g, '<kbd>$1</kbd>');
 const dualTutorials = ['cork', 'aisle', 'wagons', 'boss', 'millwater', 'empty-saddle', 'ferry-hungry'];
-const mediaVersion = id => ['boss', 'cork'].includes(id) ? '?v=0.3.9' : '';
+const mediaRevisions = { boss: '0.3.9-moves', cork: '0.3.9' };
+const mediaVersion = id => mediaRevisions[id] ? '?v=' + mediaRevisions[id] : '';
+const lessonPoster = id => id === 'boss' ? 'boss-guide' : id;
 const featured = ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop', 'seal', ...dualTutorials]
   .map(id => games.find(game => game[0] === id));
 export const shelfGames = featured;
@@ -69,9 +71,9 @@ function tutorial(id, label, poster, portrait = false) {
   </div>`;
 }
 
-function chapterLinks(id, chapters) {
+function chapterLinks(id, chapters, label = 'Tutorial chapters') {
   if (!chapters) return '';
-  return `<nav class="game-cues" aria-label="Tutorial chapters">${chapters.map(([start, title]) => {
+  return `<nav class="game-cues" aria-label="${label}">${chapters.map(([start, title]) => {
     const stamp = Math.floor(start / 60) + ':' + String(Math.floor(start % 60)).padStart(2, '0');
     return `<a href="./assets/games/tutorials/${id}.mp4${mediaVersion(id)}#t=${start}" data-seek="${start}" aria-controls="game-tutorial"><time datetime="PT${start}S">${stamp}</time> ${title}</a>`;
   }).join('')}</nav>`;
@@ -81,7 +83,7 @@ function layoutLinks(id, tutorial = false) {
   const folder = tutorial ? 'tutorials' : 'clips';
   const player = tutorial ? 'game-tutorial' : 'game-video';
   const base = './assets/games/' + folder + '/' + id;
-  const poster = './assets/lyv-games/' + id;
+  const poster = './assets/lyv-games/' + (tutorial ? lessonPoster(id) : id);
   return `<div role="group" aria-label="${tutorial ? 'Tutorial' : 'Gameplay'} video layout">
     <a href="${base}.mp4${mediaVersion(id)}" data-poster="${poster}.webp${mediaVersion(id)}" aria-current="true" aria-controls="${player}">Landscape</a>
     <a href="${base}-mobile.mp4${mediaVersion(id)}" data-poster="${poster}-mobile.webp${mediaVersion(id)}" aria-controls="${player}">Portrait</a>
@@ -179,10 +181,14 @@ function detail([id, title, , description], next) {
       </div>
       <figure class="game-lesson${dual ? ' game-clip' : ''}">
         <figcaption>How to play with Matt <span>English CC</span>${dual ? layoutLinks(id, true) : ''}</figcaption>
-        ${tutorial(id, 'How to play ' + title, id, !wide)}
+        ${tutorial(id, 'How to play ' + title, lessonPoster(id), !wide)}
       </figure>
     </header>
     ${chapterLinks(id, guide.chapters)}
+    ${guide.specials ? `<details class="move-chapters" id="fighter-specials">
+      <summary>Watch all nine <kbd>R</kbd> specials at half speed</summary>
+      ${chapterLinks(id, guide.specials, 'Fighter specials')}
+    </details>` : ''}
     ${id === 'climber' ? raceGuide() : ''}
     <section class="game-rules" id="how-to-play" aria-labelledby="play-title">
       <div class="game-orders">
