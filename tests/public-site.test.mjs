@@ -98,11 +98,12 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
     const title = page.match(/<h1>([^<]+)<\/h1>/)[1];
     if (overviewIds.has(id)) assert.ok(chapters.includes(title), `Missing chapter for ${title}`);
     const [player] = page.match(/<video\b[^>]*\bid="game-video"[^>]*>/) ?? [];
-    assert.ok(player?.includes(`src="../../../assets/games/clips/${id}.mp4"`));
-    assert.ok(player.includes(`poster="../../../assets/lyv-games/${id}.webp"`));
-    assert.ok(references(page).includes(`../../../assets/games/clips/${id}-mobile.mp4`));
-    assert.ok(references(page).includes(`../../../assets/games/tutorials/${id}.mp4`));
-    assert.ok(references(page).includes(`../../../assets/games/tutorials/${id}.vtt`));
+    const version = id === 'boss' || id === 'cork' ? '?v=0.3.9' : '';
+    assert.ok(player?.includes(`src="../../../assets/games/clips/${id}.mp4${version}"`));
+    assert.ok(player.includes(`poster="../../../assets/lyv-games/${id}.webp${version}"`));
+    assert.ok(references(page).includes(`../../../assets/games/clips/${id}-mobile.mp4${version}`));
+    assert.ok(references(page).includes(`../../../assets/games/tutorials/${id}.mp4${version}`));
+    assert.ok(references(page).includes(`../../../assets/games/tutorials/${id}.vtt${version}`));
     await assertPublicFile(`assets/lyv-games/${id}-mobile.webp`);
     assert.match(player, /\bcontrols\b/);
     assert.match(player, /\bplaysinline\b/);
@@ -117,7 +118,7 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
   assert.equal(invitations.size, ids.length);
 });
 
-for (const [id, bundle] of [['wagons', 'wagon-preview'], ['boss', 'boss-preview'], ['millwater', 'millwater-preview'], ['empty-saddle', 'empty-saddle-preview'], ['ferry-hungry', 'ferry-hungry-preview']]) {
+for (const [id, bundle] of [['wagons', 'wagon-preview'], ['boss', 'boss-preview'], ['cork', 'cork-preview'], ['millwater', 'millwater-preview'], ['empty-saddle', 'empty-saddle-preview'], ['ferry-hungry', 'ferry-hungry-preview']]) {
   test(`the ${id} demo works offline and links back to its guide`, async () => {
     const demo = `assets/games/${id}/play.html`;
     const page = documents.get(`lyv/games/${id}/index.html`);
@@ -134,12 +135,49 @@ for (const [id, bundle] of [['wagons', 'wagon-preview'], ['boss', 'boss-preview'
   });
 }
 
-test('Boss, Catch! chapter links target the captioned lesson, including without JS', () => {
+test('Boss, Catch! teaches the same fighter controls in the guide and the playable demo', async () => {
   const page = documents.get('lyv/games/boss/index.html');
-  const cues = [...page.matchAll(/tutorials\/boss\.mp4#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
-  assert.ok(cues.length >= 3);
-  assert.ok(cues.every((match, i) => !i || +match[1] > +cues[i - 1][1]));
+  const demo = await read('assets/games/boss/play.html');
+  assert.match(demo, /name="role" value="boss" checked/);
+  assert.match(demo, /name="role" value="viewer"/);
+  assert.match(demo, /aria-haspopup="dialog" aria-controls="roster"/);
+  const fighters = [...page.matchAll(/play\.html\?champion=([a-z]+)"/g)].map(match => match[1]);
+  assert.deepEqual(fighters, ['jinra', 'vey', 'brann', 'sova', 'raze', 'varro', 'silt', 'morrow', 'orrin']);
+  const bundle = await read('assets/games/boss/boss-preview.bundle.js');
+  for (const arena of ['Hollow Bell', 'Jade Abyss', 'The Red Quarry', 'The White Exile',
+    'Furnace of Ash', 'Crimson Reliquary', 'The Drowned Sun', 'Wolfpine Pass', 'The Iron Verdict']) {
+    assert.ok(bundle.includes(arena) && page.includes(arena), arena);
+  }
+  for (const move of ["Thunder Heel","Dusk Reversal","Chain Haul","Rime Spear","Slag Trail","Crimson Orbit","Sun Snare","Pack Howl","Last Appeal"]) {
+    assert.ok(page.includes('R · ' + move) && bundle.includes(move), move);
+  }
+  await assertPublicFile('assets/games/boss/faces.webp');
+  assert.match(demo, /value="1" selected>1×/);
+  assert.match(page, /Fight as boss/);
+  assert.ok(references(page).includes('../../../assets/games/boss/play.html?players=1&amp;speed=0.5'));
+  assert.match(page, /<kbd>E<\/kbd>.*40.*100.*<kbd>Q<\/kbd>/);
+  for (const key of ['left', 'right', 'up', 'down', 'a', 's', 'd', 'f', 'g', 'e', 'r', 'q']) {
+    assert.ok(demo.includes(`data-key="${key}"`), key);
+  }
+  for (const combo of ['A A S', 'A S D', 'S A D', 'A D S', '↓ + S']) {
+    assert.ok(demo.includes(combo) && page.includes(combo), combo);
+  }
+  for (const order of ['!cannon high hook', '!sling low', '!offer', '!fire 17']) {
+    assert.ok(page.includes(`<code>${order}</code>`), order);
+  }
+  assert.doesNotMatch(page, /!catch high|!return cannon|!bat mid/);
+});
+
+test('Boss, Catch! chapter links target the captioned keyboard lesson, including without JS', async () => {
+  const page = documents.get('lyv/games/boss/index.html');
+  const cues = [...page.matchAll(/tutorials\/boss\.mp4\?v=0\.3\.9#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
+  assert.deepEqual(cues.map(match => +match[1]), [0, 6.43, 14.67, 23.17, 31.6, 40.13, 48.27, 55.8, 64.53, 76.73, 86.07, 93.5, 105, 110.93]);
   assert.match(page, /id="game-tutorial"/);
+  const captions = await read('assets/games/tutorials/boss.vtt');
+  for (const phrase of ['Fight as boss', 'A A S', 'A S D', 'pressing E', 'press R', 'press Q', '!cannon high hook']) {
+    assert.ok(captions.includes(phrase), phrase);
+  }
+  await assertPublicFile('assets/games/tutorials/boss-mobile.mp4');
 });
 
 test('Millwater teaches the two-part repair and links each chapter to the captioned film', async () => {
@@ -267,7 +305,7 @@ test('each app links to its current setup path, source archive and first run', (
     assert.equal(primary, download);
     if (app === 'lyv') {
       const [major, minor, patch] = version.slice(1).split('.').map(Number);
-      assert.ok(major > 0 || minor > 3 || (minor === 3 && patch >= 7), 'The Empty Saddle needs Lyv v0.3.7 or newer');
+      assert.ok(major > 0 || minor > 3 || (minor === 3 && patch >= 9), 'The updated Crooked Cork and Boss, Catch! need Lyv v0.3.9 or newer');
       assert.equal(primary, `https://github.com/getmymio/lyv/releases/download/${version}/Lyv-Windows-x64.zip`);
       assert.match(card, /Windows x64.*?Portable ZIP/s);
       assert.match(card, /Node\.js 22 or newer.*?npm start/s);

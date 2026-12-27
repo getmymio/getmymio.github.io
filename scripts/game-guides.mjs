@@ -5,7 +5,9 @@ import { playbooks } from './playbooks.mjs';
 const arrow = '<svg class="icon" aria-hidden="true"><use href="#arr"/></svg>';
 const play = '<svg class="icon" aria-hidden="true"><use href="#play"/></svg>';
 const commands = text => text.replace(/\[(![^\]]+)\]/g, '<code>$1</code>');
+const keys = text => text.replace(/\[([^\]]+)\]/g, '<kbd>$1</kbd>');
 const dualTutorials = ['cork', 'aisle', 'wagons', 'boss', 'millwater', 'empty-saddle', 'ferry-hungry'];
+const mediaVersion = id => ['boss', 'cork'].includes(id) ? '?v=0.3.9' : '';
 const featured = ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop', 'seal', ...dualTutorials]
   .map(id => games.find(game => game[0] === id));
 export const shelfGames = featured;
@@ -13,7 +15,7 @@ export const shelfGames = featured;
 export function gameCard([id, title, genre, description], directory = false) {
   const guide = playbooks[id];
   const heading = directory ? 'h2' : 'h3';
-  const image = `<img loading="lazy" alt="" width="640" height="360" src="./assets/lyv-games/${id}.webp">`;
+  const image = `<img loading="lazy" alt="" width="640" height="360" src="./assets/lyv-games/${id}.webp${mediaVersion(id)}">`;
   const label = directory ? guide.mode + ' · ' + guide.pace : genre;
   const card = `${guide ? `<span class="game-cover">${image}${play}</span>` : image}
     <small>${label}</small><${heading}>${title}</${heading}><p>${description}</p>`;
@@ -58,10 +60,10 @@ function tutorial(id, label, poster, portrait = false) {
   return `<div class="clip-frame${portrait ? ' tutorial-portrait' : ''}">
     <video class="game-tutorial"${overview ? ' id="game-overview"' : dualTutorials.includes(id) ? ' id="game-tutorial"' : ''} controls playsinline
       preload="none" width="${width}" height="${height}" aria-label="${label}"
-      poster="./assets/lyv-games/${poster}${portrait ? '-mobile' : ''}.webp" src="${base}.mp4">
-      <track kind="captions" srclang="en" label="English" src="${base}.vtt" default>
+      poster="./assets/lyv-games/${poster}${portrait ? '-mobile' : ''}.webp${mediaVersion(id)}" src="${base}.mp4${mediaVersion(id)}">
+      <track kind="captions" srclang="en" label="English" src="${base}.vtt${mediaVersion(id)}" default>
       ${!overview ? '' : `<track kind="chapters" srclang="en" label="Chapters" src="${base}.chapters.vtt">`}
-      <a href="${base}.mp4">Open the video</a>
+      <a href="${base}.mp4${mediaVersion(id)}">Open the video</a>
     </video>
     <button type="button" class="clip-play" aria-label="Play ${label}" hidden>${play}</button>
   </div>`;
@@ -71,7 +73,7 @@ function chapterLinks(id, chapters) {
   if (!chapters) return '';
   return `<nav class="game-cues" aria-label="Tutorial chapters">${chapters.map(([start, title]) => {
     const stamp = Math.floor(start / 60) + ':' + String(Math.floor(start % 60)).padStart(2, '0');
-    return `<a href="./assets/games/tutorials/${id}.mp4#t=${start}" data-seek="${start}" aria-controls="game-tutorial"><time datetime="PT${start}S">${stamp}</time> ${title}</a>`;
+    return `<a href="./assets/games/tutorials/${id}.mp4${mediaVersion(id)}#t=${start}" data-seek="${start}" aria-controls="game-tutorial"><time datetime="PT${start}S">${stamp}</time> ${title}</a>`;
   }).join('')}</nav>`;
 }
 
@@ -81,12 +83,13 @@ function layoutLinks(id, tutorial = false) {
   const base = './assets/games/' + folder + '/' + id;
   const poster = './assets/lyv-games/' + id;
   return `<div role="group" aria-label="${tutorial ? 'Tutorial' : 'Gameplay'} video layout">
-    <a href="${base}.mp4" data-poster="${poster}.webp" aria-current="true" aria-controls="${player}">Landscape</a>
-    <a href="${base}-mobile.mp4" data-poster="${poster}-mobile.webp" aria-controls="${player}">Portrait</a>
+    <a href="${base}.mp4${mediaVersion(id)}" data-poster="${poster}.webp${mediaVersion(id)}" aria-current="true" aria-controls="${player}">Landscape</a>
+    <a href="${base}-mobile.mp4${mediaVersion(id)}" data-poster="${poster}-mobile.webp${mediaVersion(id)}" aria-controls="${player}">Portrait</a>
   </div>`;
 }
 
 function clip(id, title) {
+  const drill = playbooks[id].drill;
   const base = './assets/games/clips/' + id;
   const poster = './assets/lyv-games/' + id;
   return `<figure class="game-clip">
@@ -96,9 +99,14 @@ function clip(id, title) {
     </figcaption>
     <div class="clip-frame">
       <video id="game-video" controls playsinline preload="none" width="1920" height="1080" aria-label="${title} gameplay" aria-describedby="game-objective"
-        src="${base}.mp4" poster="${poster}.webp">Use the landscape or portrait link to open the clip.</video>
+        src="${base}.mp4${mediaVersion(id)}" poster="${poster}.webp${mediaVersion(id)}">Use the landscape or portrait link to open the clip.</video>
       <button type="button" class="clip-play" aria-label="Play ${title} preview" hidden>${play}</button>
     </div>
+    ${drill ? `<div class="game-orders">
+      <h3>${drill.title}</h3><p>${keys(drill.detail)}</p>
+      <a class="text-action" href="./assets/games/${id}/play.html?players=1&amp;speed=0.5">Practice at half speed ${arrow}</a>
+      <a class="text-action" href="#fighters">All nine fighters ${arrow}</a>
+    </div>` : ''}
   </figure>`;
 }
 
@@ -134,7 +142,7 @@ function setup(id, title, guide) {
     </div>
     <ol class="game-steps">
       <li><h3>Rehearse locally</h3>
-        <p>Launch Lyv! and open <strong>Rehearsal → Games → ${title}</strong>. Select <strong>Start rehearsal</strong>. Send <code>${guide.opener}</code> under <strong>Try a move</strong> or choose <strong>Add players</strong> to fill the game with simulated chatters.</p></li>
+        <p>Launch Lyv! and open <strong>${guide.controls ? 'Games → Rehearsal' : 'Rehearsal → Games'} → ${title}</strong>.${guide.controls ? ' Pick a portrait under <strong>Choose your fighter</strong> to see the arena and signature move.' : ''} Select <strong>Start rehearsal</strong>. Send <code>${guide.opener}</code> under <strong>Try a move</strong> or choose <strong>Add players</strong> to fill the game with simulated chatters.${guide.controls ? ' Select <strong>Fight as boss</strong> to take keyboard control.' : ''}</p></li>
       <li><h3>Connect Twitch</h3>
         <p>Connect chat in <a href="./guides/#guide/lyv-chat">Live desk</a> and approve game commands. Open <strong>Live → Games</strong> and pick <strong>${title}</strong>.${guide.seconds ? ' For slower chats, choose a longer round timer or close each turn yourself.' : ''}</p>
         <p>For optional bot help, enable <strong>Reply in Twitch chat</strong> with chat write access. ${commands(guide.help)} The bot sends at most one game reply every 20 seconds across the channel.</p></li>
@@ -152,7 +160,7 @@ function detail([id, title, , description], next) {
   const guide = playbooks[id];
   const dual = dualTutorials.includes(id);
   const wide = dual || id === 'seal';
-  const timing = guide.seconds
+  const timing = guide.controls ? 'Leave 0.8 seconds between chat orders. The streamer fights in real time.' : guide.seconds
     ? `The first main order starts a ${guide.seconds}-second timer at normal speed. Everyone acts together. Leave 1.1 seconds between messages. Your last valid order counts. Later turns can close early once everyone has chosen.`
     : 'Each player can act every 0.8 seconds.';
   return `<article class="wrap game-guide">
@@ -165,7 +173,7 @@ function detail([id, title, , description], next) {
         ${id === 'climber' ? '<p class="game-build-note">Playing the original race in Lyv! v0.2.0? <a id="watch-race" href="#climber-race">Watch the race tutorial</a>.</p>' : ''}
         <div class="actions">
           ${guide.browserDemo ? `<a class="button primary" href="./assets/games/${id}/play.html">Try in browser</a>` : ''}
-          <a class="${guide.browserDemo ? 'text-action' : 'button'}" href="#how-to-play">Chat commands</a>
+          <a class="${guide.browserDemo ? 'text-action' : 'button'}" href="#how-to-play">${guide.controls ? 'Boss keys and chat' : 'Chat commands'}</a>
           <a class="text-action" href="#host-game">Host setup</a>
         </div>
       </div>
@@ -179,6 +187,7 @@ function detail([id, title, , description], next) {
     <section class="game-rules" id="how-to-play" aria-labelledby="play-title">
       <div class="game-orders">
         <div class="game-rule-heading"><h2 id="play-title">${id === 'climber' ? 'Survival rules' : 'How to play'}</h2>${gameToken(id)}</div>
+        ${guide.controls ? `<h3>Play the boss</h3>${guide.controls.map(line => `<p>${keys(line)}</p>`).join('')}<h3>Play in chat</h3>` : ''}
         <p>Send <code>!join</code> in Twitch chat and look for your name or number. Send one command per message. ${timing}</p>
         ${guide.finale ? `<p>${commands(guide.finale)}</p>` : ''}
       </div>

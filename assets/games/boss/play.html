@@ -8,57 +8,125 @@
 <!-- Game source and build instructions at https://github.com/getmymio/lyv/blob/main/design/concepts/boss-preview.mjs -->
 <style>
 *{box-sizing:border-box}
-body{background:#1a1233;color:#fff3d6;margin:0;font:15px/1.45 system-ui,sans-serif}
+[hidden]{display:none!important}
+:root{
+  color-scheme:dark;
+  --ink:#090c10;--iron:#272c31;--steel:#b9cad6;--mist:#e1e7e9;
+  --gold:#efb66f;--wax:#ffe4b4;--edge:#786956;--lit:#b6e1ff;
+  --cut:linear-gradient(#2a3035,#171b21);--seal:linear-gradient(#ffdb9d,#d19b58);
+}
+body{
+  margin:0;min-height:100vh;font:15px/1.45 system-ui,sans-serif;color:var(--mist);
+  background:radial-gradient(ellipse at 72% -15%,#22344277,transparent 52%),
+    radial-gradient(ellipse at -10% 90%,#8b3c1726,transparent 43%),var(--ink)
+}
 main{margin:auto;width:min(96vw,calc((100vh - 290px)*2.34));min-width:min(96vw,850px);max-width:1650px;padding:12px 0 18px}
 header,.tools,fieldset,figcaption,.journal,footer,form,#choices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 header,figcaption,.journal,footer{justify-content:space-between}
-h1{font:italic 900 clamp(26px,2.6vw,44px)/1.15 system-ui,sans-serif;letter-spacing:-.04em;margin:0}
-small,figcaption,footer{font-size:13px;font-weight:600}
-small{color:#d8ceff}
-button,input,select,fieldset{font:600 14px system-ui;color:inherit;background:transparent;border:1px solid #937ecd;border-radius:9px;margin:0;padding:9px 12px;min-height:44px}
+h1{margin:0;color:var(--wax);font:600 clamp(25px,2.4vw,38px)/1.15 Georgia,serif;letter-spacing:.07em;text-transform:uppercase;text-shadow:0 2px #000}
+small,figcaption,footer{font-size:13px;font-weight:500;color:var(--steel)}
+button,input,select,fieldset{font:600 14px system-ui;color:inherit;background:var(--cut);border:1px solid var(--edge);border-radius:2px;margin:0;padding:9px 12px;min-height:44px}
 button,select,label{cursor:pointer}
-fieldset{border:none;padding:0;gap:0}
+fieldset{border:none;background:none;padding:0;gap:0}
 fieldset label{position:relative}
 fieldset input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-fieldset span{display:block;padding:10px 14px;min-width:44px;text-align:center;border:1px solid #937ecd}
-fieldset label:first-of-type span{border-radius:9px 0 0 9px}
-fieldset label:last-of-type span{border-radius:0 9px 9px 0}
+fieldset span{display:grid;place-items:center;padding:9px 14px;min-width:44px;min-height:44px;text-align:center;border:1px solid var(--edge)}
 fieldset label+label span{border-left:0}
-button:hover,fieldset label:hover span{background:#4c3681}
-fieldset input:checked+span,form button{background:#ffe460;color:#211841;border-color:#ffe460}
-form button:hover{background:#fff3a8}
+button:hover,fieldset label:hover span,select:hover{color:var(--wax);background:#37312b;border-color:var(--gold)}
+fieldset input:checked+span{color:var(--wax);background:#382b20;box-shadow:inset 0 -3px var(--gold)}
+form button,#pause,#choices button:first-child{color:var(--ink);background:var(--seal);border-color:var(--wax);box-shadow:inset 0 0 0 2px #593b2177}
+form button:hover,#pause:hover,#choices button:first-child:hover{background:var(--wax)}
 button:disabled{cursor:default;opacity:.55}
-:focus-visible,fieldset input:focus-visible+span{outline:3px solid #54edff;outline-offset:2px}
+:focus-visible,fieldset input:focus-visible+span{outline:2px solid var(--lit);outline-offset:2px}
 .tools{font-size:14px;font-weight:600}
 .views{display:grid;grid-template-columns:minmax(0,256fr) minmax(0,81fr);gap:16px;margin-top:2px}
 figure{margin:0;min-width:0}
-figcaption{margin-bottom:4px}
-figcaption button{font-size:13px;min-height:44px;border:none;display:flex;align-items:center;gap:5px;padding:4px 0 4px 10px}
-canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 4px #352d221c}
-canvas.expanded,canvas:fullscreen{position:fixed;z-index:2;inset:0;height:100%;width:100%;object-fit:contain;background:#100a1e;border-radius:0}
-#close{position:fixed;z-index:3;right:10px;top:10px;background:#211841}
+figcaption{margin-bottom:5px}
+figcaption>span{font-size:13px;letter-spacing:.04em}
+figcaption::before{content:"";order:1;flex:1;height:1px;background:linear-gradient(90deg,#625543,#62554338)}
+figcaption button{order:2;background:none;font-size:13px;min-height:44px;border:none;padding:4px 0 4px 6px}
+.boss-face{display:block;aspect-ratio:1;background:var(--faces) no-repeat;background-size:300% 300%}
+#choose-fighter{order:-1;display:flex;align-items:center;gap:9px;min-width:218px;padding:1px 9px 1px 4px;margin-right:8px;text-align:left;border-block:1px solid var(--edge)}
+#choose-fighter strong,#fighters strong{display:block;font:700 16px Georgia,serif;color:var(--wax)}
+#choose-fighter small{font-size:12px}
+#portrait{width:40px}
+#choose-fighter::after{content:"";margin:0 3px 4px auto;width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg)}
+#roster{width:min(94vw,720px);max-height:94dvh;padding:clamp(12px,2vw,24px);color:var(--mist);background:linear-gradient(120deg,#1e282f,var(--ink) 60%);border:1px solid var(--edge)}
+#roster::backdrop{background:#03070bcc}
+#roster h2{margin:0;font:600 clamp(21px,2.4vw,28px) Georgia,serif;color:var(--wax)}
+#roster p{font-size:14px;color:var(--steel);margin:4px 0 16px}
+#fighters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#fighters button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;background:radial-gradient(ellipse at 45% 32%,#414950,#10141a 76%)}
+#fighters button:hover,#fighters button[aria-pressed=true]{background:radial-gradient(ellipse at 42% 32%,#795539,#1b1614 78%);border-color:var(--gold)}
+#fighters button[aria-pressed=true]{box-shadow:inset 0 -3px var(--gold)}
+#fighters .boss-face{width:clamp(48px,calc((88dvh - 450px)/3),108px);margin-bottom:2px}
+#fighters strong{font-size:19px}
+#fighters button>span:last-child{color:var(--gold);font-size:13px}
+#fighters button>small{font-size:12px}
+#roster #fighter-info{min-height:3em;color:var(--mist);margin:12px 0 0}
+@media(max-width:660px){
+  #fighters{gap:5px}
+  #fighters .boss-face{width:clamp(52px,9vh,78px);margin:0}
+  #fighters button{gap:1px;padding:5px 3px;overflow-wrap:anywhere}
+  #fighters button>span:last-child{font-size:12px}
+  #fighters strong{font-size:16px}
+  #fighters button>small{font-size:11px}
+}
+@media(max-width:550px),(min-width:660px) and (max-width:900px) and (max-height:510px){
+  figcaption #choose-fighter{min-width:0;flex:1;gap:6px;margin:0}
+  .views figure:first-child figcaption>span,.views figure:first-child figcaption::before{display:none}
+}
+canvas{display:block;width:100%;height:auto;box-shadow:0 0 0 1px var(--edge),0 7px 20px #0006}
+canvas.expanded,canvas:fullscreen{position:fixed;z-index:2;inset:0;height:100%;width:100%;object-fit:contain;background:var(--ink)}
+#close{position:fixed;z-index:3;right:10px;top:10px;background:var(--iron)}
 .journal{padding:15px 0 8px}
-#location{color:#25e3c3;font-size:15px}
-#status{flex:auto;font-size:14px}
+#identity{font:600 15px Georgia,serif;text-transform:uppercase;letter-spacing:.05em;color:var(--wax)}
+#location{color:var(--lit);font-size:15px}
+#status{flex:auto;font-size:14px;color:var(--steel)}
 form{flex:1 1 320px;max-width:540px}
-#message{flex:auto;min-width:90px;background:#211841;font:15px Consolas,monospace}
-#feedback{margin:3px 0 10px}
-#choices button{font:600 14px Consolas,monospace;background:#302352;min-height:44px}
-#choices button:hover{background:#51327c}
-footer{margin-top:18px;border-top:1px solid #7666a3;padding:14px 0}
-a{color:#54edff;text-underline-offset:3px}
+#message{flex:1;min-width:0;background:var(--iron);font:15px Consolas,monospace}
+#hints{margin:3px 0 10px}
+#feedback,#incoming{margin:0}
+#incoming{color:var(--wax);font-weight:650;font-variant-numeric:tabular-nums}
+#choices button{font:600 14px Consolas,monospace}
+footer{margin-top:18px;border-top:1px solid #574e42;padding:14px 0}
+a{color:var(--gold);text-underline-offset:3px}
 nav{display:flex;gap:15px;flex-wrap:wrap}
-#outcome{margin:0;font-weight:700;color:#ffe460}
-#choices button:first-child{color:#211841;background:#25e3c3;border-color:#25e3c3}
-#choices button:first-child:hover{background:#54edff}
-#message{min-width:0;flex:1}
-#message::placeholder{color:#c7b7ed}
+#outcome{margin:0;font-weight:700;color:var(--gold)}
+#message::placeholder{color:var(--steel)}
+#pad{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;user-select:none;-webkit-user-select:none}
+#pad button{padding:6px 2px;touch-action:none;-webkit-touch-callout:none;box-shadow:inset 0 2px #ffffff0d,inset 0 -3px #0004}
+#pad b{font:700 17px Georgia,serif;margin-right:5px;color:var(--gold)}
+#pad button:nth-child(-n+4) b{color:var(--lit)}
+#pad button.charged{border-color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+#pad button.active,#pad button:active{background:var(--seal);color:var(--ink);box-shadow:inset 0 2px 3px #0004}
+#pad button.active b,#pad button:active b{color:inherit}
+#combos{color:var(--steel);font-size:14px;font-weight:500;margin:7px 0 0;text-wrap:pretty}
+#combos b,#combos summary{color:var(--wax)}
+#combos summary{cursor:pointer;min-height:44px;padding:10px 0}
+#combos p{margin:0 0 5px}
+#combos summary span{white-space:nowrap}
+@media(min-width:901px) and (max-width:1160px){#pad b{display:block;margin:0}}
+canvas[tabindex="0"]{cursor:pointer}
+canvas[tabindex="0"]:focus{outline:2px solid var(--lit);outline-offset:1px}
+.boss .journal{display:flex;justify-content:start;gap:6px 14px}
+.boss #status{font-variant-numeric:tabular-nums}
+.boss #outcome{min-height:1.45em}
+@media(min-width:901px){
+  .boss section{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:8px}
+  .boss .journal,.boss #fighter{grid-column:1/-1}
+  .boss #outcome{grid-column:2;grid-row:2;font-size:13px}
+  .boss #hints{grid-column:1;grid-row:2;font-size:14px}
+}
 @media(min-width:901px) and (max-width:1130px),(min-width:901px) and (max-height:740px){
   .tools{gap:5px}
   fieldset span,.tools button,.tools select{padding:9px 7px}
   header small{font-size:11px}
   main{padding-top:4px}
-  #feedback{margin:0 0 6px}
+  #hints{margin:0 0 6px}
+  #combos{font-size:12px;margin-top:3px}
+  .boss .journal{padding:3px 0}
+  .boss #hints{font-size:13px}
   .dimensions{display:none}
   .journal{padding:6px 0;display:grid;grid-template-columns:auto auto 1fr 264px}
   .journal #location,.journal #status{font-size:13px}
@@ -69,12 +137,23 @@ nav{display:flex;gap:15px;flex-wrap:wrap}
   .tall{order:2;margin:12px auto 0;width:min(100%,410px)}
   footer{order:3}
   .tools{gap:6px}
+  .views figure:first-child{margin-top:5px}
   fieldset span{padding:10px 8px}
   .tools button{flex:auto}
   .journal{align-items:flex-start}
+  .boss #hints{min-height:3em;font-size:13px}
+  #pad{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #pad button{min-width:44px}
+  #pad button{font-size:12px}
+  #pad button b{line-height:1.25}
+  #pad b{display:block;margin:0;font-size:14px}
+  #combos{font-size:13px}
   form{flex-basis:100%;max-width:none}
   .tools button,.tools select{padding:8px}
   #status{flex-basis:100%}
+}
+@media(max-width:315px){
+  #pad{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(min-width:660px) and (max-width:900px) and (max-height:510px){
   main{display:grid;grid-template-columns:56fr 44fr;gap:0 14px;padding-top:5px}
@@ -83,20 +162,25 @@ nav{display:flex;gap:15px;flex-wrap:wrap}
   h1{font-size:19px}
   figure:first-child{align-self:start}
   section{min-width:0;font-size:13px}
+  .boss .journal{gap:2px 7px}
+  #pad{gap:3px}
+  #pad button{padding:2px}
   .journal{padding:8px 0;gap:4px}
   #status,#location{font-size:13px}
 }
 </style>
-<script defer src="boss-preview.bundle.js"></script>
+<script defer src="boss-preview.bundle.js?v=0.3.9"></script>
 </head>
 <body>
-<main>
+<main class="boss">
 <header>
-  <div><small><a href="../../../lyv/games/boss/">Lyv! game guide</a> &nbsp; / &nbsp; Browser demo · Simulated chat</small><h1>Boss, Catch!</h1></div>
+  <div class="title">
+    <small><a href="../../../lyv/games/boss/">Lyv! game guide</a> &nbsp; / &nbsp; Simulated chat</small><h1>Boss, Catch!</h1>
+  </div>
   <div class="tools">
     <fieldset aria-label="Play as">
-      <label><input type="radio" name="role" value="viewer" checked><span>Viewer</span></label>
-      <label><input type="radio" name="role" value="boss"><span>Boss</span></label>
+      <label><input type="radio" name="role" value="boss" checked><span>Boss</span></label>
+      <label><input type="radio" name="role" value="viewer"><span>Viewer</span></label>
     </fieldset>
     <span id="count">Players</span>
     <fieldset aria-labelledby="count">
@@ -104,33 +188,69 @@ nav{display:flex;gap:15px;flex-wrap:wrap}
       <label><input type="radio" name="players" value="20" checked><span>20</span></label>
       <label><input type="radio" name="players" value="99"><span>99</span></label>
     </fieldset>
-    <select id="speed" aria-label="Playback speed"><option value="0.5">½×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
+    <select id="speed" aria-label="Playback speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
     <button id="pause">Start</button>
-    <button id="skip">Next result</button>
+    <button id="skip" hidden>Next result</button>
     <button id="reset">Reset</button>
   </div>
 </header>
 <div class="views">
-  <figure><figcaption><span>Landscape<span class="dimensions"> · 1920 × 1080</span></span><button data-expand="wide" aria-label="Fullscreen landscape">Full screen ↗</button></figcaption><div id="wide"></div></figure>
+  <figure><figcaption>
+    <button id="choose-fighter" aria-haspopup="dialog" aria-controls="roster">
+      <span class="boss-face" id="portrait"></span>
+      <span><strong id="champion-name">Choose fighter</strong><small id="arena"></small></span>
+    </button>
+    <span>Landscape<span class="dimensions"> · 1920 × 1080</span></span><button data-expand="wide" aria-label="Fullscreen landscape">Full screen ↗</button>
+  </figcaption><div id="wide"></div></figure>
   <figure class="tall"><figcaption><span>Portrait<span class="dimensions"> · 1080 × 1920</span></span><button data-expand="tall" aria-label="Fullscreen portrait">Full screen ↗</button></figcaption><div id="tall"></div></figure>
 </div>
-<section aria-label="Local chat">
+<section aria-label="Game controls">
   <div class="journal">
     <strong id="identity"></strong><strong id="location"></strong>
     <span id="status"></span>
-    <form id="chat">
+    <form id="chat" hidden>
       <input id="message" aria-label="Local chat command" maxlength="64" autocomplete="off" spellcheck="false" placeholder="!cannon high hook">
       <button>Send</button>
     </form>
   </div>
-  <p id="outcome" role="status"></p><p role="status" id="feedback">Loading the arena…</p>
-  <div id="choices" role="group" aria-label="Send a command"></div>
+  <p id="outcome" role="status"></p>
+  <div id="hints"><p role="status" id="feedback">Loading the arena…</p><p id="incoming" hidden></p></div>
+  <div id="choices" role="group" aria-label="Send a command" hidden></div>
+  <div id="fighter">
+    <div id="pad" role="group" aria-label="Boss keys">
+      <button data-key="left"><b>←</b>Left</button>
+      <button data-key="right"><b>→</b>Right</button>
+      <button data-key="up"><b>↑</b>Jump</button>
+      <button data-key="down"><b>↓</b>Crouch</button>
+      <button data-key="a"><b>A</b>Jab</button>
+      <button data-key="s"><b>S</b>Kick</button>
+      <button data-key="d"><b>D</b>Heavy</button>
+      <button data-key="f"><b>F</b>Guard</button>
+      <button data-key="g"><b>G</b>Catch</button>
+      <button data-key="e"><b>E</b>Skill</button>
+      <button data-key="r"><b>R</b>Alt</button>
+      <button data-key="q" title="Shockwave · 100 meter"><b>Q</b>Super</button>
+    </div>
+    <details id="combos">
+      <summary>Move list · <span><b>E</b> <span id="signature"></span></span> · <span><b>R</b> <span id="alternate"></span></span> · <span><b>Q</b> Shockwave at 100</span></summary>
+      <p>Tap about 0.2 seconds apart. <b>A A S</b> Flurry covers both sides. <b>A S D</b> Skybreaker launches foes in front.</p>
+      <p><b>S A D</b> Gatecrash rams distant targets ahead at any height. <b>A D S</b> Heel Wheel clears low and mid attacks on both sides.</p>
+      <p>Double-tap ← or → to dash. <b>↓ + S</b> sweeps low. For a rush, tap <b>↓</b>, then <b>←</b> or <b>→</b>, then <b>D</b>.</p>
+      <p id="power-tips"></p>
+    </details>
+  </div>
 </section>
 <footer>
-  <span>Switch sides at any time. Changing player count restarts the match. No Twitch connection.</span>
+  <span>Changing fighter, side or crowd size starts a fresh match. No Twitch connection.</span>
   <nav aria-label="Guides"><a href="../../../lyv/games/boss/">Guide and videos</a><a href="../../../downloads/#download-lyv">Get Lyv!</a><a href="licenses.txt">Licences</a></nav>
 </footer>
 <button hidden id="close">Exit full screen</button>
 </main>
+<dialog id="roster" aria-labelledby="roster-title">
+  <header><h2 id="roster-title">Choose your fighter</h2><button id="close-roster">Close</button></header>
+  <p>Each fighter has a home arena and two special moves. Switching fighters restarts the match.</p>
+  <div id="fighters"></div>
+  <p id="fighter-info" aria-live="polite"></p>
+</dialog>
 </body>
 </html>

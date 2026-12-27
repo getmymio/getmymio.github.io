@@ -429,31 +429,29 @@ const wagons = `
   <g transform="translate(225 241) rotate(-8)">${token('wagons')}</g>
 `;
 
-// The circus cannon fires a bell into the giant’s waiting glove.
-const boss = `
-  ${earth(22,274,429)}
-  <g transform="translate(397 132) rotate(-18)">
-    <path d="M-37 36Q-82 0-63-38Q-56-50-40-45C-39-108 51-104 64-59Q78-26 43 42L45 90H-43Z"/>
-    ${cut('M-32 33Q-71 2-57-33Q-50-46-37-31L-25-15Q-47-78 11-82Q91-82 38 34Z',flame)}
-    ${cut('M-29-17Q-3-52 36-26Q-5-42-26-6L-16 15ZM-38 17L33 27L-31 24ZM-25-53Q-16-83 19-76Q-11-72-25-53Z',paper)}
-    ${cut('M-32 43H35V80H-34Z',paper)}
-    ${hatch(-29,77,7,8,7,-29)}
-  </g>
-  ${cut('M227 117L270 80L229 102L239 67L215 97L201 61L199 104ZM242 145L292 140L250 133L268 115L233 129Z',flame)}
-  ${cut('M243 99L285 75L252 99ZM247 123L301 98L279 114ZM222 70L239 36L240 55Z')}
-  <g transform="translate(312 72) rotate(16)">${token('boss')}</g>
-  <g transform="translate(96 208) rotate(-31)">
-    <path d="M0-36L118-29V-37H144V37H118V29L0 36A36 36 0 0 1 0-36Z"/>
-    ${cut('M-1-28L113-23V22L-1 28A28 28 0 0 1-1-28ZM125-30H137V30H125Z',flame)}
-    ${cut('M-10-24H6L-13 16Q-21 10-22 3ZM24-25H39L15 25H0ZM57-23H72L50 23H35ZM90-21H105L84 21H69Z',paper)}
-    ${cut('M-22 8L113 11V22L-2 28Q-20 24-22 8Z')}
-  </g>
-  <path d="M23 269L117 203L215 261L216 275H21Z"/>
-  ${cut('M150 235L201 265H150Z',paper)}
-  ${oval(111,233,44,44)}${oval(111,233,37,37,paper)}
-  ${repeat(8,i=>`<path transform="translate(111 233) rotate(${i*45})" d="M-4-38H4L6 0H-6Z"/>`)}
-  ${oval(111,233,17,17)}${oval(111,233,10,10,flame)}
-`;
+// Keep this list in the same order as the three-by-three Lyv! portrait sheet.
+const roster = [
+  ['jinra', 'Jinra', 'Hollow Bell', 'Bell Palm', 'Thunder Heel'],
+  ['vey', 'Vey', 'Jade Abyss', 'Ghost Step', 'Dusk Reversal'],
+  ['brann', 'Brann', 'The Red Quarry', 'Quarry Break', 'Chain Haul'],
+  ['sova', 'Soryn', 'The White Exile', 'Frost Veil', 'Rime Spear'],
+  ['raze', 'Razek', 'Furnace of Ash', 'Cinder Wheel', 'Slag Trail'],
+  ['varro', 'Varro', 'Crimson Reliquary', 'Blood Pact', 'Crimson Orbit'],
+  ['silt', 'Silt', 'The Drowned Sun', 'Riptide Rend', 'Sun Snare'],
+  ['morrow', 'Morrow', 'Wolfpine Pass', 'Moon Hunt', 'Pack Howl'],
+  ['orrin', 'Orrin', 'The Iron Verdict', 'Execution Arc', 'Last Appeal'],
+];
+
+const fighterList = `<section class="fighter-roster" id="fighters" aria-labelledby="fighters-title">
+  <h3 id="fighters-title">Choose a fighter</h3>
+  <p>Open any arena in your browser. Use <kbd>E</kbd> at 40 meter or <kbd>R</kbd> at 60. Open the move list to see which heights each attack covers.</p>
+  <nav aria-label="Fighters and arenas">${roster.map(([id, name, arena, skill, alternate], i) => `
+    <a href="./assets/games/boss/play.html?champion=${id}">
+      <span style="background-position:${i % 3 * 50}% ${Math.floor(i / 3) * 50}%" aria-hidden="true"></span>
+      <strong>${name}</strong><small>${arena}</small><small>E · ${skill}</small><small>R · ${alternate}</small>
+    </a>`).join('')}
+  </nav>
+</section>`;
 
 // A mill wheel dips beneath the arches carrying the first night tram.
 const millwater = `
@@ -533,8 +531,9 @@ const ferryHungry = `
   <g transform="translate(46 106) rotate(9)">${token('ferry-hungry')}</g>
 `;
 
-const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons, boss, millwater, 'empty-saddle': emptySaddle, 'ferry-hungry': ferryHungry};
+const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons, millwater, 'empty-saddle': emptySaddle, 'ferry-hungry': ferryHungry};
 
 export function gameScene(id) {
+  if (id === 'boss') return fighterList;
   return print('arcade-scene', 480, 305, scenes[id]);
 }
