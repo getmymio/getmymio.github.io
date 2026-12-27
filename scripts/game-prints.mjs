@@ -91,6 +91,10 @@ const emblems = {
   estate: 'M-20 0L0-17L20 0H14V14H3V3H-4V14H-15V0Z',
   tower: 'M-4-5A4 4 0 1 0 4-5A4 4 0 1 0 -4-5M-2 0L-8 16H8L2 0ZM0 5L3 12H-3ZM-8-13Q-20-5-8 3L-6 0Q-13-5-6-10ZM8-13Q20-5 8 3L6 0Q13-5 6-10Z',
   lastshop: 'M-14-13H12V-8H18Q16 0 6 1Q3 5 11 9V13H-12V9Q-4 5-8 0L-14-1ZM-12-9V-6H9V-9Z',
+  seal: 'M-13-5A13 13 0 1 0 13-5A13 13 0 1 0-13-5ZM-8-9L-3-6L0-12L3-6L8-9L6 0H-6ZM-10 6L-15 16L-8 14L-4 19L-1 10ZM10 6L15 16L8 14L4 19L1 10Z',
+  cork: 'M-7-17H7V-12H5V-6C22 1 15 17 0 17C-15 17-22 1-5-6V-12H-7ZM-2-12V-4Q-9-1-10 4Q-6 0 0 3T10 3Q9-1 2-4V-12Z',
+  aisle: 'M-19-5H19L14 13H-14ZM-11-1L-9 9H-6L-7-1ZM-2-1V9H2V-1ZM7-1L6 9H9L11-1ZM-14-7L-5-18L-2-16L-9-7ZM14-7L5-18L2-16L9-7Z',
+  wagons: 'M-18 5V-1Q-18-14-6-14H7Q18-14 18-1V5ZM-13 1H-4V-3Q-4-10-9-10Q-13-10-13-3ZM-14 12A5 5 0 1 0-4 12A5 5 0 1 0-14 12ZM4 12A5 5 0 1 0 14 12A5 5 0 1 0 4 12Z',
 };
 
 function token(id) {
@@ -332,7 +336,96 @@ const lastshop = `
   <g transform="translate(86 243) rotate(-9)">${token('lastshop')}</g>
 `;
 
-const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop};
+// Twin watchtowers flank the open gates. The fourth seal hangs from the arch.
+const seal = `
+  ${earth(27,276,431)}
+  ${oval(238,133,98,98,flame)}
+  ${repeat(6,i=>cut(`M104 ${81+i*15}h122l-117 5Z`,paper))}
+  <path d="M249 141V15H254V141Z"/>
+  ${cut('M254 23C301 46 319 7 367 27L338 42L365 63C323 47 296 83 254 58Z',flame)}
+  <path d="M251 44Q304 50 326 34Q302 56 251 50ZM30 275V218H61V190H414V225H455V275Z"/>
+  ${[75,321].map(x=>`<g transform="translate(${x} 0)">
+    <path d="M0 277V106L-10 95V48H10V65H28V47H47V65H64V48H84V95L74 106V277Z"/>
+    ${cut('M-3 75H77V87H-3ZM8 108H43V268H8Z',paper)}
+    ${cut('M52 108H66V268H52Z',flame)}
+    <path d="M19 137Q24 117 30 137V161H19ZM19 203Q24 183 30 203V227H19ZM5 177L44 172V180H5Z"/>
+    ${hatch(7,95,10,7,3,-6)}
+  </g>`).join('')}
+  <path d="M134 276V128H171V144H195V121H225V143H249V121H279V144H303V128H337V276H280V232Q279 198 235 179Q191 198 190 232V276Z"/>
+  ${cut('M144 154H326V162H144ZM146 172H202Q167 195 172 264H149ZM323 172H268Q303 195 298 264H321Z',paper)}
+  ${hatch(151,258,3,7,2,-34,ink)}${hatch(303,258,3,7,2,-34,ink)}
+  ${cut('M202 232Q204 205 235 192Q266 205 268 232L256 220V271L235 255L213 271V220Z',flame)}
+  <g transform="translate(235 214) scale(1.18)">${token('seal')}</g>
+`;
+
+// A cork pops free from a flask of swirling tonic.
+const cork = `
+  ${earth(37,275,408)}
+  <path d="M165 66H256V92H242V128C358 179 332 277 211 277C90 277 64 179 179 128V92H165Z"/>
+  ${cut('M172 73H249V84H172ZM188 93H233V134C341 183 318 268 211 268C103 268 80 183 188 134Z',paper)}
+  ${cut('M118 196C174 156 226 233 302 191C324 286 93 288 118 196Z',flame)}
+  ${cut('M196 103H227V130Q200 120 196 103ZM128 191Q139 167 181 151Q145 174 128 191ZM149 238Q236 265 286 218Q250 273 149 238Z')}
+  ${oval(154,208,10,10,paper)}${oval(180,224,5,5,paper)}
+  ${oval(249,171,11,11,flame)}${oval(222,146,5,5,flame)}
+  <g transform="translate(185 29) rotate(-17)">
+    <path d="M-30-16H30L21 19H-21Z"/>
+    ${cut('M-22-10H22L16 12H-16Z',flame)}
+    ${hatch(-15,12,6,5,6,-12,ink)}
+  </g>
+  ${cut('M133 86L62 69L74 53ZM150 53L105 11L132 18ZM260 52L294 6L310 14ZM270 68L341 36L334 55ZM270 83L322 95L318 106Z',flame)}
+  <path d="M105 262Q13 260 20 180Q102 184 105 262ZM318 243Q308 129 389 122Q398 185 318 243ZM315 255Q364 186 452 212Q419 275 315 255Z"/>
+  ${cut('M40 202L95 249Q54 226 40 202ZM331 215L377 139Q368 176 331 215ZM338 244L433 219Q398 239 338 244Z',paper)}
+  <g transform="translate(353 242) rotate(14)">${token('cork')}</g>
+`;
+
+// A baguette, apple and milk carton lean into a fast corner at checkout.
+const aisle = `
+  ${earth(38,274,410)}
+  ${cut('M27 144L124 131L128 146ZM49 172L133 165L137 172ZM21 207L148 189L156 203ZM75 236L132 221L136 230Z',flame)}
+  <g transform="translate(175 90) rotate(-25)">
+    <rect x="-32" y="-82" width="64" height="174" rx="32"/>
+    <rect x="-25" y="-75" width="50" height="156" rx="25" fill="${flame}"/>
+    ${repeat(4,i=>cut(`M-22 ${-40+i*24}q12-16 38-18q-10 14-38 18Z`,paper))}
+  </g>
+  <g transform="translate(322 89) rotate(15)">
+    <path d="M-44 82V-31L-21-55V-70H45V-55L56-31V82Z"/>
+    ${cut('M-37-23H19V77H-37ZM-32-31L-16-49H32L20-31Z',paper)}
+    ${cut('M27-23H49V77H27ZM-15-63H38V-56H-15Z',flame)}
+  </g>
+  <path d="M207 54Q243 37 258 66Q264 35 292 29Q287 63 259 72L260 91H253L252 72Q223 84 207 54Z"/>
+  ${oval(235,115,44,43)}${oval(273,115,43,43)}
+  ${oval(235,115,37,36,flame)}${oval(273,115,36,36,flame)}
+  ${cut('M209 107Q216 83 236 86Q218 94 209 107Z',paper)}
+  <path d="M35 60H98L114 104L404 93L368 193L155 210L162 228H355V239H151L88 72H35Z"/>
+  ${cut('M121 114L389 104L360 184L152 199Z',flame)}
+  ${repeat(10,i=>cut(`M${134+i*25} ${122-i}l17-1l${17-i*5} 62l-14 1Z`,paper))}
+  <path d="M137 151L373 140V147L137 159Z"/>
+  ${[177,329].map(x=>oval(x,253,22,22)+oval(x,253,12,12,paper)+oval(x,253,6,6)).join('')}
+  <g transform="translate(395 230) rotate(8)">${token('aisle')}</g>
+`;
+
+// A striped caravan rolls down to the landing. Both wheels have carved spokes.
+const wagons = `
+  ${earth(23,274,430)}
+  ${oval(369,104,76,76,flame)}
+  ${repeat(5,i=>cut(`M${327+i*7} ${97+i*14}h152l-145 5Z`,paper))}
+  <path d="M353 210L345 158L375 121L353 134L375 109L357 117L383 66L408 117L391 109L416 140L395 129L424 165L391 151L391 217ZM28 207L53 160L36 169L67 110L93 160L79 155L108 205Z"/>
+  <path d="M80 177V127Q78 44 151 44H280Q359 43 359 126V202L434 237L429 248L341 208H81Z"/>
+  ${cut('M151 52H277Q350 51 350 124V158H227V125Q227 72 190 52ZM90 162V129Q90 55 151 55Q217 55 217 129V162Z',paper)}
+  ${repeat(3,i=>cut(`M${196+i*41} 53h22q44 18 44 76v29h-22v-33q0-47-44-72Z`,flame))}
+  <path d="M110 171V128Q110 75 151 75Q194 75 194 128V171ZM89 151L219 149V165H89Z"/>
+  ${cut('M119 143V125Q119 86 150 86L138 141ZM184 143V125Q184 86 154 86L166 141ZM90 171H348V198H90Z',flame)}
+  ${hatch(103,192,29,8,6,-15,ink)}
+  ${[136,300].map(x=>`<g transform="translate(${x} 226)">
+    ${oval(0,0,48,48)}${oval(0,0,39,39,paper)}
+    ${repeat(8,i=>`<path transform="rotate(${i*45})" d="M-4-39H3L6 0H-6Z"/>`)}
+    ${oval(0,0,17,17)}${oval(0,0,9,9,flame)}
+  </g>`).join('')}
+  <path d="M32 63Q41 58 50 68Q55 50 82 54Q62 55 53 77Q44 65 32 63ZM70 31Q88 30 98 39Q109 17 133 21Q113 24 100 48Q88 35 70 31Z"/>
+  <g transform="translate(225 241) rotate(-8)">${token('wagons')}</g>
+`;
+
+const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons};
 
 export function gameScene(id) {
   return print('arcade-scene', 480, 305, scenes[id]);

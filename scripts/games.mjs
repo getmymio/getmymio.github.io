@@ -36,4 +36,8 @@ export const games = [
   ["nonogram", "Community Nonogram", "Puzzle", "Read a stained-glass grid and restore your assigned cell on fourteen different panes."],
   ["tower", "Dead Air Tower", "Survival", "Charge the rooftop radio to 100% before blackout. Protect your neighbours from the horde, or hunt them if you turn."],
   ["lastshop", "Last Shop Before the Boss", "Co-op", "Outfit a party of adventurers and keep them alive in battle. You have three rounds to defeat the Cinder King."],
+  ["seal", "The Fourth Seal", "Strategy", "Escort grain, hold the gate or pay a rival’s ransom to claim their next point. Win four cities and your court crowns its best surviving captain."],
+  ["cork", "The Crooked Cork", "Strategy", "Sell a silence potion to a courier who might need to ring the wedding bell. Earn the most silver and keep your brewing licence."],
+  ["aisle", "Aisle 99", "Co-op", "Five baskets block the milk delivery. Clear the queue or take the long way round, then get the shop through inspection and turn a profit."],
+  ["wagons", "Where the Wagons Were", "Cosy", "Bring a lost dog across the river, build a pond for a duck and follow clues to find the missing cook. Fill enough chairs at two stops to win."],
 ];

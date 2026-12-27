@@ -103,6 +103,11 @@
   padding-block: var(--section-space);
 }
 .game-intro, .race-lesson { align-items: center; padding-top: 16px; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); }
+.wide-lesson { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.wide-lesson .game-lesson { width: 100%; }
+.wide-lesson .actions { flex-wrap: wrap; }
+.wide-lesson .game-lesson figcaption { font: 600 15px var(--sans); color: var(--ink); gap: 8px; }
+.wide-lesson .game-lesson [role="group"] { margin-inline-start: auto; }
 .game-intro .eyebrow { color: var(--accent); font-size: 12px; }
 .game-clip figcaption, .game-clip [role="group"] {
   display: flex;
@@ -197,6 +202,7 @@
 @media (max-width: 940px) {
   .game-rules, .host-game { grid-template-columns: minmax(0,1fr); }
   .game-intro, .race-lesson { grid-template-columns: minmax(0,1fr) minmax(268px, 40%); }
+  .game-intro.wide-lesson { grid-template-columns: minmax(0,1fr); }
   .game-intro .actions { margin-top: 20px; flex-wrap: wrap; }
   .game-intro h1 { margin: 12px 0; }
   /* Keep the commands together above the tall portrait replay. */
@@ -214,6 +220,8 @@
   .game-guide h1, .game-directory h1 { font-size: clamp(36px, 10vw, 55px); }
   .game-clip a { padding: 0 10px; }
   .game-clip figcaption { font-size: 11px; }
+  .wide-lesson .game-lesson [role="group"] { margin-inline: 0; width: 100%; }
+  .wide-lesson .game-lesson [role="group"] a { flex: 1; }
   .game-guide .actions a { padding-inline: 13px; }
   .host-game li { padding-left: 0; }
   .host-game li::before { position: static; }

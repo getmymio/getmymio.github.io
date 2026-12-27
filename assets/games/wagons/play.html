@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>Where the Wagons Were · Lyv! browser demo</title>
+<!-- Game source and build instructions at https://github.com/getmymio/lyv/tree/v0.3.2/design/concepts -->
+<style>
+*{box-sizing:border-box}
+body{background:#f5f0e4;color:#1d3b35;margin:0;font:15px/1.45 system-ui,sans-serif}
+main{margin:auto;width:min(1780px,96vw);padding:18px 0}
+header,.tools,fieldset,figcaption,.journal,footer,form,#choices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,figcaption,.journal,footer{justify-content:space-between}
+h1{font:italic bold clamp(26px,2.6vw,44px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:0}
+small,figcaption,footer{font-size:13px;font-weight:600}
+small{color:#4c6258}
+button,input,select,fieldset{font:600 14px system-ui;color:inherit;background:transparent;border:1px solid #a6ab98;border-radius:9px;margin:0;padding:9px 12px;min-height:44px}
+button,select,label{cursor:pointer}
+fieldset{border:none;padding:0;gap:0}
+fieldset label{position:relative}
+fieldset input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:block;padding:10px 14px;min-width:44px;text-align:center;border:1px solid #a6ab98}
+fieldset label:first-of-type span{border-radius:9px 0 0 9px}
+fieldset label:last-of-type span{border-radius:0 9px 9px 0}
+fieldset label+label span{border-left:0}
+button:hover,fieldset label:hover span{background:#e6e3cf}
+fieldset input:checked+span,form button{background:#164b3e;color:#fffcef;border-color:#164b3e}
+form button:hover{background:#186d55}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible,fieldset input:focus-visible+span{outline:3px solid #b64c19;outline-offset:2px}
+.tools{font-size:14px;font-weight:600}
+.views{display:grid;grid-template-columns:minmax(0,256fr) minmax(0,81fr);gap:16px;margin-top:10px}
+figure{margin:0;min-width:0}
+figcaption{margin-bottom:4px}
+figcaption button{font-size:13px;min-height:44px;border:none;display:flex;align-items:center;gap:5px;padding:4px 0 4px 10px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 4px #352d221c}
+canvas.expanded,canvas:fullscreen{position:fixed;z-index:2;inset:0;height:100%;width:100%;object-fit:contain;background:#102121;border-radius:0}
+#close{position:fixed;z-index:3;right:10px;top:10px;background:#fff}
+.journal{padding:15px 0 8px}
+#location{color:#7d401f;font-size:15px}
+#status{flex:auto;font-size:14px}
+form{flex:1 1 320px;max-width:540px}
+#message{flex:auto;min-width:90px;background:#fffdf6;font:15px Consolas,monospace}
+#feedback{margin:3px 0 10px}
+#choices button{font:600 14px Consolas,monospace;background:#fffcf3;min-height:44px}
+#choices button:hover{background:#dcf0dc}
+footer{margin-top:18px;border-top:1px solid #babbab;padding:14px 0}
+a{color:#1d5849;text-underline-offset:3px}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+@media(max-width:900px){
+  main{width:94vw}
+  .views{display:contents}
+  header{margin-bottom:8px}
+  main{display:flex;flex-direction:column}
+  .tall{order:2;margin:12px auto 0;width:min(100%,410px)}
+  footer{order:3}
+  .tools{gap:6px}
+  .journal{align-items:flex-start}
+  form{flex-basis:100%;max-width:none}
+  .tools button,.tools select{padding:8px}
+  #status{flex-basis:100%}
+}
+</style>
+<script defer src="wagon-preview.bundle.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div><small><a href="../../../lyv/games/wagons/">Lyv! game guide</a> &nbsp; / &nbsp; Browser demo · Simulated chat</small><h1>Where the Wagons Were</h1></div>
+  <div class="tools">
+    <span id="count">Players</span>
+    <fieldset aria-labelledby="count">
+      <label><input type="radio" name="players" value="1"><span>1</span></label>
+      <label><input type="radio" name="players" value="20" checked><span>20</span></label>
+      <label><input type="radio" name="players" value="99"><span>99</span></label>
+    </fieldset>
+    <select id="speed" aria-label="Playback speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+    <button id="pause">Pause</button>
+    <button id="skip">Next stop</button>
+    <button id="reset">Reset</button>
+  </div>
+</header>
+<div class="views">
+  <figure><figcaption>Landscape · 1920 × 1080<button data-expand="wide" aria-label="Fullscreen landscape">Full screen ↗</button></figcaption><div id="wide"></div></figure>
+  <figure class="tall"><figcaption>Portrait · 1080 × 1920<button data-expand="tall" aria-label="Fullscreen portrait">Full screen ↗</button></figcaption><div id="tall"></div></figure>
+</div>
+<section aria-label="Local chat">
+  <div class="journal">
+    <strong>Wagon #1 · You</strong><strong id="location"></strong>
+    <span id="status"></span>
+    <form id="chat">
+      <input id="message" aria-label="Local chat command" maxlength="64" autocomplete="off" spellcheck="false" placeholder="!gift 1 bell">
+      <button>Send</button>
+    </form>
+  </div>
+  <p role="status" id="feedback">Loading the wagon route…</p>
+  <div id="choices" role="group" aria-label="Send a command"></div>
+</section>
+<footer>
+  <span>Changing player count starts a new trip. All other wagons play locally.</span>
+  <nav aria-label="Guides"><a href="../../../lyv/games/wagons/">Guide and videos</a><a href="../../../downloads/#download-lyv">Get Lyv!</a><a href="licenses.txt">Licences</a></nav>
+</footer>
+<button hidden id="close">Exit full screen</button>
+</main>
+</body>
+</html>

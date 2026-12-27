@@ -48,40 +48,44 @@
     });
   }
 
-  const video = document.getElementById('game-video');
-  if (!video) return;
+  function wireLayout(clip) {
+    const video = clip.querySelector('video');
+    const links = clip.querySelectorAll('[data-poster]');
+    const play = clip.querySelector('.clip-play');
 
-  const clip = video.closest('.game-clip');
-  const links = clip.querySelectorAll('[data-poster]');
-  const play = clip.querySelector('.clip-play');
-
-  // Both cameras follow the same round. Keep the viewer’s place when they switch.
-  function show(link) {
-    if (link.hasAttribute('aria-current')) return;
-    const resume = !video.paused;
-    const time = video.currentTime;
-    for (const item of links) item.removeAttribute('aria-current');
-    link.setAttribute('aria-current', 'true');
-    clip.classList.toggle('portrait', link === links[1]);
-    video.poster = link.dataset.poster;
-    video.src = link.href;
-    play.hidden = resume || time > 0;
-    if (time > 0) {
-      video.preload = 'metadata';
-      video.currentTime = time;
+    // Both cameras follow the same round. Keep the viewer’s place when they switch.
+    function show(link) {
+      if (link.hasAttribute('aria-current')) return;
+      const resume = !video.paused;
+      const time = video.currentTime;
+      for (const item of links) item.removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'true');
+      clip.classList.toggle('portrait', link === links[1]);
+      video.poster = link.dataset.poster;
+      const captions = video.querySelector('track[kind="captions"]')?.track;
+      const mode = captions?.mode;
+      video.src = link.href;
+      if (captions) captions.mode = mode;
+      play.hidden = resume || time > 0;
+      if (time > 0) {
+        video.preload = 'metadata';
+        video.currentTime = time;
+      }
+      if (resume) video.play().catch(() => { play.hidden = false; });
     }
-    if (resume) video.play().catch(() => { play.hidden = false; });
+    for (const link of links) {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+        event.preventDefault();
+        show(link);
+      });
+    }
+    if (matchMedia('(max-width: 600px) and (orientation: portrait)').matches) show(links[1]);
   }
-  for (const link of links) {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
-      event.preventDefault();
-      show(link);
-    });
-  }
-  if (matchMedia('(max-width: 600px) and (orientation: portrait)').matches) show(links[1]);
+  for (const clip of document.querySelectorAll('.game-clip')) wireLayout(clip);
 
   const invite = document.getElementById('chat-invite');
+  if (!invite) return;
   const copy = document.getElementById('copy-invite');
   const status = copy.nextElementSibling;
   copy.hidden = false;

@@ -75,7 +75,7 @@ const arrow = '<svg class="icon" aria-hidden="true"><use href="#arr"/></svg>';
 function gameShelf() {
   const genres = [...new Set(shelfGames.map(game => game[2]))].sort();
   return `<section class="wrap shelf" id="games" aria-labelledby="game-title">
-    <div class="shelf-header"><div><h2 id="game-title">Play with chat.</h2><p>Watch eight video guides, including three previews.</p></div>
+    <div class="shelf-header"><div><h2 id="game-title">Play with chat.</h2><p>Watch ${shelfGames.length} video guides and try the chat commands in rehearsal.</p></div>
       ${catchOfTheDay}
       <div class="browse-games" hidden>
         <select aria-label="Game genre"><option value="">All games</option>${genres.map(g => `<option>${g}</option>`).join('')}</select>

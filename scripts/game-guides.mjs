@@ -5,7 +5,8 @@ import { playbooks } from './playbooks.mjs';
 const arrow = '<svg class="icon" aria-hidden="true"><use href="#arr"/></svg>';
 const play = '<svg class="icon" aria-hidden="true"><use href="#play"/></svg>';
 const commands = text => text.replace(/\[(![^\]]+)\]/g, '<code>$1</code>');
-const featured = ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop']
+const dualTutorials = ['cork', 'aisle', 'wagons'];
+const featured = ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop', 'seal', ...dualTutorials]
   .map(id => games.find(game => game[0] === id));
 export const shelfGames = featured;
 
@@ -15,7 +16,7 @@ export function gameCard([id, title, genre, description], directory = false) {
   const image = `<img loading="lazy" alt="" width="640" height="360" src="./assets/lyv-games/${id}.webp">`;
   const label = directory ? guide.mode + ' · ' + guide.pace : genre;
   const card = `${guide ? `<span class="game-cover">${image}${play}</span>` : image}
-    <small>${guide?.preview ? `${guide.preview} · ${genre}` : label}</small><${heading}>${title}</${heading}><p>${description}</p>`;
+    <small>${label}</small><${heading}>${title}</${heading}><p>${description}</p>`;
   return `<article data-genre="${genre}">${guide
     ? `<a href="./lyv/games/${id}/">${card}</a>`
     : card}</article>`;
@@ -32,7 +33,7 @@ function directory() {
       <div>
         <h2 id="walkthrough-title">Set up Lyv! and explore eight games</h2>
         <p>Follow Matt from download to rehearsal, then connect Twitch and put the game on stream in OBS.</p>
-        <p>Lyv! v0.2.0 includes six games. The video also previews Dead Air Tower, Last Shop Before the Boss and the new survival rules for Rage Climber.</p>
+        <p>The full library has ${featured.length} games. See the guides below for The Fourth Seal, The Crooked Cork, Aisle 99 and Where the Wagons Were.</p>
         <a class="text-action" href="./downloads/#download-lyv">Get Lyv! ${arrow}</a>
       </div>
       <div>
@@ -49,17 +50,29 @@ function directory() {
 }
 
 function tutorial(id, label, poster, portrait = false) {
+  const overview = id === 'lyv-eight-games';
   const base = './assets/games/tutorials/' + id;
   const [width, height] = portrait ? [1080, 1920] : [1920, 1080];
   return `<div class="clip-frame${portrait ? ' tutorial-portrait' : ''}">
-    <video class="game-tutorial"${portrait ? '' : ' id="game-overview"'} controls playsinline
+    <video class="game-tutorial"${overview ? ' id="game-overview"' : dualTutorials.includes(id) ? ' id="game-tutorial"' : ''} controls playsinline
       preload="none" width="${width}" height="${height}" aria-label="${label}"
       poster="./assets/lyv-games/${poster}${portrait ? '-mobile' : ''}.webp" src="${base}.mp4">
       <track kind="captions" srclang="en" label="English" src="${base}.vtt" default>
-      ${portrait ? '' : `<track kind="chapters" srclang="en" label="Chapters" src="${base}.chapters.vtt">`}
+      ${!overview ? '' : `<track kind="chapters" srclang="en" label="Chapters" src="${base}.chapters.vtt">`}
       <a href="${base}.mp4">Open the video</a>
     </video>
     <button type="button" class="clip-play" aria-label="Play ${label}" hidden>${play}</button>
+  </div>`;
+}
+
+function layoutLinks(id, tutorial = false) {
+  const folder = tutorial ? 'tutorials' : 'clips';
+  const player = tutorial ? 'game-tutorial' : 'game-video';
+  const base = './assets/games/' + folder + '/' + id;
+  const poster = './assets/lyv-games/' + id;
+  return `<div role="group" aria-label="${tutorial ? 'Tutorial' : 'Gameplay'} video layout">
+    <a href="${base}.mp4" data-poster="${poster}.webp" aria-current="true" aria-controls="${player}">Landscape</a>
+    <a href="${base}-mobile.mp4" data-poster="${poster}-mobile.webp" aria-controls="${player}">Portrait</a>
   </div>`;
 }
 
@@ -69,10 +82,7 @@ function clip(id, title) {
   return `<figure class="game-clip">
     <figcaption>
       <span>Gameplay · Simulated chat</span>
-      <div role="group" aria-label="Gameplay video layout">
-        <a href="${base}.mp4" data-poster="${poster}.webp" aria-current="true" aria-controls="game-video">Landscape</a>
-        <a href="${base}-mobile.mp4" data-poster="${poster}-mobile.webp" aria-controls="game-video">Portrait</a>
-      </div>
+      ${layoutLinks(id)}
     </figcaption>
     <div class="clip-frame">
       <video id="game-video" controls playsinline preload="none" width="1920" height="1080" aria-label="${title} gameplay" aria-describedby="game-objective"
@@ -103,8 +113,8 @@ function raceGuide() {
 function setup(id, title, guide) {
   return `<section id="host-game" class="host-game" aria-labelledby="host-title">
     <div class="host-start">
-      <h2 id="host-title">${guide.preview ? 'Host the preview build' : 'Host in Lyv!'}</h2>
-      <a class="text-action" href="./downloads/#download-lyv">${guide.preview ? 'See current release' : 'Get Lyv!'} ${arrow}</a>
+      <h2 id="host-title">Host in Lyv!</h2>
+      <a class="text-action" href="./downloads/#download-lyv">Get Lyv! ${arrow}</a>
       <details>
         <summary>Give players private stats</summary>
         <p>During a live round, open <strong>Private player stats</strong>. With cloudflared installed, select <strong>Open temporary HTTPS link</strong>, then <strong>Copy player link</strong>. Share only that link with Twitch chat.</p>
@@ -130,27 +140,28 @@ function setup(id, title, guide) {
 
 function detail([id, title, , description], next) {
   const guide = playbooks[id];
+  const dual = dualTutorials.includes(id);
+  const wide = dual || id === 'seal';
   const timing = guide.seconds
     ? `The first main order starts a ${guide.seconds}-second timer at normal speed. Everyone acts together. Leave 1.1 seconds between messages. Your last valid order counts. Later turns can close early once everyone has chosen.`
     : 'Each player can act every 0.8 seconds.';
   return `<article class="wrap game-guide">
     <a href="./lyv/games/" class="all-games">${arrow} All video guides</a>
-    <header class="game-intro">
+    <header class="game-intro${wide ? ' wide-lesson' : ''}">
       <div>
         <p class="eyebrow">${guide.mode} · ${guide.pace}</p>
         <h1>${title}</h1>
         <p id="game-objective">${description}</p>
-        ${guide.preview ? `<p class="game-build-note"><strong>${guide.preview}.</strong> ${id === 'climber'
-          ? 'The main video shows the new survival rules. Using Lyv! v0.2.0? <a id="watch-race" href="#climber-race">Watch the race tutorial</a>.'
-          : 'This game is in development. The Lyv! v0.2.0 download doesn’t include it yet.'}</p>` : ''}
+        ${id === 'climber' ? '<p class="game-build-note">Playing the original race in Lyv! v0.2.0? <a id="watch-race" href="#climber-race">Watch the race tutorial</a>.</p>' : ''}
         <div class="actions">
-          <a class="button" href="#how-to-play">Chat commands</a>
+          ${id === 'wagons' ? '<a class="button primary" href="./assets/games/wagons/play.html">Try in browser</a>' : ''}
+          <a class="${id === 'wagons' ? 'text-action' : 'button'}" href="#how-to-play">Chat commands</a>
           <a class="text-action" href="#host-game">Host setup</a>
         </div>
       </div>
-      <figure class="game-lesson">
-        <figcaption>How to play with Matt <span>English CC</span></figcaption>
-        ${tutorial(id, 'How to play ' + title, id, true)}
+      <figure class="game-lesson${dual ? ' game-clip' : ''}">
+        <figcaption>How to play with Matt <span>English CC</span>${dual ? layoutLinks(id, true) : ''}</figcaption>
+        ${tutorial(id, 'How to play ' + title, id, !wide)}
       </figure>
     </header>
     ${id === 'climber' ? raceGuide() : ''}
@@ -183,7 +194,7 @@ function detail([id, title, , description], next) {
 export const gamePages = {
   'lyv/games': {
     title: 'Lyv! game guides for Twitch',
-    description: 'Watch eight Lyv! tutorials with English captions, learn Twitch chat commands and run a round in OBS.',
+    description: `Watch ${featured.length} Lyv! tutorials with English captions, learn Twitch chat commands and run a round in OBS.`,
     assets: ['game-guide'],
     render: directory,
   },

@@ -33,6 +33,37 @@ test('chapter controls wait for cues and play the selected time in the existing 
   assert.equal(form.hidden, true);
 });
 
+test('changing tutorial orientation keeps the playhead, captions and separate replay intact', async () => {
+  const script = await readFile(new URL('../assets/game-guide.js', import.meta.url), 'utf8');
+  const players = ['lesson', 'replay'].map(id => {
+    const track = { mode: 'showing' };
+    const video = {
+      currentTime: 23, paused: false, querySelector: () => ({track}),
+      set src(url) { this.url = url; this.currentTime = 0; this.paused = true; track.mode = 'disabled'; },
+      async play() { this.paused = false; },
+    };
+    const links = ['wide', 'tall'].map((layout, i) => Object.assign(new EventTarget(), {
+      current: i === 0, href: id + '-' + layout + '.mp4', dataset: {poster: layout + '.webp'},
+      hasAttribute() { return this.current; },
+      setAttribute() { this.current = true; },
+      removeAttribute() { this.current = false; },
+    }));
+    return { video, track, links, classList: { toggle() {} }, querySelectorAll: () => links,
+      querySelector: selector => selector === 'video' ? video : {} };
+  });
+  const document = { querySelectorAll: s => s === '.game-clip' ? players : [], getElementById: () => null };
+  runInNewContext(script, { document, matchMedia: () => ({ matches: false }) });
+  const [lesson, replay] = players;
+  const click = Object.assign(new Event('click', { cancelable: true }), { button: 0 });
+  assert.equal(lesson.links[1].dispatchEvent(click), false);
+  assert.equal(lesson.video.url, 'lesson-tall.mp4');
+  assert.equal(lesson.video.currentTime, 23);
+  assert.equal(lesson.video.paused, false);
+  assert.equal(lesson.track.mode, 'showing');
+  assert.equal(replay.video.url, undefined);
+  assert.equal(replay.links[0].current, true);
+});
+
 test('narration and gameplay take turns, and a finished video can replay', async () => {
   const script = await readFile(new URL('../assets/game-guide.js', import.meta.url), 'utf8');
   const players = Array.from({ length: 2 }, () => Object.assign(new EventTarget(), {
@@ -45,7 +76,10 @@ test('narration and gameplay take turns, and a finished video can replay', async
   const race = Object.assign(new EventTarget(), { open: false, querySelector: () => tutorial });
   const link = new EventTarget();
   const ids = { 'climber-race': race, 'watch-race': link };
-  runInNewContext(script, { document: { querySelectorAll: () => players, getElementById: id => ids[id] } });
+  runInNewContext(script, { document: {
+    querySelectorAll: selector => selector === '.clip-frame video' ? players : [],
+    getElementById: id => ids[id],
+  } });
   link.dispatchEvent(new Event('click'));
   assert.equal(race.open, true);
   tutorial.nextElementSibling.dispatchEvent(new Event('click'));

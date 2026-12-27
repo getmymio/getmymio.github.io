@@ -82,10 +82,11 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
   assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.mp4"/);
   assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.vtt"/);
   const ids = [...library.matchAll(/href="\.\.\/\.\.\/lyv\/games\/([a-z]+)\/"/g)].map(match => match[1]);
-  assert.equal(ids.length, 8);
+  assert.equal(ids.length, 12);
+  const overviewIds = new Set(['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop']);
   const chapters = await read('assets/games/tutorials/lyv-eight-games.chapters.vtt');
   assert.match(chapters, /^\uFEFF?WEBVTT\b/);
-  assert.ok(chapters.split('-->').length - 1 >= ids.length + 1, 'Include setup and every game');
+  assert.ok(chapters.split('-->').length - 1 >= overviewIds.size + 1, 'Include setup and the eight games in the original overview');
   for (const id of ['lyv-eight-games', 'climber-race', ...ids]) {
     const captions = await read(`assets/games/tutorials/${id}.vtt`);
     assert.match(captions, /^\uFEFF?WEBVTT\b[\s\S]*?-->\s*[0-9:.]+[^\n]*\n\S/, id);
@@ -95,7 +96,7 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
     assert.ok(shelf.includes(`../lyv/games/${id}/`));
     const page = documents.get(`lyv/games/${id}/index.html`);
     const title = page.match(/<h1>([^<]+)<\/h1>/)[1];
-    assert.ok(chapters.includes(title), `Missing chapter for ${title}`);
+    if (overviewIds.has(id)) assert.ok(chapters.includes(title), `Missing chapter for ${title}`);
     const [player] = page.match(/<video\b[^>]*\bid="game-video"[^>]*>/) ?? [];
     assert.ok(player?.includes(`src="../../../assets/games/clips/${id}.mp4"`));
     assert.ok(player.includes(`poster="../../../assets/lyv-games/${id}.webp"`));
@@ -114,6 +115,20 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
     invitations.add(invitation);
   }
   assert.equal(invitations.size, ids.length);
+});
+
+test('the wagon demo runs locally with no chat connection and links back to its guide', async () => {
+  const demo = 'assets/games/wagons/play.html';
+  const page = documents.get('lyv/games/wagons/index.html');
+  assert.ok(references(page).includes('../../../' + demo));
+  const html = await read(demo);
+  assert.ok(html.includes("connect-src 'none'"));
+  assert.match(html, /Simulated chat/);
+  assert.match(html, /href="\.\.\/\.\.\/\.\.\/lyv\/games\/wagons\/"/);
+  for (const link of references(html)) {
+    await assertPublicFile(localResource(new URL('https://example.test/project/'),demo,link));
+  }
+  new Script(await read('assets/games/wagons/wagon-preview.bundle.js'));
 });
 
 function downloadCard(product) {
@@ -212,7 +227,7 @@ test('the game library and the voice previews ship with their own media and cont
   const lyv = documents.get('lyv/index.html');
   const yap = documents.get('yap/index.html');
   const art = references(lyv).filter(url => url.includes('/lyv-games/'));
-  assert.equal(new Set(art).size, 8);
+  assert.equal(new Set(art).size, 12);
   for (const mode of ['poll', 'quiz', 'lake']) {
     assert.ok(lyv.includes('data-view="' + mode + '"') && lyv.includes('data-screen="' + mode + '"'));
   }

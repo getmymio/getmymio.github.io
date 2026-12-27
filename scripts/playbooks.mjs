@@ -56,7 +56,6 @@ export const playbooks = {
   climber: {
     pace: '28 ledges',
     mode: 'Survival climb',
-    preview: 'Survival preview',
     opener: '!climb right',
     steps: [
       ['Pick a ridge', 'Send [!climb right] for one hop now and two more, four seconds apart. A new move replaces the remaining hops. Fall below the red line and you’re out. Spend two stamina on [!vault left] to gain two ledges when the line gets close.'],
@@ -70,7 +69,6 @@ export const playbooks = {
   tower: {
     pace: '4 minutes',
     mode: 'Survival horror',
-    preview: 'Game preview',
     opener: '!power',
     steps: [
       ['Find your window', 'The first resident starts the clock. Type [!me] to highlight your room. You start cranking the radio. Every six seconds, the signal grows with the share of survivors on [!power]. Keep someone on the radio during repairs.'],
@@ -84,7 +82,6 @@ export const playbooks = {
   lastshop: {
     pace: 'Up to 3 rounds',
     mode: 'Co-op workshop',
-    preview: 'Game preview',
     opener: '!ward',
     steps: [
       ['Stock the shop', 'Use [!me] to find your bench. You have 42 seconds to prepare. Send [!ward] for shields against Iron antlers. The party also needs [!forge] for blades, [!brew] for potions and [!rune] for armour-piercing runes.'],
@@ -94,6 +91,58 @@ export const playbooks = {
     invite: 'The Cinder King is charging! Type !join to take a bench. We need !ward for shields and !brew for potions. Who’s forging blades with !forge?',
     host: 'Call out the priority order at the start of each round. Make shields for Iron antlers, runes for Ashen curse and blades for Crown of fire. Filling that order cuts the King’s resistance. Ask spare hands to switch to the lowest stock.',
     help: '[!shop] reports the party’s health and current stock.',
+  },
+  seal: {
+    pace: 'Up to 7 cities',
+    mode: 'Rival courts',
+    opener: '!escort',
+    steps: [
+      ['Find your banner', 'Type [!me] to find your regiment in the Stag or Raven court. At Mainz, send [!escort] to bring grain across the river. The crossing takes 25 seconds. Your order repeats until you change it.'],
+      ['Hold the gate', 'Switch to [!guard] for the first assault. Grain feeds the guards. Once they pin the enemy, [!flank] sends your company around to attack the camp. The court with the most points after the assault wins the seal.'],
+      ['Buy a favour', 'A rout wounds a captain. A second leaves them captive for 25 seconds. Spend your one pardon with [!ransom 17] to free captain 17. Their next point goes to your court, even if they fight for your rival. The first court to four seals crowns its highest-scoring survivor.'],
+    ],
+    invite: 'Stag or Raven? Type !join to take a banner. We need !escort for grain and !guard at the gate. Who would spend their only pardon on a rival?',
+    host: 'Try Europe first. Call out the next job before the 25-second countdown ends. When a banner breaks, read its number aloud. A ransom can take five seconds to settle. Playing solo? Your court spends your pardon automatically on your first rescue.',
+    help: '[!court] reports the election. [!me] highlights your banner.',
+  },
+  cork: {
+    pace: '10 sales',
+    mode: 'Potion market',
+    opener: '!brew hush',
+    steps: [
+      ['Choose a dose', 'At the wedding, send [!brew hush] to help the courier slip past the guard. You earn four silver, or six on commission. A full dose pays seven but lasts longer. If the current ticket is 41, try [!brew hush back 41].'],
+      ['Watch for returns', 'Two orders later, the courier may need to ring the bell. If your potion still keeps him quiet and the ticket now reads 43, reserve a recall with [!recall 43]. It costs five silver. You have two recall slips for the night.'],
+      ['Mend a rival’s bottle', 'On ticket 43, offer [!mend 17 43] to help stall 17. A successful repair spends your pearl and earns two silver. Two citations close a stall. After the final returns, the richest licensed brewer with a sale wins. Playing solo? Aim for 55 silver.'],
+    ],
+    invite: 'The courier needs a silence potion. Will it wear off before he rings the wedding bell? Type !join to claim a stall, then !me to find it. Watch for bottles coming back!',
+    host: 'Read the current ticket and the guest’s next possible jobs before each sale. Invite chat to compare the safe recipe with the higher offer. Choose 40 seconds per order for a slower stream. The final five seconds give delayed messages time to arrive.',
+    help: '[!help] lists recipes for the current ticket. [!me] highlights your stall.',
+  },
+  aisle: {
+    pace: '6 minutes',
+    mode: 'Co-op supermarket',
+    opener: '!till 2 express',
+    steps: [
+      ['Clear the crossing', 'Type [!me] to find your apron. Send [!till 2 express] to serve customers with one item first. Three quick sales leave room for the milk to cross. If the queue looks too long, book the detour with [!stock 4 long] before dispatch.'],
+      ['Follow the milk', 'Unload Dock B with [!dock B], move the pallet with [!lift B] and fill the dairy shelf with [!stock 4]. If the shelf count looks wrong, check it with [!count 4]. After three jobs, try [!perk wheels] for faster detours.'],
+      ['Pass inspection', 'Match the notice on screen. Use [!label 4] for a wrong dairy price or [!clear E] for a blocked exit. Handle at least five cases, sell 75% or more of the order and finish with a profit. Keep one worker on shift and clear every notice before closing.'],
+    ],
+    invite: 'Milk is stuck behind five baskets! Type !join for an apron. Who can take !till 2 express while we unload the truck with !dock B?',
+    host: 'Choose Crew for a first shift. Ask one person to watch Till 2 and another to follow the milk. Playing solo? Start with [!till 2 express] to handle both jobs. Call out the shelf or dock number whenever a notice appears.',
+    help: '[!me] highlights your apron. [!help] shows the current priorities.',
+  },
+  wagons: {
+    pace: '6 minutes',
+    mode: 'Co-op caravan',
+    opener: '!join',
+    steps: [
+      ['Choose a gift', 'Use the ticket number on screen, even after a restart. On ticket 1, send [!gift 1 bell] to call the dog and keep the lamp. Use [!row 1] to ferry the dog across, or [!lend 1] to rescue both guests if a neighbour gave the lamp.'],
+      ['Make a duck pond', 'While gifts are open, send [!fish 1] for a reed. After six seconds, send [!plant 1] for a bloom. Wait for your keeper to return, then try [!build 1 pond]. A wild duck moves in beside your wagon. Only rescued guests fill chairs.'],
+      ['Bring supper home', 'Match each guest’s clue to a landmark. A flour wheel on ticket 1 means [!trail 1 mill]. Give a gift at each new stop. In the orchard, try [!water 2] then [!pick 2]. At the lighthouse, use [!beam 3 post] if the sign shows the post. Meet the chair target twice to win, or three times for a lantern parade.'],
+    ],
+    invite: 'A little dog needs a bell on both banks. Send !join for a wagon, then !me to find it. Who will give the bell and who will keep theirs?',
+    host: 'Choose Cooperative. Read the ticket aloud and invite two players to give opposite gifts. If both give the same tool or someone plays solo, try [!echo 1] after the gift on ticket 1. Call out the new number at each stop. Bring all three dishes to supper to meet the missing cook.',
+    help: '[!me] highlights your wagon. [!help] shows orders for this stop.',
   },
   dungeon: {
     pace: 'Up to 60 turns',

@@ -3,10 +3,10 @@ import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { renderPage, pageNames } from '../scripts/pages.mjs';
 
-test('all eight Lyv guides lead with a captioned tutorial and keep gameplay separate', async () => {
+test('all twelve Lyv guides lead with a captioned tutorial and keep gameplay separate', async () => {
   const library = await renderPage('lyv/games');
   const ids = [...library.matchAll(/href="\.\.\/\.\.\/lyv\/games\/([a-z]+)\/"/g)].map(match => match[1]);
-  assert.deepEqual(ids, ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop']);
+  assert.deepEqual(ids, ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop', 'seal', 'cork', 'aisle', 'wagons']);
   assert.match(library, /<track kind="chapters"[^>]*src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.chapters\.vtt"/);
   assert.match(library, /<form id="game-chapters" hidden>/);
   assert.match(library, /<label for="chapter-choice">Chapter<\/label>\s*<select id="chapter-choice"/);
@@ -22,13 +22,17 @@ test('all eight Lyv guides lead with a captioned tutorial and keep gameplay sepa
     assert.doesNotMatch(html, /class="game-short"|\bundefined\b|\blyv-six-games\b/);
     if (!i) continue;
     assert.doesNotMatch(html, /kind="chapters"|id="game-chapters"/);
-    assert.match(tutorial, /width="1080" height="1920"/);
+    const wide = ['seal', 'cork', 'aisle', 'wagons'].includes(id);
+    assert.match(tutorial, wide ? /width="1920" height="1080"/ : /width="1080" height="1920"/);
+    const paired = wide && id !== 'seal';
+    assert.equal(html.includes('aria-label="Tutorial video layout"'), paired);
+    assert.equal(html.includes(`assets/games/tutorials/${id}-mobile.mp4`), paired);
     assert.match(tutorial, /aria-label="How to play /);
     assert.ok(html.includes(`href="../../../lyv/games/${ids[i % ids.length]}/"`), id);
     assert.match(html, /id="game-video"/);
     assert.match(html, /Start live round.*?OBS sources.*?Copy 16:9 link.*?Copy 9:16 link.*?Show on OBS/s);
     assert.equal(html.includes('id="climber-race"'), id === 'climber');
-    assert.equal(html.includes('class="game-build-note"'), ['climber', 'tower', 'lastshop'].includes(id));
+    assert.doesNotMatch(html, /Host the preview build|This game is in development/);
   }
 });
 
