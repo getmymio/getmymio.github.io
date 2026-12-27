@@ -216,7 +216,7 @@ export const playbooks = {
       [53.533, 'First departure'],
     ],
     steps: [
-      ['Claim a block', 'Spend your two starting credits on [!build mill] for bread, [!build works] for power or [!build depot] for road access. [!build kiln] makes bricks for track and terraces. Find your address with [!me].'],
+      ['Claim a block', 'Spend your two starting credits on [!build mill] for bread, [!build works] for power or [!build depot] for road access. [!build kiln] makes bricks for track and terraces. Send [!me] to mark your roof. The numbers beside your address show lit floors and total floors.'],
       ['Light the lofts', 'Queue [!floor 2] for two credits. You earn one every 30 seconds. Each loft needs bread, power and road access. Use [!upgrade] to double output. A mill can [!fit dynamo] then [!mode power]. A kiln can [!fit oven] then [!mode bread] to feed the flats.'],
       ['Finish the tram', 'At 4:00 left, send [!works tram] to lay track for two credits. Once your ward has track, add a station clock with [!works clock]. If supplies allow, build [!floor 3] to cover a neighbour’s shortfall.'],
     ],

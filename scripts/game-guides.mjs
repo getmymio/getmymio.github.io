@@ -7,7 +7,7 @@ const play = '<svg class="icon" aria-hidden="true"><use href="#play"/></svg>';
 const commands = text => text.replace(/\[(![^\]]+)\]/g, '<code>$1</code>');
 const keys = text => text.replace(/\[([^\]]+)\]/g, '<kbd>$1</kbd>');
 const dualTutorials = ['cork', 'aisle', 'wagons', 'boss', 'millwater', 'empty-saddle', 'ferry-hungry'];
-const mediaRevisions = { boss: '0.3.9-moves', cork: '0.3.9' };
+const mediaRevisions = { boss: '0.3.9-moves', cork: '0.3.9', millwater: '0.3.10' };
 const mediaVersion = id => mediaRevisions[id] ? '?v=' + mediaRevisions[id] : '';
 const lessonPoster = id => id === 'boss' ? 'boss-guide' : id;
 const featured = [

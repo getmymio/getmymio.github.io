@@ -98,7 +98,7 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
     const title = page.match(/<h1>([^<]+)<\/h1>/)[1];
     if (overviewIds.has(id)) assert.ok(chapters.includes(title), `Missing chapter for ${title}`);
     const [player] = page.match(/<video\b[^>]*\bid="game-video"[^>]*>/) ?? [];
-    const version = id === 'boss' ? '?v=0.3.9-moves' : id === 'cork' ? '?v=0.3.9' : '';
+    const version = id === 'boss' ? '?v=0.3.9-moves' : id === 'cork' ? '?v=0.3.9' : id === 'millwater' ? '?v=0.3.10' : '';
     assert.ok(player?.includes(`src="../../../assets/games/clips/${id}.mp4${version}"`));
     assert.ok(player.includes(`poster="../../../assets/lyv-games/${id}.webp${version}"`));
     assert.ok(references(page).includes(`../../../assets/games/clips/${id}-mobile.mp4${version}`));
@@ -199,7 +199,13 @@ test('Boss, Catch! chapter links target the captioned keyboard lesson, including
 
 test('Millwater teaches the two-part repair and links each chapter to the captioned film', async () => {
   const page = documents.get('lyv/games/millwater/index.html');
-  const cues = [...page.matchAll(/tutorials\/millwater\.mp4#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
+  const demo = await read('assets/games/millwater/play.html');
+  assert.ok(demo.includes('millwater-preview.bundle.js?v=0.3.10'));
+  assert.ok(demo.includes("img-src 'self'"));
+  for (const atlas of ['land','homes','industry','terraces']) {
+    await assertPublicFile('assets/games/millwater/millwater-' + atlas + '.webp');
+  }
+  const cues = [...page.matchAll(/tutorials\/millwater\.mp4\?v=0\.3\.10#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
   assert.equal(cues.length, 9);
   assert.ok(cues.every(([_, time], i) => +time < 60 && (!i || +time > +cues[i - 1][1])));
   for (const order of ['!build mill', '!floor 2', '!works tram', '!mode power', '!mode bread']) {
@@ -322,7 +328,7 @@ test('each app links to its current setup path, source archive and first run', (
     assert.equal(primary, download);
     if (app === 'lyv') {
       const [major, minor, patch] = version.slice(1).split('.').map(Number);
-      assert.ok(major > 0 || minor > 3 || (minor === 3 && patch >= 9), 'The updated Crooked Cork and Boss, Catch! need Lyv v0.3.9 or newer');
+      assert.ok(major > 0 || minor > 3 || (minor === 3 && patch >= 10), 'The updated Millwater needs Lyv v0.3.10 or newer');
       assert.equal(primary, `https://github.com/getmymio/lyv/releases/download/${version}/Lyv-Windows-x64.zip`);
       assert.match(card, /Windows x64.*?Portable ZIP/s);
       assert.match(card, /Node\.js 22 or newer.*?npm start/s);
