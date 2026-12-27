@@ -82,7 +82,7 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
   assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.mp4"/);
   assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.vtt"/);
   const ids = [...library.matchAll(/href="\.\.\/\.\.\/lyv\/games\/([a-z]+)\/"/g)].map(match => match[1]);
-  assert.equal(ids.length, 12);
+  assert.equal(ids.length, 13);
   const overviewIds = new Set(['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop']);
   const chapters = await read('assets/games/tutorials/lyv-eight-games.chapters.vtt');
   assert.match(chapters, /^\uFEFF?WEBVTT\b/);
@@ -117,18 +117,29 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
   assert.equal(invitations.size, ids.length);
 });
 
-test('the wagon demo runs locally with no chat connection and links back to its guide', async () => {
-  const demo = 'assets/games/wagons/play.html';
-  const page = documents.get('lyv/games/wagons/index.html');
-  assert.ok(references(page).includes('../../../' + demo));
-  const html = await read(demo);
-  assert.ok(html.includes("connect-src 'none'"));
-  assert.match(html, /Simulated chat/);
-  assert.match(html, /href="\.\.\/\.\.\/\.\.\/lyv\/games\/wagons\/"/);
-  for (const link of references(html)) {
-    await assertPublicFile(localResource(new URL('https://example.test/project/'),demo,link));
-  }
-  new Script(await read('assets/games/wagons/wagon-preview.bundle.js'));
+for (const [id, bundle] of [['wagons', 'wagon-preview'], ['boss', 'boss-preview']]) {
+  test(`the ${id} demo works offline and links back to its guide`, async () => {
+    const demo = `assets/games/${id}/play.html`;
+    const page = documents.get(`lyv/games/${id}/index.html`);
+    assert.ok(references(documents.get('lyv/games/index.html')).includes('../../' + demo));
+    assert.ok(references(page).includes('../../../' + demo));
+    const html = await read(demo);
+    assert.ok(html.includes("connect-src 'none'"));
+    assert.match(html, /Simulated chat/);
+    assert.ok(references(html).includes(`../../../lyv/games/${id}/`));
+    for (const link of references(html)) {
+      await assertPublicFile(localResource(new URL('https://example.test/project/'), demo, link));
+    }
+    new Script(await read(`assets/games/${id}/${bundle}.bundle.js`));
+  });
+}
+
+test('Boss, Catch! chapter links target the captioned lesson, including without JS', () => {
+  const page = documents.get('lyv/games/boss/index.html');
+  const cues = [...page.matchAll(/tutorials\/boss\.mp4#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
+  assert.ok(cues.length >= 3);
+  assert.ok(cues.every((match, i) => !i || +match[1] > +cues[i - 1][1]));
+  assert.match(page, /id="game-tutorial"/);
 });
 
 function downloadCard(product) {
@@ -227,7 +238,7 @@ test('the game library and the voice previews ship with their own media and cont
   const lyv = documents.get('lyv/index.html');
   const yap = documents.get('yap/index.html');
   const art = references(lyv).filter(url => url.includes('/lyv-games/'));
-  assert.equal(new Set(art).size, 12);
+  assert.equal(new Set(art).size, 13);
   for (const mode of ['poll', 'quiz', 'lake']) {
     assert.ok(lyv.includes('data-view="' + mode + '"') && lyv.includes('data-screen="' + mode + '"'));
   }
@@ -281,6 +292,11 @@ test('local fragments and deep links reach the right published page', async () =
       const url = new URL(reference, new URL(owner, base));
       if (url.origin !== base.origin || !url.hash) continue;
       const destination = reference.startsWith('#') ? owner : localResource(base, owner, reference);
+      if (destination.endsWith('.mp4')) {
+        await assertPublicFile(destination);
+        assert.match(url.hash, /^#t=\d+(?:\.\d+)?$/, owner + ': invalid cue ' + reference);
+        continue;
+      }
       const available = url.hash.startsWith('#guide/')
         ? destination === 'guides/index.html' && guideIds.has(url.hash.slice('#guide/'.length))
         : ids.get(destination)?.has(url.hash.slice(1));

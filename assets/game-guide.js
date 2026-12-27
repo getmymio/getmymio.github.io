@@ -40,6 +40,20 @@
     });
   }
 
+  const lesson = document.getElementById('game-tutorial');
+  if (lesson) {
+    for (const cue of document.querySelectorAll('.game-cues [data-seek]')) {
+      cue.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+        event.preventDefault();
+        lesson.currentTime = Number(cue.dataset.seek);
+        lesson.focus({ preventScroll: true });
+        lesson.scrollIntoView({ block: 'nearest' });
+        lesson.play().catch(() => lesson.focus());
+      });
+    }
+  }
+
   const race = document.getElementById('climber-race');
   if (race) {
     document.getElementById('watch-race').addEventListener('click', () => { race.open = true; });

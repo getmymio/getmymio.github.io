@@ -40,4 +40,5 @@ export const games = [
   ["cork", "The Crooked Cork", "Strategy", "Sell a silence potion to a courier who might need to ring the wedding bell. Earn the most silver and keep your brewing licence."],
   ["aisle", "Aisle 99", "Co-op", "Five baskets block the milk delivery. Clear the queue or take the long way round, then get the shop through inspection and turn a profit."],
   ["wagons", "Where the Wagons Were", "Cosy", "Bring a lost dog across the river, build a pond for a duck and follow clues to find the missing cook. Fill enough chairs at two stops to win."],
+  ["boss", "Boss, Catch!", "Rivalry", "The streamer is a giant prizefighter. Chat has three minutes to ring the bells on the giant’s helmet, belt and boot. Keep one silent and the streamer wins."],
 ];

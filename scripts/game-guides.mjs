@@ -5,7 +5,7 @@ import { playbooks } from './playbooks.mjs';
 const arrow = '<svg class="icon" aria-hidden="true"><use href="#arr"/></svg>';
 const play = '<svg class="icon" aria-hidden="true"><use href="#play"/></svg>';
 const commands = text => text.replace(/\[(![^\]]+)\]/g, '<code>$1</code>');
-const dualTutorials = ['cork', 'aisle', 'wagons'];
+const dualTutorials = ['cork', 'aisle', 'wagons', 'boss'];
 const featured = ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop', 'seal', ...dualTutorials]
   .map(id => games.find(game => game[0] === id));
 export const shelfGames = featured;
@@ -33,7 +33,7 @@ function directory() {
       <div>
         <h2 id="walkthrough-title">Set up Lyv! and explore eight games</h2>
         <p>Follow Matt from download to rehearsal, then connect Twitch and put the game on stream in OBS.</p>
-        <p>The full library has ${featured.length} games. See the guides below for The Fourth Seal, The Crooked Cork, Aisle 99 and Where the Wagons Were.</p>
+        <p>The full library has ${featured.length} games. You can also try ${featured.filter(([id]) => playbooks[id].browserDemo).map(([id, title]) => `<a href="./assets/games/${id}/play.html">${title}</a>`).join(' and ')} in your browser.</p>
         <a class="text-action" href="./downloads/#download-lyv">Get Lyv! ${arrow}</a>
       </div>
       <div>
@@ -63,6 +63,14 @@ function tutorial(id, label, poster, portrait = false) {
     </video>
     <button type="button" class="clip-play" aria-label="Play ${label}" hidden>${play}</button>
   </div>`;
+}
+
+function chapterLinks(id, chapters) {
+  if (!chapters) return '';
+  return `<nav class="game-cues" aria-label="Tutorial chapters">${chapters.map(([start, title]) => {
+    const stamp = Math.floor(start / 60) + ':' + String(Math.floor(start % 60)).padStart(2, '0');
+    return `<a href="./assets/games/tutorials/${id}.mp4#t=${start}" data-seek="${start}" aria-controls="game-tutorial"><time datetime="PT${start}S">${stamp}</time> ${title}</a>`;
+  }).join('')}</nav>`;
 }
 
 function layoutLinks(id, tutorial = false) {
@@ -154,8 +162,8 @@ function detail([id, title, , description], next) {
         <p id="game-objective">${description}</p>
         ${id === 'climber' ? '<p class="game-build-note">Playing the original race in Lyv! v0.2.0? <a id="watch-race" href="#climber-race">Watch the race tutorial</a>.</p>' : ''}
         <div class="actions">
-          ${id === 'wagons' ? '<a class="button primary" href="./assets/games/wagons/play.html">Try in browser</a>' : ''}
-          <a class="${id === 'wagons' ? 'text-action' : 'button'}" href="#how-to-play">Chat commands</a>
+          ${guide.browserDemo ? `<a class="button primary" href="./assets/games/${id}/play.html">Try in browser</a>` : ''}
+          <a class="${guide.browserDemo ? 'text-action' : 'button'}" href="#how-to-play">Chat commands</a>
           <a class="text-action" href="#host-game">Host setup</a>
         </div>
       </div>
@@ -164,11 +172,13 @@ function detail([id, title, , description], next) {
         ${tutorial(id, 'How to play ' + title, id, !wide)}
       </figure>
     </header>
+    ${chapterLinks(id, guide.chapters)}
     ${id === 'climber' ? raceGuide() : ''}
     <section class="game-rules" id="how-to-play" aria-labelledby="play-title">
       <div class="game-orders">
         <div class="game-rule-heading"><h2 id="play-title">${id === 'climber' ? 'Survival rules' : 'How to play'}</h2>${gameToken(id)}</div>
         <p>Send <code>!join</code> in Twitch chat and look for your name or number. Send one command per message. ${timing}</p>
+        ${guide.finale ? `<p>${commands(guide.finale)}</p>` : ''}
       </div>
       ${clip(id, title)}
       <ol class="game-steps">${guide.steps.map(([name, detail]) =>

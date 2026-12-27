@@ -95,6 +95,7 @@ const emblems = {
   cork: 'M-7-17H7V-12H5V-6C22 1 15 17 0 17C-15 17-22 1-5-6V-12H-7ZM-2-12V-4Q-9-1-10 4Q-6 0 0 3T10 3Q9-1 2-4V-12Z',
   aisle: 'M-19-5H19L14 13H-14ZM-11-1L-9 9H-6L-7-1ZM-2-1V9H2V-1ZM7-1L6 9H9L11-1ZM-14-7L-5-18L-2-16L-9-7ZM14-7L5-18L2-16L9-7Z',
   wagons: 'M-18 5V-1Q-18-14-6-14H7Q18-14 18-1V5ZM-13 1H-4V-3Q-4-10-9-10Q-13-10-13-3ZM-14 12A5 5 0 1 0-4 12A5 5 0 1 0-14 12ZM4 12A5 5 0 1 0 14 12A5 5 0 1 0 4 12Z',
+  boss: 'M-17 10V7Q-12 5-12-2Q-12-12-3-14V-18H3V-14Q12-12 12-2Q12 5 17 7V10ZM-5 12H5A5 5 0 0 1-5 12ZM-9 2L-6 1Q-6-6-3-10Q-9-8-9 2Z',
 };
 
 function token(id) {
@@ -425,7 +426,33 @@ const wagons = `
   <g transform="translate(225 241) rotate(-8)">${token('wagons')}</g>
 `;
 
-const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons};
+// The circus cannon fires a bell into the giant’s waiting glove.
+const boss = `
+  ${earth(22,274,429)}
+  <g transform="translate(397 132) rotate(-18)">
+    <path d="M-37 36Q-82 0-63-38Q-56-50-40-45C-39-108 51-104 64-59Q78-26 43 42L45 90H-43Z"/>
+    ${cut('M-32 33Q-71 2-57-33Q-50-46-37-31L-25-15Q-47-78 11-82Q91-82 38 34Z',flame)}
+    ${cut('M-29-17Q-3-52 36-26Q-5-42-26-6L-16 15ZM-38 17L33 27L-31 24ZM-25-53Q-16-83 19-76Q-11-72-25-53Z',paper)}
+    ${cut('M-32 43H35V80H-34Z',paper)}
+    ${hatch(-29,77,7,8,7,-29)}
+  </g>
+  ${cut('M227 117L270 80L229 102L239 67L215 97L201 61L199 104ZM242 145L292 140L250 133L268 115L233 129Z',flame)}
+  ${cut('M243 99L285 75L252 99ZM247 123L301 98L279 114ZM222 70L239 36L240 55Z')}
+  <g transform="translate(312 72) rotate(16)">${token('boss')}</g>
+  <g transform="translate(96 208) rotate(-31)">
+    <path d="M0-36L118-29V-37H144V37H118V29L0 36A36 36 0 0 1 0-36Z"/>
+    ${cut('M-1-28L113-23V22L-1 28A28 28 0 0 1-1-28ZM125-30H137V30H125Z',flame)}
+    ${cut('M-10-24H6L-13 16Q-21 10-22 3ZM24-25H39L15 25H0ZM57-23H72L50 23H35ZM90-21H105L84 21H69Z',paper)}
+    ${cut('M-22 8L113 11V22L-2 28Q-20 24-22 8Z')}
+  </g>
+  <path d="M23 269L117 203L215 261L216 275H21Z"/>
+  ${cut('M150 235L201 265H150Z',paper)}
+  ${oval(111,233,44,44)}${oval(111,233,37,37,paper)}
+  ${repeat(8,i=>`<path transform="translate(111 233) rotate(${i*45})" d="M-4-38H4L6 0H-6Z"/>`)}
+  ${oval(111,233,17,17)}${oval(111,233,10,10,flame)}
+`;
+
+const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons, boss};
 
 export function gameScene(id) {
   return print('arcade-scene', 480, 305, scenes[id]);

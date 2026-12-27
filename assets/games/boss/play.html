@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>Boss, Catch! · Lyv! browser demo</title>
+<!-- Game source and build instructions at https://github.com/getmymio/lyv/blob/main/design/concepts/boss-preview.mjs -->
+<style>
+*{box-sizing:border-box}
+body{background:#1a1233;color:#fff3d6;margin:0;font:15px/1.45 system-ui,sans-serif}
+main{margin:auto;width:min(96vw,calc((100vh - 290px)*2.34));min-width:min(96vw,850px);max-width:1650px;padding:12px 0 18px}
+header,.tools,fieldset,figcaption,.journal,footer,form,#choices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,figcaption,.journal,footer{justify-content:space-between}
+h1{font:italic 900 clamp(26px,2.6vw,44px)/1.15 system-ui,sans-serif;letter-spacing:-.04em;margin:0}
+small,figcaption,footer{font-size:13px;font-weight:600}
+small{color:#d8ceff}
+button,input,select,fieldset{font:600 14px system-ui;color:inherit;background:transparent;border:1px solid #937ecd;border-radius:9px;margin:0;padding:9px 12px;min-height:44px}
+button,select,label{cursor:pointer}
+fieldset{border:none;padding:0;gap:0}
+fieldset label{position:relative}
+fieldset input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:block;padding:10px 14px;min-width:44px;text-align:center;border:1px solid #937ecd}
+fieldset label:first-of-type span{border-radius:9px 0 0 9px}
+fieldset label:last-of-type span{border-radius:0 9px 9px 0}
+fieldset label+label span{border-left:0}
+button:hover,fieldset label:hover span{background:#4c3681}
+fieldset input:checked+span,form button{background:#ffe460;color:#211841;border-color:#ffe460}
+form button:hover{background:#fff3a8}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible,fieldset input:focus-visible+span{outline:3px solid #54edff;outline-offset:2px}
+.tools{font-size:14px;font-weight:600}
+.views{display:grid;grid-template-columns:minmax(0,256fr) minmax(0,81fr);gap:16px;margin-top:2px}
+figure{margin:0;min-width:0}
+figcaption{margin-bottom:4px}
+figcaption button{font-size:13px;min-height:44px;border:none;display:flex;align-items:center;gap:5px;padding:4px 0 4px 10px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 4px #352d221c}
+canvas.expanded,canvas:fullscreen{position:fixed;z-index:2;inset:0;height:100%;width:100%;object-fit:contain;background:#100a1e;border-radius:0}
+#close{position:fixed;z-index:3;right:10px;top:10px;background:#211841}
+.journal{padding:15px 0 8px}
+#location{color:#25e3c3;font-size:15px}
+#status{flex:auto;font-size:14px}
+form{flex:1 1 320px;max-width:540px}
+#message{flex:auto;min-width:90px;background:#211841;font:15px Consolas,monospace}
+#feedback{margin:3px 0 10px}
+#choices button{font:600 14px Consolas,monospace;background:#302352;min-height:44px}
+#choices button:hover{background:#51327c}
+footer{margin-top:18px;border-top:1px solid #7666a3;padding:14px 0}
+a{color:#54edff;text-underline-offset:3px}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+#outcome{margin:0;font-weight:700;color:#ffe460}
+#choices button:first-child{color:#211841;background:#25e3c3;border-color:#25e3c3}
+#choices button:first-child:hover{background:#54edff}
+#message{min-width:0;flex:1}
+#message::placeholder{color:#c7b7ed}
+@media(min-width:901px) and (max-width:1130px),(min-width:901px) and (max-height:740px){
+  .tools{gap:5px}
+  fieldset span,.tools button,.tools select{padding:9px 7px}
+  header small{font-size:11px}
+  main{padding-top:4px}
+  #feedback{margin:0 0 6px}
+  .dimensions{display:none}
+  .journal{padding:6px 0;display:grid;grid-template-columns:auto auto 1fr 264px}
+  .journal #location,.journal #status{font-size:13px}
+}
+@media(max-width:900px){
+  main{width:94vw;min-width:0;display:flex;flex-direction:column}
+  .views{display:contents}
+  .tall{order:2;margin:12px auto 0;width:min(100%,410px)}
+  footer{order:3}
+  .tools{gap:6px}
+  fieldset span{padding:10px 8px}
+  .tools button{flex:auto}
+  .journal{align-items:flex-start}
+  form{flex-basis:100%;max-width:none}
+  .tools button,.tools select{padding:8px}
+  #status{flex-basis:100%}
+}
+@media(min-width:660px) and (max-width:900px) and (max-height:510px){
+  main{display:grid;grid-template-columns:56fr 44fr;gap:0 14px;padding-top:5px}
+  header,footer,.tall{grid-column:1/-1}
+  header>div:first-child{display:flex;align-items:center;gap:14px;flex-direction:row-reverse}
+  h1{font-size:19px}
+  figure:first-child{align-self:start}
+  section{min-width:0;font-size:13px}
+  .journal{padding:8px 0;gap:4px}
+  #status,#location{font-size:13px}
+}
+</style>
+<script defer src="boss-preview.bundle.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div><small><a href="../../../lyv/games/boss/">Lyv! game guide</a> &nbsp; / &nbsp; Browser demo · Simulated chat</small><h1>Boss, Catch!</h1></div>
+  <div class="tools">
+    <fieldset aria-label="Play as">
+      <label><input type="radio" name="role" value="viewer" checked><span>Viewer</span></label>
+      <label><input type="radio" name="role" value="boss"><span>Boss</span></label>
+    </fieldset>
+    <span id="count">Players</span>
+    <fieldset aria-labelledby="count">
+      <label><input type="radio" name="players" value="1"><span>1</span></label>
+      <label><input type="radio" name="players" value="20" checked><span>20</span></label>
+      <label><input type="radio" name="players" value="99"><span>99</span></label>
+    </fieldset>
+    <select id="speed" aria-label="Playback speed"><option value="0.5">½×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
+    <button id="pause">Start</button>
+    <button id="skip">Next result</button>
+    <button id="reset">Reset</button>
+  </div>
+</header>
+<div class="views">
+  <figure><figcaption><span>Landscape<span class="dimensions"> · 1920 × 1080</span></span><button data-expand="wide" aria-label="Fullscreen landscape">Full screen ↗</button></figcaption><div id="wide"></div></figure>
+  <figure class="tall"><figcaption><span>Portrait<span class="dimensions"> · 1080 × 1920</span></span><button data-expand="tall" aria-label="Fullscreen portrait">Full screen ↗</button></figcaption><div id="tall"></div></figure>
+</div>
+<section aria-label="Local chat">
+  <div class="journal">
+    <strong id="identity"></strong><strong id="location"></strong>
+    <span id="status"></span>
+    <form id="chat">
+      <input id="message" aria-label="Local chat command" maxlength="64" autocomplete="off" spellcheck="false" placeholder="!cannon high hook">
+      <button>Send</button>
+    </form>
+  </div>
+  <p id="outcome" role="status"></p><p role="status" id="feedback">Loading the arena…</p>
+  <div id="choices" role="group" aria-label="Send a command"></div>
+</section>
+<footer>
+  <span>Switch sides at any time. Changing player count restarts the match. No Twitch connection.</span>
+  <nav aria-label="Guides"><a href="../../../lyv/games/boss/">Guide and videos</a><a href="../../../downloads/#download-lyv">Get Lyv!</a><a href="licenses.txt">Licences</a></nav>
+</footer>
+<button hidden id="close">Exit full screen</button>
+</main>
+</body>
+</html>

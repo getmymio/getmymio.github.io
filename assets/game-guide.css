@@ -108,6 +108,31 @@
 .wide-lesson .actions { flex-wrap: wrap; }
 .wide-lesson .game-lesson figcaption { font: 600 15px var(--sans); color: var(--ink); gap: 8px; }
 .wide-lesson .game-lesson [role="group"] { margin-inline-start: auto; }
+.game-cues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  margin-top: calc(20px - var(--section-space));
+  gap: 0 clamp(14px,3vw,48px);
+}
+.game-cues a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--hair);
+  min-height: 46px;
+  padding-block: 8px;
+  font: 560 15px/1.35 var(--sans);
+}
+.game-cues a:hover, .game-cues a:focus-visible { color: var(--accent); }
+.game-cues time { font: 13px var(--mono); color: var(--accent); }
+#game-tutorial { scroll-margin-block: 85px 16px; }
+@media (max-width: 760px) {
+  .game-cues { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .game-cues a { gap: 8px; font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .game-cues { grid-template-columns: 1fr; }
+}
 .game-intro .eyebrow { color: var(--accent); font-size: 12px; }
 .game-clip figcaption, .game-clip [role="group"] {
   display: flex;

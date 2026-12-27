@@ -33,6 +33,23 @@ test('chapter controls wait for cues and play the selected time in the existing 
   assert.equal(form.hidden, true);
 });
 
+test('chapter links seek the selected layout in place and respect modified clicks', async () => {
+  const script = await readFile(new URL('../assets/game-guide.js', import.meta.url), 'utf8');
+  const link = Object.assign(new EventTarget(), { dataset: {seek: '6.567'} });
+  const lesson = { currentTime: 0, async play() { this.started = true; }, focus() {}, scrollIntoView() {} };
+  const document = {
+    querySelectorAll: s => s === '.game-cues [data-seek]' ? [link] : [],
+    getElementById: id => id === 'game-tutorial' ? lesson : null,
+  };
+  runInNewContext(script, { document });
+  const click = ctrlKey => link.dispatchEvent(Object.assign(new Event('click', {cancelable: true}), {button: 0, ctrlKey}));
+  assert.equal(click(true), true);
+  assert.equal(lesson.currentTime, 0);
+  assert.equal(click(false), false);
+  assert.equal(lesson.currentTime, 6.567);
+  assert.equal(lesson.started, true);
+});
+
 test('changing tutorial orientation keeps the playhead, captions and separate replay intact', async () => {
   const script = await readFile(new URL('../assets/game-guide.js', import.meta.url), 'utf8');
   const players = ['lesson', 'replay'].map(id => {
