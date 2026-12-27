@@ -82,7 +82,7 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
   assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.mp4"/);
   assert.match(library, /src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.vtt"/);
   const ids = [...library.matchAll(/href="\.\.\/\.\.\/lyv\/games\/([a-z-]+)\/"/g)].map(match => match[1]);
-  assert.equal(ids.length, 15);
+  assert.equal(ids.length, 16);
   const overviewIds = new Set(['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop']);
   const chapters = await read('assets/games/tutorials/lyv-eight-games.chapters.vtt');
   assert.match(chapters, /^\uFEFF?WEBVTT\b/);
@@ -117,7 +117,7 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
   assert.equal(invitations.size, ids.length);
 });
 
-for (const [id, bundle] of [['wagons', 'wagon-preview'], ['boss', 'boss-preview'], ['millwater', 'millwater-preview'], ['borrowed-walls', 'borrowed-walls-preview']]) {
+for (const [id, bundle] of [['wagons', 'wagon-preview'], ['boss', 'boss-preview'], ['millwater', 'millwater-preview'], ['borrowed-walls', 'borrowed-walls-preview'], ['ferry-hungry', 'ferry-hungry-preview']]) {
   test(`the ${id} demo works offline and links back to its guide`, async () => {
     const demo = `assets/games/${id}/play.html`;
     const page = documents.get(`lyv/games/${id}/index.html`);
@@ -167,6 +167,26 @@ test('Borrowed Walls pairs the gate and shelter commands with the corresponding 
   const captions = await read('assets/games/tutorials/borrowed-walls.vtt');
   assert.equal(captions.split('-->').length - 1, 33);
   await assertPublicFile('assets/games/tutorials/borrowed-walls-mobile.mp4');
+});
+
+test('Ferry Hungry chapter links land on the matching cooking, rescue and cooling commands', async () => {
+  const page = documents.get('lyv/games/ferry-hungry/index.html');
+  assert.ok(page, 'Missing kitchen guide');
+  const links = [...page.matchAll(/tutorials\/ferry-hungry\.mp4#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
+  const starts = links.map(match => +match[1]);
+  assert.deepEqual(starts, [0, 7.967, 14, 22.667, 32.167, 39.4, 46.233, 53.967, 61.867, 69.167, 77.9, 87.033]);
+  assert.match(page, /Effects only/);
+  assert.doesNotMatch(page, /hear the siege/i);
+  assert.ok(page.includes('<code>!rush noodles</code>'));
+  const captions = await read('assets/games/tutorials/ferry-hungry.vtt');
+  const cues = [...captions.matchAll(/^00:(\d\d):(\d\d\.\d{3}) --> [^\n]+\n([^\n]+)/gm)]
+    .map(([, minutes, seconds, text]) => ({ time: 60 * Number(minutes) + Number(seconds), text }));
+  assert.equal(cues.length, 36);
+  for (const [chapter, order] of [[3, '!join'], [3, '!me'], [4, '!cook egg'], [4, '!finish rice'], [7, '!pass 12'], [10, '!pass safe'], [11, '!cool']]) {
+    assert.ok(page.includes(`<code>${order}</code>`), order);
+    assert.ok(cues.some(({ time, text }) => time >= starts[chapter - 1] && time < starts[chapter] && text.includes(order)), order);
+  }
+  await assertPublicFile('assets/games/tutorials/ferry-hungry-mobile.mp4');
 });
 
 function downloadCard(product) {
@@ -234,6 +254,8 @@ test('each app links to its current setup path, source archive and first run', (
     const primary = card.match(/<a class="button primary" href="([^"]+)"/)?.[1];
     assert.equal(primary, download);
     if (app === 'lyv') {
+      const [major, minor, patch] = version.slice(1).split('.').map(Number);
+      assert.ok(major > 0 || minor > 3 || (minor === 3 && patch >= 6), 'Ferry Hungry needs Lyv v0.3.6 or newer');
       assert.equal(primary, `https://github.com/getmymio/lyv/releases/download/${version}/Lyv-Windows-x64.zip`);
       assert.match(card, /Windows x64.*?Portable ZIP/s);
       assert.match(card, /Node\.js 22 or newer.*?npm start/s);
@@ -265,7 +287,7 @@ test('the game library and the voice previews ship with their own media and cont
   const lyv = documents.get('lyv/index.html');
   const yap = documents.get('yap/index.html');
   const art = references(lyv).filter(url => url.includes('/lyv-games/'));
-  assert.equal(new Set(art).size, 15);
+  assert.equal(new Set(art).size, 16);
   for (const mode of ['poll', 'quiz', 'lake']) {
     assert.ok(lyv.includes('data-view="' + mode + '"') && lyv.includes('data-screen="' + mode + '"'));
   }

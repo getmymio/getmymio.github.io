@@ -97,6 +97,7 @@ const emblems = {
   wagons: 'M-18 5V-1Q-18-14-6-14H7Q18-14 18-1V5ZM-13 1H-4V-3Q-4-10-9-10Q-13-10-13-3ZM-14 12A5 5 0 1 0-4 12A5 5 0 1 0-14 12ZM4 12A5 5 0 1 0 14 12A5 5 0 1 0 4 12Z',
   boss: 'M-17 10V7Q-12 5-12-2Q-12-12-3-14V-18H3V-14Q12-12 12-2Q12 5 17 7V10ZM-5 12H5A5 5 0 0 1-5 12ZM-9 2L-6 1Q-6-6-3-10Q-9-8-9 2Z',
   'borrowed-walls': 'M-14-13H-8V-7H-3V-13H3V-7H8V-13H14V-2L11 0L13 13H5V6A5 5 0 0 0-5 6V13H-13L-11 0L-14-2ZM-9-4H9V-2H-9Z',
+  'ferry-hungry': 'M-17-2H17Q15 9 5 11V14H-5V11Q-15 9-17-2ZM-7-5C-15-9-4-11-8-15C0-11-11-9-7-5ZM1-5C-7-10 5-13 0-18C9-13-3-9 1-5ZM9-5C1-9 12-11 8-15C16-11 5-9 9-5Z',
   millwater: 'M-15 6V-9Q-15-15-9-15H-3V-18H3V-15H9Q15-15 15-9V6Q15 10 10 10H9L15 17H9L7 14H-7L-9 17H-15L-9 10H-10Q-15 10-15 6ZM-11-10V-2H-2V-10ZM2-10V-2H11V-10ZM-10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0ZM6 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0Z',
 };
 
@@ -511,7 +512,36 @@ const borrowedWalls = `
   <g transform="translate(181 81) rotate(-8)">${token('borrowed-walls')}</g>
 `;
 
-const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons, boss, millwater, 'borrowed-walls': borrowedWalls};
+// A breakfast ferry steaming past a bowl of egg noodles.
+const ferryHungry = `
+  ${oval(348,114,80,80,flame)}
+  ${cut('M201 177H462L423 221H233ZM222 174V132H416V174ZM264 130V92H365V130ZM256 88H379V96H256Z')}
+  ${cut('M232 80H252V130H232ZM230 75H254V83H230ZM387 80V132H383V80Z')}
+  ${cut('M387 80L441 93L387 105Z',flame)}
+  ${cut('M237 70C258 42 194 61 216 23C210 46 264 35 237 70ZM245 60Q257 46 241 41Q263 44 245 60Z')}
+  ${repeat(4,i=>cut(`M${274+i*22} 101h15v18h-15Z`,paper))}
+  ${repeat(8,i=>cut(`M${234+i*22} 141h15v22h-15Z`,paper))}
+  ${cut('M225 184H445L439 191L230 188Z',paper)}
+  ${repeat(6,i=>oval(280+i*24,203,5,5,paper))}
+  ${cut('M190 209Q270 235 455 211L430 228H198Z',paper)}
+  ${repeat(3,i=>cut(`M168 ${219+i*16}q36-12 71 0t74 0t74 0t80-1q-31 17-79 7t-74-2t-74 1t-72-5Z`))}
+  ${cut('M19 172H274Q260 247 181 263V278H110V263Q31 245 19 172Z',paper)}
+  ${cut('M24 175H269Q249 243 175 260V274H116V260Q42 240 24 175Z')}
+  ${cut('M40 191H252Q229 239 168 252H122Q61 232 40 191Z',flame)}
+  ${hatch(89,234,8,9,18,-37)}
+  ${oval(146,174,123,33)}
+  ${oval(146,174,114,26,paper)}
+  ${oval(146,176,104,19)}
+  ${cut('M71 69L194 13L198 21L73 73ZM72 82L202 33L205 41L73 86Z')}
+  ${repeat(5,i=>cut(`M${83+i*10} ${66-i*4}c26 42-18 72 5 ${115+i*4}l-5 2c-27-47 15-78-5-113Z`))}
+  ${oval(184,169,37,23,paper)}
+  ${oval(184,169,33,20)}
+  ${oval(184,168,29,17,paper)}
+  ${oval(184,168,16,11,flame)}
+  <g transform="translate(46 106) rotate(9)">${token('ferry-hungry')}</g>
+`;
+
+const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons, boss, millwater, 'borrowed-walls': borrowedWalls, 'ferry-hungry': ferryHungry};
 
 export function gameScene(id) {
   return print('arcade-scene', 480, 305, scenes[id]);

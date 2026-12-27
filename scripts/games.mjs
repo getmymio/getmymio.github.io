@@ -43,4 +43,5 @@ export const games = [
   ["boss", "Boss, Catch!", "Rivalry", "The streamer is a giant prizefighter. Chat has three minutes to ring the bells on the giant’s helmet, belt and boot. Keep one silent and the streamer wins."],
   ["millwater", "Millwater", "Co-op", "Your mill can power three dark flats, but who will bake the bread? Build a riverside city together and get the first night tram running in six minutes."],
   ["borrowed-walls", "Borrowed Walls", "Co-op", "The gate is three points short. Your roof could hold it shut. You’ll have 55 seconds to find a warm bed."],
+  ["ferry-hungry", "Ferry Hungry", "Co-op", "Your eggs are ready. Stove 08 has rice for the breakfast special. Stove 12 has noodles about to burn. Who gets the eggs?"],
 ];
