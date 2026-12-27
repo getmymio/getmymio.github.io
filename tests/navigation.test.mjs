@@ -6,7 +6,13 @@ import { renderPage, pageNames } from '../scripts/pages.mjs';
 test('all sixteen Lyv guides lead with a captioned tutorial and keep gameplay separate', async () => {
   const library = await renderPage('lyv/games');
   const ids = [...library.matchAll(/href="\.\.\/\.\.\/lyv\/games\/([a-z-]+)\/"/g)].map(match => match[1]);
-  assert.deepEqual(ids, ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop', 'seal', 'cork', 'aisle', 'wagons', 'boss', 'millwater', 'empty-saddle', 'ferry-hungry']);
+  assert.deepEqual(ids, [
+    'rift', 'boss', 'farm', 'aisle', 'climber', 'village', 'empty-saddle', 'tower', 'cork',
+    'dungeon', 'estate', 'lastshop', 'seal', 'wagons', 'millwater', 'ferry-hungry',
+  ]);
+  const shelf = await renderPage('lyv');
+  const shelfIds = [...shelf.matchAll(/href="\.\.\/lyv\/games\/([a-z-]+)\/"/g)].map(match => match[1]);
+  assert.deepEqual(shelfIds, ids, 'The Lyv shelf and the games directory should follow the same order');
   assert.match(library, /<track kind="chapters"[^>]*src="\.\.\/\.\.\/assets\/games\/tutorials\/lyv-eight-games\.chapters\.vtt"/);
   assert.match(library, /<form id="game-chapters" hidden>/);
   assert.match(library, /<label for="chapter-choice">Chapter<\/label>\s*<select id="chapter-choice"/);

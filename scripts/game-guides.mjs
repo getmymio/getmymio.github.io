@@ -10,8 +10,10 @@ const dualTutorials = ['cork', 'aisle', 'wagons', 'boss', 'millwater', 'empty-sa
 const mediaRevisions = { boss: '0.3.9-moves', cork: '0.3.9' };
 const mediaVersion = id => mediaRevisions[id] ? '?v=' + mediaRevisions[id] : '';
 const lessonPoster = id => id === 'boss' ? 'boss-guide' : id;
-const featured = ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop', 'seal', ...dualTutorials]
-  .map(id => games.find(game => game[0] === id));
+const featured = [
+  'rift', 'boss', 'farm', 'aisle', 'climber', 'village', 'empty-saddle', 'tower', 'cork',
+  'dungeon', 'estate', 'lastshop', 'seal', 'wagons', 'millwater', 'ferry-hungry',
+].map(id => games.find(game => game[0] === id));
 export const shelfGames = featured;
 
 export function gameCard([id, title, genre, description], directory = false) {
