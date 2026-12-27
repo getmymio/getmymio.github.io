@@ -21,7 +21,14 @@
     <link rel="stylesheet" href="./assets/broadcast-story.css" />
     <link rel="stylesheet" href="./assets/facecast-demo.css" />
     <link rel="stylesheet" href="./assets/print.css" />
-    <script defer src="./assets/duet.js"></script>
+    <link rel="stylesheet" href="./assets/print-motion.css" />
+    <link rel="stylesheet" href="./assets/desk-prints.css" />
+    <link rel="stylesheet" href="./assets/download-print.css" />
+    <link rel="stylesheet" href="./assets/extension-prints.css" />
+    <link rel="stylesheet" href="./assets/product-scenery.css" />
+    <script defer src="./assets/product-scenery.js"></script>
+    <link rel="stylesheet" href="./assets/encore.css" />
+    <script defer src="./assets/encore.js"></script>
     <script defer src="./assets/first-broadcast-art.js"></script>
     <script defer src="./assets/projects.js"></script>
     <script defer src="./assets/download-stats.js"></script>
@@ -33,6 +40,7 @@
     <script defer src="./assets/product-plates.js"></script>
     <script defer src="./site.js"></script>
     <script defer src="./assets/editorial-motion.js"></script>
+    <script defer src="./assets/print-motion.js"></script>
     <script defer src="./assets/broadcast-story.js"></script>
     <script defer src="./assets/facecast-demo.js"></script>
   </head>
@@ -83,8 +91,12 @@
       </div>
     </header>
     <main id="main">
-      <section class="wrap cover" id="top" aria-labelledby="hero-title">
-        <div class="cover-copy">
+      <div class="encore-world" hidden aria-hidden="true">
+        <div class="encore-layers"><canvas></canvas><canvas></canvas><canvas></canvas></div>
+        <canvas class="encore-paper"></canvas>
+      </div>
+      <section data-encore-scene class="wrap cover" id="top" aria-labelledby="hero-title">
+        <div class="cover-copy encore-copy">
           <h1 id="hero-title">Your show,<br>your voice<span>.</span></h1>
           <p>Run live shows and games with <strong>Lyv!</strong> Give chat a voice and dub videos with <strong>Yap!</strong> Two open-source apps that run on your computer.</p>
           <div class="actions">
@@ -92,29 +104,110 @@
             <a class="button voice-button" href="./yap/">Explore Yap! <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></a>
           </div>
         </div>
-        <figure class="duet">
-          <canvas data-duet="3" width="1440" height="1080" role="img" aria-label="Interlocking coils in ink and orange" hidden></canvas>
-          <noscript><img src="./assets/duet.webp" alt="Interlocking coils in ink and orange" width="1440" height="1080"></noscript>
-          <figcaption class="duet-controls">
-            <button type="button" data-remix hidden><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Remix</button>
+        <figure class="encore-stage">
+          <img src="./assets/encore.webp" alt="A microphone in a spotlight, framed by open curtains and a cheering audience" width="1600" height="1200">
+          <figcaption>
+            <button type="button" data-remix hidden title="Change the crowd and chat reactions"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Remix</button>
             <button id="motion-control" class="scope-switch" type="button" aria-label="Pause site animations" hidden></button>
           </figcaption>
         </figure>
       </section>
-      <section class="editions" aria-label="Choose an app" id="apps">
-        <div class="wrap editions-grid"><!-- pair --></div>
+      <section data-encore-scene class="wrap" id="apps" aria-labelledby="lyv-title">
+        <div class="encore-copy">
+          <h2 class="app-name" id="lyv-title">Lyv! <small>by Mymio</small></h2>
+          <h3>Run the show.</h3>
+          <p>Rehearse with sample chat, bring in a guest and switch OBS scenes from your phone. You decide what your viewers see.</p>
+          <div class="actions">
+            <a class="button" href="./lyv/">See Lyv! <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></a>
+            <a class="encore-link" href="./lyv/#first-show">First rehearsal</a>
+          </div>
+        </div>
       </section>
-      <section class="wrap patch" id="connect">
-        <div class="rig-art"><!-- console --></div>
-        <div>
-          <h2>One stream,<br>two control rooms.</h2>
-          <p>Control Yap! alerts from Lyv! on the same computer.</p>
+      <section data-encore-scene class="wrap encore-example" id="chat" aria-labelledby="chat-title">
+        <div class="encore-copy">
+          <h2 id="chat-title">Give chat<br>a turn<span>.</span></h2>
+          <p>Put the lake on screen during a break. Viewers can pull up a chair, cast a line and check their catch in chat.</p>
+          <a class="encore-link" href="./lyv/games/">Explore chat games <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+        </div>
+        <article class="encore-demo" aria-label="Fishing command preview">
+          <div class="demo-label">Lyv! <small>Chat example</small></div>
+          <svg viewBox="0 0 480 164" role="img" aria-label="Silhouette of a fish over a lake at sunset">
+          <circle cx="225" cy="92" r="83" fill="#ff581d"/>
+          <path d="M0 126H480V164H0Z" fill="#191913"/>
+          <g stroke="#f8f6ef" fill="none" stroke-width="2.3"><path d="M29 126h427M57 137h54m21 0h28m15 0h63m29 0h46m32 0h63m-259 11h46m25 0h56m21 0h71m-205 9h86"/></g>
+          <g id="fish" transform="translate(235 83) rotate(-22)">
+          <path d="M-45 0Q16 -50 70 -6L60 0 69 5Q20 49 -45 3L-83 25 -75 0 -83 -22Z" fill="#191913"/>
+          <path d="M-23 -12L6 -38 23 -17 M-20 14L-13 34 17 17Z" fill="#191913"/>
+          <circle cx="42" cy="-6" r="4" fill="#f8f6ef"/>
+          </g>
+          </svg>
+          <p aria-live="polite">Ari caught a bass!</p>
+          <div class="example-choices" role="group" aria-label="Try a chat command" hidden>
+            <button type="button" aria-pressed="false">!chair</button>
+            <button type="button" aria-pressed="true">!fish</button>
+            <button type="button" aria-pressed="false">!bucket</button>
+          </div>
+        </article>
+      </section>
+      <section data-encore-scene class="wrap" id="voice" aria-labelledby="yap-title">
+        <div class="encore-copy">
+          <h2 class="app-name" id="yap-title">Yap! <small>by Mymio</small></h2>
+          <h3>Give chat a voice.</h3>
+          <p>Record a few lines or import a clean take. Try a tip in the speech sandbox, check the pronunciation and choose what goes on air.</p>
+          <div class="actions">
+            <a class="button voice-button" href="./yap/">See Yap! <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></a>
+            <a class="encore-link" href="./yap/#first-voice">Your first voice</a>
+          </div>
+        </div>
+      </section>
+      <section data-encore-scene class="wrap encore-example" id="dub" aria-labelledby="dub-title">
+        <div class="encore-copy">
+          <h2 id="dub-title">One take.<br>Two languages<span>.</span></h2>
+          <p>Open a video in Revoice. Check who spoke each line, edit the translation and compare both takes against the same picture.</p>
+          <a class="encore-link" href="./guides/#guide/revoice">See video dubbing <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+        </div>
+        <article class="encore-demo" aria-label="Revoice script preview">
+          <div class="demo-label">Revoice <small>Script example</small></div>
+          <p lang="en" aria-live="polite">“Thanks for joining us.”</p>
+          <div class="encore-wave" aria-hidden="true"></div>
+          <div class="example-choices" role="group" aria-label="Compare translations" hidden>
+            <button type="button" aria-pressed="false">Polish</button>
+            <button type="button" aria-pressed="true">English</button>
+          </div>
+        </article>
+      </section>
+      <section data-encore-scene class="wrap patch" id="connect" aria-labelledby="connect-title">
+        <div class="encore-copy">
+          <h2 id="connect-title">One desk.<br>Both apps<span>.</span></h2>
+          <p>Direct the show in Lyv! while Yap! handles spoken alerts. Try them together before going live.</p>
           <ol>
             <li>Try the <a href="./guides/#guide/sandbox">Speech sandbox</a>. Set <a href="./guides/#guide/live-alerts">alert rules</a>.</li>
             <li>In Lyv!, choose <strong>Live → Launchpad → Connect Yap!</strong></li>
             <li>Test the <a href="./guides/#guide/lyv-obs">widget</a> and <a href="./guides/#guide/overlays">alert overlay</a> in OBS offline.</li>
           </ol>
-          <a class="text-action" href="./downloads/#use-both">Connect both apps <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></a>
+          <a class="encore-link" href="./downloads/#use-both">Connect both apps <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+        </div>
+        <div class="rig-art"><!-- print:patch --><!-- console --></div>
+      </section>
+      <section data-encore-scene class="wrap" id="try" aria-labelledby="try-title">
+        <div class="encore-copy">
+          <h2 id="try-title">Try it yourself<span>.</span></h2>
+          <div class="encore-links">
+            <a href="./guides/#guide/lyv-guests">Bring a guest on screen</a>
+            <a href="./guides/#guide/lyv-launchpad">Control OBS from your phone</a>
+            <a href="./guides/#guide/live-alerts">Set up spoken alerts</a>
+            <a href="./addons/studio/">Turn a recording into clips</a>
+          </div>
+        </div>
+      </section>
+      <section data-encore-scene class="wrap" id="get" aria-labelledby="get-title">
+        <div class="encore-copy">
+          <h2 id="get-title">Start with<br>one app<span>.</span></h2>
+          <p>Choose Lyv! for a live show or Yap! for speech and video. You can add the other app later.</p>
+          <div class="actions">
+            <a class="button" href="./downloads/">Downloads <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="encore-link" href="#main">Back to top ↑</a>
+          </div>
         </div>
       </section>
     </main>

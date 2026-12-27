@@ -1,0 +1,93 @@
+/* Ink behind the consoles */
+.patch-print { position:absolute; inset:0; width:103%; overflow:visible }
+.console-art { position:relative }
+.pressing { transform-origin:0 0; rotate:calc(235deg * var(--travel)) }
+
+/* Field guide */
+.index-reader { width:min(100%,40vh); margin:clamp(16px,3vh,38px) auto 0; overflow:visible }
+.reader-head { rotate:calc(-8deg + 15deg * var(--travel)) }
+.reader-gaze { transform:translate(calc(var(--travel) * 10px),calc(10px - var(--travel) * 14px)) }
+[data-motion=on] .reader-gaze { transition:translate .18s ease-out }
+[data-motion=on] .guide-aside:has(.search:focus-within) .reader-gaze { translate:0 calc(-17px + 14px * var(--travel)) }
+[data-motion=on] .guide-aside:has(.filter-set:focus-within) .reader-gaze { translate:calc(8px - 10px * var(--travel)) calc(-14px + 14px * var(--travel)) }
+.reader-ribbon { transform-origin:-100px 45px; rotate:calc(15deg - var(--travel) * 38deg) }
+@media(min-width:901px) and (max-height:810px) {
+  .index-reader { width: min(84%, max(160px, calc((100vh - 550px) * 1.22))) }
+}
+@media(min-width:901px) and (max-height:680px) {
+  .guide-aside { top:12px }
+  .guide-aside .eyebrow { margin-bottom:6px }
+  .guide-aside > p { margin-top:9px }
+  .guide-tools { margin-top:12px; gap:9px }
+  .index-reader { margin-top:8px }
+}
+@media(max-height:590px) {
+  .guide-aside { position:static }
+}
+@media(max-width:900px) {
+  .index-reader { width:min(240px,60%); margin:20px auto 0 }
+}
+
+/* The workshop */
+.addon-intro:has(.bench),.lab-section .section-intro:has(.booth-projector) {
+  display:grid; align-items:center;
+  grid-template-columns:minmax(0,1.35fr) minmax(130px,.62fr) minmax(0,1.06fr);gap:2.3%;
+}
+.addon-intro:has(.bench) { margin:0 0 38px }
+.addon-intro .page-title, .lab-section .page-title { font-size:clamp(42px,5.12vw,79px) }
+.bench { width:100%; max-width:295px; overflow:visible; justify-self:center }
+.tool-rise { transform:translateY(calc(14px - 33px * var(--travel))) }
+.bench-gears { width:min(72%,285px); margin:30px 0 0 }
+.drive-gear { rotate:calc(var(--travel) * 134deg) }
+.bench-gears > g:nth-of-type(2) .drive-gear { rotate:calc(13deg - var(--travel) * 92.77deg) }
+[data-page="addons"] .addon-page { padding-top:clamp(30px,3vw,54px) }
+
+/* Screening room */
+.lab-section .section-intro:has(.booth-projector) { margin-bottom:22px; }
+.booth-projector { width:91%; max-width:225px; justify-self:center; overflow:visible }
+.booth-spool { rotate:calc(var(--travel) * 220deg); transform-origin:0 0 }
+.booth-light { transform-origin:62px 0; scale:calc(.7 + var(--travel) * 1.15) 1 }
+.projection { position:relative }
+.perfs { position:absolute; height:100%; width:clamp(18px,2.2vw,34px); top:0; overflow:hidden }
+.perfs-left { right:calc(100% + 6px) }
+.perfs-right { left:calc(100% + 6px); scale:-1 1 }
+.perforations { translate:0 calc(var(--travel) * 96px - 47px) }
+/* Advance the film and both reels with the existing walkthrough transport. */
+[data-motion=on] .lab-section:has(#step-dots button:nth-child(2)[aria-current]) { --advance:1 }
+[data-motion=on] .lab-section:has(#step-dots button:nth-child(3)[aria-current]) { --advance:2 }
+[data-motion=on] .booth-spool { transform:rotate(calc(var(--advance,0) * 88deg)) }
+[data-motion=on] .perforations { transform:translateY(calc(var(--advance,0) * -40px)) }
+[data-motion=on] :is(.booth-spool,.perforations) { transition:transform .42s cubic-bezier(.2,.7,.3,1) }
+.booth-radio { float:right; width:27%; max-width:300px; margin:-18px 2% 14px 0; overflow:visible }
+.broadcast-spread { clear:both }
+.radio-needle { translate:calc(104px * var(--travel)) }
+.booth-waves { transform-origin:center; transform-box:fill-box; scale:calc(.76 + var(--travel) * .4) }
+
+/* Facecast */
+.facecast-section .section { padding-block:clamp(38px,4vw,70px) }
+.prop-stage { display:contents }
+.prop-stage .fc-bench { margin-top:0 }
+.prop-player { width:clamp(230px,24%,350px); margin:-24px 0 0 12%; overflow:visible }
+.prop-face { rotate:calc(-9deg + 15deg * var(--travel)); transform-origin:0 60px }
+.tossed-prop { transform:translate(calc(var(--travel) * 65px - 32px),calc(-8px + var(--travel) * 24px)) rotate(calc(55deg * var(--travel) - 23deg)) }
+.tossed-prop > g { display:none }
+.prop-stage:has(#fc-tab-catch[aria-selected=true]) .prop-catch,
+.prop-stage:has(#fc-tab-water[aria-selected=true]) .prop-water,
+.prop-stage:has(#fc-tab-wardrobe[aria-selected=true]) .prop-wardrobe,
+.prop-stage:has(#fc-tab-cleanup[aria-selected=true]) .prop-cleanup,
+.prop-stage:has(#fc-tab-winter[aria-selected=true]) .prop-winter { display:block }
+.costume-line { width:100%; margin-top:36px; overflow:visible }
+.costume-peg { rotate:calc((var(--travel) - .35) * var(--sway)) }
+
+@media(max-width:940px) {
+  .addon-intro:has(.bench),.lab-section .section-intro:has(.booth-projector) { grid-template-columns:minmax(0,1fr) 148px minmax(0,1fr) }
+  .booth-radio { width:23%; margin-top:4px }
+  .patch-print { width:100% }
+}
+@media(max-width:760px) {
+  .addon-intro:has(.bench),.lab-section .section-intro:has(.booth-projector) { grid-template-columns:minmax(0,1fr) 30%; gap:14px }
+  .addon-intro .page-support, .lab-section .page-support { grid-column:1/-1; max-width:none }
+  .perfs { display:none }
+  .booth-radio { float:none; width:43%; margin:0 0 20px }
+  .prop-player { margin:0 auto }
+}

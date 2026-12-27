@@ -18,7 +18,7 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.game-directory > p, #game-objective {
+.game-directory .arcade-intro p, #game-objective {
   max-width: 58ch;
   color: var(--muted);
   font-size: clamp(17px, 1.3vw, 20px);
@@ -165,4 +165,45 @@
   .game-guide .actions a { padding-inline: 13px; }
   .host-game li { padding-left: 0; }
   .host-game li::before { position: static; }
+}
+
+/* Printed game pieces use the empty space around the manual. */
+.game-directory .arcade-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 35%;
+  gap: clamp(14px, 2vw, 30px);
+  align-items: center;
+}
+.game-intro > div:first-child { container-type: inline-size; }
+.game-guide .game-intro h1 { font-size: min(80px, 17cqi); }
+.game-directory .arcade-intro h1 { font-size: min(5.35vw, 83px); }
+:is(.game-guide,.game-directory) .arcade-art {
+  overflow: visible;
+  --angle: calc(var(--travel, .5) - .5);
+}
+.arcade-deck { width: 94%; justify-self: end; margin-top: -15px; }
+.game-guide .arcade-scene { width: 95%; margin: clamp(36px,5vw,90px) auto 0; }
+.game-guide .game-rule-heading { display:flex; gap: 15px; align-items:flex-start; }
+.game-guide .arcade-toss { width: min(27%, 134px); margin-top: -6px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="on"] .arcade-deck .arcade-stick { transform-origin: 173px 119px; rotate: calc(var(--angle) * 49deg); }
+  [data-motion="on"] .arcade-deck .arcade-button { translate: 0 calc(var(--angle) * 11px); }
+  [data-motion="on"] .arcade-art .arcade-token { rotate: calc(var(--angle) * 85deg); }
+  [data-motion="on"] .arcade-toss .arcade-token { translate: calc(var(--angle) * 36px) calc(var(--angle) * -20px); }
+  [data-motion="on"] .arcade-art .arcade-flame { transform-origin: 226px 177px; scale: calc(1 + var(--angle) * .47); }
+  [data-motion="on"] .arcade-art .arcade-flag { transform-origin: 259px 33px; scale: calc(1 + var(--angle) * .4) 1; }
+  [data-motion="on"] .arcade-art .arcade-rooster { transform-origin: 310px 117px; rotate: calc(var(--angle) * -22deg); }
+  [data-motion="on"] .arcade-art .arcade-smoke { transform-origin: 283px 58px; rotate: calc(var(--angle) * -26deg); }
+  [data-motion="on"] .arcade-art .arcade-sword { rotate: calc(var(--angle) * -16deg); }
+  [data-motion="on"] .arcade-art .arcade-die { rotate: calc(var(--angle) * 33deg); }
+}
+@media (max-width:940px) {
+  .game-guide .game-intro h1 { font-size: min(56px,16.7cqi); }
+  .arcade-deck { margin-top: 0; width: 100%; }
+  .game-guide .arcade-scene { max-width: 295px; }
+}
+@media (max-width:700px) {
+  .game-directory .arcade-intro { grid-template-columns: 1fr; gap: 0; }
+  .game-directory .arcade-intro h1 { font-size: clamp(38px, 9.4vw, 56px); }
+  .arcade-deck { width: min(65%, 265px); margin: 20px auto 0; }
 }

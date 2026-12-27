@@ -1,0 +1,93 @@
+/* The paper and the three ink plates share the viewport. Text, links and demos
+   remain real page elements above them, including when motion is turned off. */
+body { isolation:isolate }
+.site-header { position:fixed; inset:0 0 auto }
+.site-header::after {
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+  transform:scaleX(var(--read, 0)); transform-origin:left; background:var(--flame);
+}
+.encore-world { position:fixed; inset:0; z-index:-1; pointer-events:none; contain:strict; overflow:hidden }
+.encore-layers,.encore-paper { position:absolute; inset:0; width:100%; height:100% }
+.encore-layers canvas { position:absolute; left:0; top:0; transform-origin:0 0; width:1032px; height:824px; max-width:none }
+[data-encore-scene] {
+  position:relative; min-height:100svh; display:grid; align-items:center;
+  padding-block:114px 106px; scroll-margin-top:0;
+}
+.encore-copy { min-width:0; max-width:min(47%,670px) }
+.cover-copy,.encore-example .encore-copy,.patch .encore-copy { max-width:none }
+.encore-stage { position:relative; width:100%; aspect-ratio:4/3; max-height:69vh }
+.encore-stage img { width:94%; height:100%; margin-inline:3%; object-fit:contain }
+.encore-world:not([hidden]) ~ .cover .encore-stage img { opacity:0 }
+.encore-stage figcaption {
+  position:absolute; top:calc(100% + 5px); right:0; display:flex; gap:8px;
+  padding-inline:8px; background:var(--paper); border-radius:30px;
+}
+.encore-stage button { display:inline-flex; align-items:center; gap:6px; color:var(--muted); margin:0; font-size:13px; font-weight:550; padding:10px 6px }
+.encore-stage button:hover:not(:disabled) { color:var(--accent) }
+.encore-stage .icon { width:15px; height:15px }
+.encore-copy h2 { font-size:clamp(49px,5.55vw,95px); font-weight:695; line-height:.97; letter-spacing:-.066em; margin-left:-.04em }
+.encore-copy h2 span { color:var(--flame) }
+.encore-copy .app-name { font-size:clamp(108px,13.3vw,220px); line-height:.91; letter-spacing:-.076em; white-space:nowrap }
+.app-name small { font-size:clamp(19px,1.7vw,28px); letter-spacing:-.045em; font-weight:600; margin-left:-.12em }
+.encore-copy h3 { margin-top:38px; font-size:clamp(31px,3vw,55px); line-height:1; letter-spacing:-.055em; font-weight:670 }
+.encore-copy p { margin-top:clamp(22px,2.25vw,40px); font-size:clamp(18px,1.48vw,24px); line-height:1.46; font-weight:455; letter-spacing:-.02em; max-width:40ch; color:#373730 }
+.encore-copy h3 + p { margin-top:18px }
+.encore-copy .actions { margin-top:clamp(25px,2.6vw,48px); gap:14px 22px; flex-wrap:wrap }
+.encore-copy .button { padding:15px 23px; gap:24px; font-size:16px; border-radius:40px }
+.encore-link { display:inline-flex; align-items:center; gap:8px; border-bottom:1px solid; font-size:17px; line-height:1.65; font-weight:650; letter-spacing:-.018em }
+.encore-copy > .encore-link { margin-top:26px }
+.encore-link:hover,.encore-links a:hover { color:var(--accent) }
+.encore-example { grid-template-columns:42% 47%; gap:11% }
+.encore-example .encore-copy { grid-column:2; grid-row:1 }
+.encore-demo {
+  grid-column:1; grid-row:1; min-width:0; background:#191913; color:var(--paper);
+  border-radius:12px; padding:clamp(23px,2.35vw,45px);
+  box-shadow:0 20px 34px -22px #2a1d094d; transform:rotate(-3deg);
+}
+.demo-label { display:flex; align-items:center; justify-content:space-between; font-size:clamp(18px,1.8vw,30px); letter-spacing:-.045em; font-weight:670 }
+.demo-label small { font-size:14px; letter-spacing:normal; font-weight:480 }
+.encore-demo svg { display:block; width:100%; margin:22px 0 12px }
+#chat .encore-demo p { font-size:clamp(19px,1.8vw,29px); text-align:center; font-weight:600; letter-spacing:-.045em; padding-bottom:22px }
+#dub .encore-demo { transform:rotate(2deg) }
+#dub .encore-demo p { font-size:clamp(32px,3.7vw,70px); font-weight:570; letter-spacing:-.054em; line-height:1.04; padding:1em 0; min-height:4.1em; max-width:16ch }
+.encore-wave { display:flex; height:54px; margin:0 0 25px; justify-content:space-between; align-items:center }
+.encore-wave b { width:.87%; background:var(--flame); border-radius:4px }
+.example-choices { display:flex; gap:6px; flex-wrap:wrap; border-top:1px solid #f8f6ef45; padding-top:18px }
+.example-choices button { border-radius:60px; border:1px solid #f8f6ef88; font-size:15px; padding:8px 15px; font-weight:620 }
+.example-choices button:is([aria-pressed=true],:hover) { color:var(--ink); background:var(--paper) }
+.example-choices button:focus-visible { outline-color:var(--flame) }
+.patch { grid-template-columns:47% 43%; gap:10% }
+.patch .rig-art { border-radius:50%; background:var(--paper); box-shadow:0 0 0 15px var(--paper) }
+#try .encore-copy { margin-left:auto; width:47% }
+.encore-links { margin-top:42px; border-bottom:1px solid #19191366 }
+.encore-links a { display:flex; align-items:center; justify-content:space-between; padding:.86em 0; border-top:1px solid #19191366; font-size:clamp(18px,1.75vw,30px); font-weight:590; letter-spacing:-.035em }
+.encore-links a::after { content:"↗"; margin-left:10px }
+@media(max-width:1050px) {
+  .encore-copy .button { font-size:15px; padding:13px 17px; gap:12px }
+  .encore-copy .actions { column-gap:10px }
+  .example-choices button { padding:7px 11px; font-size:14px }
+}
+@media(max-width:840px) {
+  [data-encore-scene] { min-height:auto; padding-block:65px }
+  .cover { padding-top:120px; padding-bottom:85px }
+  [data-encore-scene]:not(.cover) { display:flex; flex-direction:column; gap:40px; align-items:start; border-top:1px solid var(--hair) }
+  .encore-example .encore-copy,.encore-copy,#try .encore-copy { width:100%; max-width:none }
+  .encore-demo { width:min(100%,470px); align-self:center; transform:none }
+  .encore-copy h2 { font-size:clamp(40px,10vw,68px) }
+  .encore-copy .app-name { font-size:clamp(68px,19vw,128px) }
+  .encore-stage { margin:18px auto 0; max-width:460px }
+  .encore-stage figcaption { top:100% }
+  .encore-copy .actions { gap:10px }
+}
+@media(max-width:700px) {
+  .cover { display:block }
+}
+@media(max-width:480px) {
+  .encore-copy .button { gap:8px; font-size:14px; padding:12px }
+}
+@media print {
+  .encore-world,.encore-stage figcaption { display:none }
+  .encore-stage img { opacity:1 !important }
+  .site-header { position:static }
+  [data-encore-scene] { min-height:auto; padding-block:20px; break-inside:avoid }
+}

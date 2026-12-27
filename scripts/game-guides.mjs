@@ -1,3 +1,4 @@
+import { arcadeStick, gameScene, gameToken } from './game-prints.mjs';
 import { games } from './games.mjs';
 import { playbooks } from './playbooks.mjs';
 
@@ -23,8 +24,10 @@ export function gameCard([id, title, genre, description], directory = false) {
 function directory() {
   return `<section class="wrap game-directory">
     <a href="./lyv/#games" class="all-games">${arrow} Lyv! game library</a>
-    <h1>Play with Twitch chat.</h1>
-    <p>Watch a gameplay clip, learn your first moves and copy an invitation for chat. Each game has a landscape and a portrait preview.</p>
+    <div class="arcade-intro"><div>
+      <h1>Play with Twitch chat.</h1>
+      <p>Watch a gameplay clip, learn your first moves and copy an invitation for chat. Each game has a landscape and a portrait preview.</p>
+    </div>${arcadeStick}</div>
     <section class="game-walkthrough" aria-labelledby="walkthrough-title">
       <div>
         <h2 id="walkthrough-title">Six games your Twitch chat can play</h2>
@@ -67,7 +70,7 @@ function clip(id, title) {
   </figure>`;
 }
 
-function setup(title, guide) {
+function setup(id, title, guide) {
   return `<section id="host-game" class="host-game" aria-labelledby="host-title">
     <div class="host-start">
       <h2 id="host-title">Host in Lyv!</h2>
@@ -77,6 +80,7 @@ function setup(title, guide) {
         <p>During a live round, open <strong>Private player stats</strong>. With cloudflared installed, select <strong>Open temporary HTTPS link</strong>, then <strong>Copy player link</strong>. Share only that link with Twitch chat.</p>
         <p>Viewers can choose <strong>Pair in chat</strong> and send the <code>!link</code> command generated on their own device. Keep one-time passwords private. Viewers still play by sending commands in Twitch chat.</p>
       </details>
+      ${gameScene(id)}
     </div>
     <ol class="game-steps">
       <li><h3>Rehearse locally</h3>
@@ -118,7 +122,7 @@ function detail([id, title, , description], next) {
       ${clip(id, title)}
     </header>
     <section class="game-rules" id="how-to-play" aria-labelledby="play-title">
-      <h2 id="play-title">How to play</h2>
+      <div class="game-rule-heading"><h2 id="play-title">How to play</h2>${gameToken(id)}</div>
       <p>Send <code>!join</code> in Twitch chat and look for your name or number. Send one command per message. ${timing}</p>
       <ol class="game-steps">${guide.steps.map(([name, detail]) =>
         `<li><h3>${name}</h3><p>${commands(detail)}</p></li>`).join('')}</ol>
@@ -132,7 +136,7 @@ function detail([id, title, , description], next) {
       </div>
       <div><h3>Keep the round moving</h3><p>${commands(guide.host)}</p></div>
     </section>
-    ${setup(title, guide)}
+    ${setup(id, title, guide)}
     <nav class="next-game" aria-label="More Lyv! game guides">
       <a href="./lyv/games/" class="all-games">${arrow} All video guides</a>
       <a href="./lyv/games/${next[0]}/">Next · ${next[1]} ${arrow}</a>

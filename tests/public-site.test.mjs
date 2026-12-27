@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
-import { runInNewContext } from 'node:vm';
+import { runInNewContext, Script } from 'node:vm';
 import { project, publicFiles } from '../scripts/public-files.mjs';
 import { pageNames } from '../scripts/pages.mjs';
 
@@ -31,6 +31,20 @@ function localResource(base, owner, reference) {
   const filename = decodeURIComponent(url.pathname.slice(base.pathname.length));
   return !filename || filename.endsWith('/') ? filename + 'index.html' : filename;
 }
+
+test('every classic script shipped in a page parses before deployment', async () => {
+  const base = new URL('https://example.test/');
+  const scripts = new Set();
+  for (const [owner, html] of documents) {
+    for (const [tag, src] of html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)) {
+      if (tag.includes('type="module"')) continue;
+      const filename = localResource(base, owner, src);
+      if (filename) scripts.add(filename);
+    }
+  }
+  assert.ok(scripts.has('assets/encore.js'));
+  for (const filename of scripts) new Script(await read(filename), { filename });
+});
 
 test('the Pages build includes public resources and excludes local production files', async () => {
   const published = await readdir(output);

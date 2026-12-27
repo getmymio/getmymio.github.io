@@ -28,14 +28,22 @@ test('each product can start its own demo and visitors can skip directly to setu
   }
 });
 
-test('the illustration has a static alternative and loads only on the cover', async () => {
+test('Encore keeps an accessible opening and working routes through every homepage chapter', async () => {
   const home = await renderPage('home');
-  assert.match(home, /<noscript><img src="\.\/assets\/duet.webp"/);
+  const scenes = [...home.matchAll(/<section\b[^>]*data-encore-scene[^>]*>[\s\S]*?<\/section>/g)].map(match => match[0]);
+  const destinations = [
+    './lyv/', './lyv/#first-show', './lyv/games/', './yap/#first-voice',
+    './guides/#guide/revoice', './downloads/#use-both', './addons/studio/', './downloads/',
+  ];
+  assert.equal(scenes.length, destinations.length);
+  destinations.forEach((url, n) => assert.ok(scenes[n].includes('href="' + url + '"'), url));
+  assert.match(scenes[0], /<img src="\.\/assets\/encore.webp" alt="[^"]+"/);
+  assert.doesNotMatch(home, /Watch scroll|assets\/duet\./);
   assert.match(home, /data-remix/);
-  assert.match(home, /assets\/duet.js/);
-  for (const name of pageNames) {
+  for (const name of ['home', ...pageNames]) {
     const page = await renderPage(name);
-    assert.ok(!page.includes('assets/duet.js') && page.includes('assets/print.css'), name);
+    for (const type of ['js', 'css'])
+      assert.equal(page.includes('assets/encore.' + type), name === 'home', name);
   }
 });
 
@@ -47,5 +55,43 @@ test('shared links use the public URL and a bundled product preview', async () =
     const asset = html.match(/property="og:image" content="https:\/\/getmymio\.github\.io\/(assets\/share-\w+\.jpg)"/)?.[1];
     assert.ok(asset && (await readFile(new URL('../' + asset, import.meta.url))).length > 0, name);
     if (['home', 'lyv', 'yap'].includes(name)) assert.equal(asset, 'assets/share-' + name + '.jpg');
+  }
+});
+
+test('only Lyv! and Yap! load the scroll artwork, alongside their own interactive previews', async () => {
+  const scenes = {
+    lyv: ['audience-print', 'camera-spot', 'data-view', ['poll', 'quiz', 'lake']],
+    yap: ['headset-print', 'songbird-spot', 'data-scope', ['voice', 'filter', 'mix']],
+  };
+  for (const name of ['home', ...pageNames]) {
+    const page = await renderPage(name);
+    for (const type of ['js', 'css']) {
+      assert.equal(page.includes('assets/product-scenery.' + type), name in scenes, name);
+    }
+    if (!(name in scenes)) continue;
+    const [hero, chapter, toggle, modes] = scenes[name];
+    for (const art of [hero, chapter]) {
+      assert.match(page, new RegExp('<svg [^>]*' + art + '[^>]*aria-hidden="true"'), name);
+    }
+    assert.equal(page.match(/id="motion-control"/g)?.length, 1, name);
+    for (const mode of modes) {
+      assert.ok(page.includes(toggle + '="' + mode + '"'), name + ' ' + mode);
+    }
+  }
+});
+
+test('every illustrated page has one motion control and only its own artwork', async () => {
+  for (const name of ['home', ...pageNames]) {
+    const html = await renderPage(name);
+    assert.equal(html.match(/id="motion-control"/g)?.length, 1, name);
+    assert.doesNotMatch(html, /<!-- print:/, name);
+    const product = name === 'lyv' || name === 'yap';
+    assert.equal(html.includes('assets/print-motion.js'), !product, name);
+    assert.equal(html.includes('assets/extension-prints.css'), name.startsWith('addons/'), name);
+    assert.equal(html.includes('assets/download-print.css'), name === 'downloads', name);
+    if (product) continue;
+    const prints = [...html.matchAll(/<svg\b[^>]*\bscroll-print\b[^>]*>/g)];
+    assert.ok(prints.length, name);
+    for (const [tag] of prints) assert.match(tag, /aria-hidden="true"/, name);
   }
 });

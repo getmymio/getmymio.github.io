@@ -1,0 +1,60 @@
+/* Place the print beside the summary. Allow longer titles to wrap normally. */
+.addon-doc-intro:has(.extension-portrait) {
+  display:grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-rows: repeat(3, auto);
+  column-gap: 5%;
+  align-content:center;
+}
+.addon-doc-intro:has(.extension-portrait) > :is(h1,p) { grid-column:1 }
+.addon-doc .scroll-print {
+  width:100%;
+  overflow:visible;
+  --arc:calc(var(--travel, .5) - .5);
+}
+.addon-doc .extension-portrait {
+  grid-area:1 / 2 / 4 / 3;
+  align-self:center;
+  justify-self:center;
+  max-width:475px;
+  margin:-26px 0 -10px;
+}
+.extension-column {
+  display:flex;
+  flex-direction:column;
+  align-self:stretch;
+}
+.extension-rail { flex:1 }
+.addon-doc .extension-stamp {
+  width:80%;
+  max-width:222px;
+  margin:34px auto 8px;
+}
+
+@media(max-width:760px) {
+  .addon-doc-intro:has(.extension-portrait) { display:block }
+  .addon-doc .extension-portrait { width:min(78%,328px); margin:16px auto 0 }
+  .addon-doc .extension-stamp { display:none }
+}
+
+.addon-doc .ak-horn { transform-origin:330px 82px; rotate:calc(var(--arc) * 9deg) }
+.addon-doc .ak-lp { transform-origin:155px 73px; rotate:calc(var(--arc) * 220deg) }
+.addon-doc .ak-notes { translate:calc(var(--arc) * -28px) calc(var(--arc) * -19px) }
+
+.addon-doc .st-clap { transform-origin:94px 96px; rotate:calc(-14deg + var(--arc) * 24deg) }
+.addon-doc .st-reel { transform-origin:34px -8px; rotate:calc(var(--arc) * 195deg) }
+.addon-doc .st-blade { rotate:calc(var(--arc) * -14deg) }
+
+.addon-doc .tv-cat { transform-origin:212px 168px; rotate:calc(var(--arc) * 19deg) }
+.addon-doc .tv-eyes { translate:calc(var(--arc) * 11px) 0 }
+
+.addon-doc .fox-mask { transform-origin:238px 153px; rotate:calc(var(--arc) * -12deg) }
+.addon-doc .fox-charm { transform-origin:101px 152px; rotate:calc(var(--arc) * 14deg) }
+.addon-doc .fox-brush { rotate:calc(var(--arc) * 16deg) }
+
+.addon-doc .lp-rocket { translate:0 calc(var(--arc) * -47px) }
+.addon-doc .lp-beep { translate:0 calc(var(--arc) * -11px) }
+
+.addon-doc .quiz-cap { translate:0 calc(var(--arc) * 20px) }
+.addon-doc .quiz-pop { translate:0 calc(var(--arc) * -43px) }
+.addon-doc .quiz-gold { transform-origin:120px 115px; rotate:calc(var(--arc) * 22deg) }

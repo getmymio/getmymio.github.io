@@ -1,0 +1,284 @@
+// Miniature arcade prints for the game manual. Coordinates are in print units.
+// Tapering cuts leave the page colour showing through each block of ink.
+const ink = '#181813';
+const paper = '#f8f6ef';
+const flame = '#fb501b';
+const repeat = (count, draw) => Array.from({length: count}, (_, i) => draw(i)).join('');
+const cut = (d, fill = ink) => `<path d="${d}" fill="${fill}"/>`;
+const oval = (x, y, rx, ry, fill = ink) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}"/>`;
+
+function print(name, width, height, marks) {
+  return `<svg class="arcade-art scroll-print ${name}" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false" fill="${ink}">${marks}</svg>`;
+}
+
+function hatch(x, y, count, step, dx, dy, fill = paper) {
+  return cut(repeat(count, i => `M${x + i * step} ${y}l${dx} ${dy + i % 3}l${2-dx} ${-dy - i % 3}z`), fill);
+}
+
+function earth(x, y, width) {
+  return `<g transform="translate(${x} ${y}) scale(${width / 420} 1)">
+    <path d="M0 0Q64-5 192-3L414 0Q337 3 208 4L41 2L20 5L35 1Z"/>
+    ${cut(repeat(51, i => `M${14 + i * 8} 1l-10 ${2 + Math.round(Math.sin(i / 16) * (12 - i % 4))}l15 -13z`))}
+    <path d="M8 8L77 7L58 10ZM180 15L292 11L285 15ZM365 7H420L383 10Z"/>
+  </g>`;
+}
+
+function arcadeKey(x, y, size) {
+  return `<g transform="translate(${x} ${y}) scale(${size})">
+    ${oval(0, 10, 32, 15)}
+    ${oval(0, 9, 28, 12, paper)}
+    <path d="M-25 9V-1H25V9C26 23-26 23-25 9Z"/>
+    <g class="arcade-button">
+      ${oval(0, 0, 26, 12)}
+      ${oval(0, -1, 22, 8, flame)}
+      ${cut('M-17 0Q-14-7 7-6Q-10-4-15 1Z', paper)}
+    </g>
+  </g>`;
+}
+
+// A foreshortened deck. The shaft pivots inside the three rubber bellows.
+export const arcadeStick = print('arcade-deck', 510, 266, `
+  ${earth(52, 238, 360)}
+  <path d="M326 137C376 137 361 61 411 64C462 66 442 147 418 120C398 91 449 45 494 90L490 95C447 55 407 95 423 116C439 132 449 72 410 71C367 70 388 146 328 145Z"/>
+  <g transform="translate(489 89) rotate(52)">
+    <path d="M-9 -9H9V11H6V31H-6V11H-9Z"/>
+    ${cut('M-5-6H5V-3H-5ZM-5 0H5V3H-5ZM-3 14H3V25H-3Z',flame)}
+  </g>
+  <path d="M74 194L79 237L107 237L116 198Z"/>
+  <path d="M71 188L64 145L155 90L395 123Q407 125 407 134L411 172L323 240L78 199Q72 198 71 188Z"/>
+  ${cut('M69 147L156 95L401 128L318 189Z',flame)}
+  ${cut('M80 144L157 100L386 130L316 181Z')}
+  ${cut('M86 144L158 105L374 132L314 176Z',paper)}
+  ${cut('M72 153L316 194L318 230L78 192Z',flame)}
+  ${cut('M79 160L310 199L311 204L79 165Z')}
+  ${cut('M322 194L402 135L405 169L325 231Z',paper)}
+  <g transform="translate(333 196) skewY(-36)">
+    ${repeat(9, i => cut(`M${i * 8} 0h5v20l-5 2Z`))}
+  </g>
+  <g transform="translate(106 172) rotate(9.5)">
+    ${hatch(0, 18, 17, 6, 8, -16,ink)}
+    <path d="M133 1H191V17H133Z"/>
+    ${cut('M139 6H149V12H139ZM154 6H163V12H154ZM169 6H187V12H169Z',paper)}
+  </g>
+  ${arcadeKey(303,123,.86)}
+  ${arcadeKey(271,144,1)}
+  ${oval(173,134,56,17)}
+  ${oval(173,131,52,14,flame)}
+  ${oval(173,129,44,14)}
+  ${oval(173,126,38,12,paper)}
+  ${oval(173,123,34,12)}
+  ${oval(173,120,28,10,paper)}
+  ${oval(173,118,25,11)}
+  <g class="arcade-stick">
+    <path d="M148 61L173 58L184 119Q176 126 164 121Z"/>
+    ${cut('M154 65L161 66L172 119L168 118Z',paper)}
+    ${oval(150,53,41,41)}
+    ${oval(149,51,36,34,flame)}
+    ${cut('M120 53Q115 29 145 22Q123 33 125 46ZM132 45Q134 32 150 31Q141 33 137 44Z',paper)}
+    <path d="M130 77Q169 82 179 46Q186 83 142 85Z"/>
+    ${hatch(146,82,6,4,10,-15,ink)}
+  </g>
+  ${cut('M48 24L96 54L39 35ZM22 68L94 70L32 82ZM70 111L100 85L61 101ZM202 88L252 70L250 84ZM207 35L255 10L246 4Z',flame)}
+  <path d="M49 52L86 60L55 58ZM100 94L81 123L74 120ZM223 54L285 25L279 37ZM224 61L287 57L276 64Z"/>
+`);
+
+const emblems = {
+  dungeon: 'M-18-11L-7-5L0-17L7-5L18-11L12 10H-12ZM-10 13H10V17H-10Z',
+  climber: 'M-20 12L-1-16L8-1L12-6L21 12ZM-8 2L-1-4L4 0L-1-11Z',
+  farm: 'M-2 17V5Q-17 6-19-11Q-4-12 1 1Q0-15 19-16Q18 1 4 5V17Z',
+  village: 'M-16 9L-3-4H-11L0-19L11-4H4L17 9H3V17H-3V9Z',
+  rift: 'M-16-11L0-17L16-11L14 4Q10 13 0 18Q-11 12-14 4ZM0-11V12Q10 6 11-8Z',
+  estate: 'M-20 0L0-17L20 0H14V14H3V3H-4V14H-15V0Z',
+};
+
+function token(id) {
+  return `<g class="arcade-token">
+    ${oval(-3,4,30,30)}
+    ${oval(0,0,30,30)}
+    ${oval(0,0,26,26,flame)}
+    ${oval(0,0,22,22)}
+    ${oval(0,0,20,20,paper)}
+    <path fill-rule="evenodd" d="${emblems[id]}"/>
+    ${cut('M-23 2Q-24-19-3-24Q-22-17-23 2Z',paper)}
+  </g>`;
+}
+
+export function gameToken(id) {
+  return print('arcade-toss',186,92,`
+    <path d="M16 78Q42 7 96 35Q45 15 21 81ZM30 76Q52 30 76 42Q53 36 35 76Z"/>
+    ${cut('M151 19L170 4L174 11ZM159 33L185 30L185 37ZM155 53L178 62L175 68ZM58 19L53 9L61 8Z',flame)}
+    <g transform="translate(120 42)">${token(id)}</g>
+  `);
+}
+
+// The dragon guards the glowing seal. Its breath expands from the mouth.
+const dungeon = `
+  ${earth(42,275,408)}
+  <path d="M301 140Q391 103 424 30Q406 98 375 117Q450 88 466 56Q454 127 410 135L458 138L388 166L434 185L363 191L389 219Q379 242 411 272H225Q327 221 277 166Z"/>
+  ${cut('M294 146Q398 101 408 72Q377 134 294 158ZM355 146L444 94Q406 148 355 146ZM346 164L419 155L375 172Z',flame)}
+  ${cut('M283 144Q382 156 366 218Q358 247 391 272H245Q305 222 283 144Z',flame)}
+  ${cut('M286 168Q350 203 282 271H249Q305 223 286 168Z',paper)}
+  ${repeat(5,i=>cut(`M${282+Math.round(14*Math.sin(i*.95))} ${200+i*14}q44 11 52 4q-9 13-54 1Z`))}
+  ${repeat(3,i=>repeat(3,k=>cut(`M${319 + i*13 - k*4} ${204 + k*18 + i*2}q6 14 14 -3q-5 24-14 3Z`)))}
+  <path d="M269 91L275 27L297 72L325 24L322 77L381 54L335 118L345 149L315 196L271 219L211 209L203 184L245 181L271 153L157 165L147 128L161 110L194 121L233 90Z"/>
+  ${cut('M274 99L261 124L327 105L334 149L302 191L264 211L215 203L211 191L250 186L287 146L164 157L154 128L164 119L196 129L242 94Z',flame)}
+  ${cut('M225 118L276 96Q274 134 225 118Z')}
+  <path d="M170 160L187 189L215 184L233 194L262 172L271 148Z"/>
+  ${cut('M238 117L267 106Q261 125 238 117ZM280 85L281 56L294 81ZM305 78L317 55L312 83ZM317 94L361 69L330 103ZM175 163L187 182L194 161ZM201 160L214 174L217 159ZM232 156L241 169L246 156ZM224 185L230 174L237 185Z',paper)}
+  ${oval(256,114,4,7)}
+  ${oval(167,136,5,8)}
+  ${hatch(264,139,9,6,11,-14,ink)}
+  <path d="M263 206Q308 181 312 157Q309 193 263 206ZM178 147L239 134L190 149Z"/>
+  <g class="arcade-flame">
+    ${cut('M236 175C171 166 120 203 43 129Q43 165 78 177Q34 170 14 186Q76 188 98 208Q75 203 58 216Q143 249 178 200Q125 247 123 261Q210 238 192 203Q190 186 236 175Z',flame)}
+    ${cut('M200 180Q179 183 160 198Q136 221 94 195Q129 204 138 193Q109 189 95 174Q129 190 154 182Z',paper)}
+    <path d="M104 166Q85 156 69 111Q92 139 104 166ZM81 230L36 255L64 235ZM69 200L34 203L45 211Z"/>
+  </g>
+  ${cut('M71 108L42 77L45 91ZM98 124Q86 95 95 75Q103 93 98 124ZM27 135L4 121L14 134Z',flame)}
+`;
+
+// A weather flag at ledge 28 and a loop of rope following the route to the summit.
+const climber = `
+  ${earth(37,278,416)}
+  ${oval(207,135,91,91,flame)}
+  ${repeat(6,i=>cut(`M92 ${126+i*12}H${229+i*11}L91 ${128+i*13}Z`,paper))}
+  <path d="M16 277L56 226L81 219L131 136L187 210L259 53L302 126L323 130L351 197L374 160L459 277Z"/>
+  ${cut('M35 269L62 232L89 224L130 148L108 209L138 183L99 259L145 211L149 218L114 269Z M157 269L217 173L211 183L259 65L278 107L264 96L238 153L271 125L221 215L240 194L192 269Z M286 112L309 158L319 144L356 239L315 177L318 194L297 149Z M370 180L350 214L372 190L414 244L382 190L404 219Z',paper)}
+  <path d="M259 73L251 4L256 3L264 69Z"/>
+  <g class="arcade-flag">
+    ${cut('M255 8Q294-3 326 14T404 12L385 32L402 51Q371 73 327 54T260 48Z',flame)}
+    <path d="M257 8Q297-6 326 11Q355 24 402 11Q368 32 323 15Q294 1 257 12Z"/>
+    ${hatch(265,44,7,6,-4,-18,ink)}
+  </g>
+  ${hatch(141,261,8,7,23,-36)}
+  ${hatch(309,268,9,8,-23,-33)}
+  ${cut('M205 274Q252 214 295 230C350 242 314 280 305 250C293 207 266 208 253 187S291 147 276 126L261 85L280 124C301 160 244 163 261 187S309 216 310 248C315 265 335 239 294 236Q251 226 211 274Z',flame)}
+  <path d="M53 64Q70 55 89 64Q96 43 116 52Q93 54 90 73Q77 60 53 64ZM50 95Q63 91 68 98Q75 85 88 90Q73 92 70 105Z"/>
+  ${cut('M340 93L382 75L377 86ZM362 116L452 102L441 110ZM403 145L448 134L434 145Z',flame)}
+`;
+
+const farm = `
+  ${earth(33,273,414)}
+  <path d="M266 251Q179 257 121 154Q107 119 70 137Q97 98 140 120Q111 66 47 114Q58 65 117 60Q75 43 42 78C89-17 219 54 217 140Z"/>
+  ${cut('M79 43C170 15 178 88 211 142Q168 58 79 43ZM64 86Q135 26 183 147Q133 62 64 86ZM87 123Q151 103 164 176Q123 121 87 123Z',flame)}
+  ${cut('M126 43Q199 57 189 132Q171 59 126 43ZM95 71Q144 76 155 121Q120 76 95 71Z',paper)}
+  <path d="M219 222L232 258L205 268L238 266L262 272L245 257L237 219ZM286 215L307 258L272 264L306 265L335 272L317 258L307 210Z"/>
+  <path d="M147 126L224 151Q260 156 273 98L340 83Q370 159 347 201Q290 290 174 213L129 208L160 189L123 177L153 172L115 145Z"/>
+  ${cut('M151 144L199 166Q269 169 279 105L334 95Q369 157 342 191Q285 280 179 204L155 201L193 193L153 177L189 180Z',flame)}
+  ${cut('M271 104Q253 172 180 156Q230 192 287 168L275 186L303 167L307 194L325 159L346 169L333 106Z',paper)}
+  <path d="M217 151Q250 154 270 114Q257 151 217 151ZM243 146L277 99Q267 125 266 135ZM271 148L286 123L280 147ZM285 149L300 130L295 147ZM301 145L312 131L310 146ZM252 189Q211 207 179 199Q270 255 297 194Q284 161 252 189Z"/>
+  ${repeat(6,i=>cut(`M${197+i*12} ${203-i}q24 17 32 15q-21 2-32-15Z`,paper))}
+  <g class="arcade-rooster">
+    <path d="M270 123Q271 71 289 61C238 21 294 32 303 42C294 7 322 3 330 40C346 4 389 19 353 52L369 69L398 82L362 94Q380 151 345 122Q342 147 322 122Z"/>
+    ${cut('M292 57C255 30 293 40 312 53C291 23 313 2 328 49C345 20 371 15 348 52L334 67Z M344 94Q376 132 346 109Q341 132 329 113Z',flame)}
+    ${cut('M276 122Q271 54 327 58Q368 59 354 90Q333 123 318 98L318 122L308 101L303 125L290 110Z',paper)}
+    ${oval(338,77,9,9)}
+    ${oval(341,74,3,3,paper)}
+    ${cut('M360 72L388 82L357 87Z',flame)}
+    <path d="M404 54L454 23L448 37ZM415 77L471 72L465 84ZM410 101L456 122L444 124Z"/>
+  </g>
+  ${repeat(2,i=>`<g transform="translate(${96+i*307} 273) rotate(${i ? 11:-18})">
+    <path d="M0 0L-4-112L5-114L3 0ZM2 -45L-31 -81L-28 -63L3 -32ZM4 -23L27 -62L21 -38L2 -12Z"/>
+    ${repeat(4,j=>cut(`M1 ${-59-j*13}q-22 -7 -18 -21q13 3 18 21q17 -7 15 -22q-13 4-15 22Z`,flame))}
+  </g>`)}
+`;
+
+function spruce(x, y, scale) {
+  return `<g transform="translate(${x} ${y}) scale(${scale})">
+    <path d="M-6 0V-34L-55-24L-28-76L-44-68L-16-126L-30-118L0-191L29-121L15-127L46-69L27-77L57-27L6-34V0Z"/>
+    ${cut('M0-178L-21-127L-10-138L-13-125L7-144ZM-9-117L-36-79L-11-93L-20-81L1-97L16-91L6-110ZM-15-72L-43-33L-16-47L-22-36L2-51L19-42L7-62Z',paper)}
+  </g>`;
+}
+
+const village = `
+  ${earth(20,274,440)}
+  ${oval(179,136,88,89,flame)}
+  ${spruce(109,240,.92)}${spruce(61,262,.63)}${spruce(386,257,1.17)}${spruce(431,270,.58)}
+  <path d="M145 155L147 260L320 272L363 250V144L251 102Z"/>
+  ${cut('M151 172L227 105L306 166L312 263L155 254Z',flame)}
+  ${hatch(173,244,11,11,-8,-29,ink)}
+  <path d="M264 131V70H307V135ZM258 78V64H316V81Z"/>
+  ${cut('M269 81H285V114H269ZM262 67H313V71H262Z',paper)}
+  <g class="arcade-smoke">
+    <path d="M277 61C249 33 350 33 308 9Q370 31 302 44Q260 52 277 61ZM295 59Q287 50 328 43Q297 54 295 59Z"/>
+    ${cut('M264 50Q223 27 308 16Q259 28 264 50Z',flame)}
+  </g>
+  <path d="M111 173L216 74L323 100L390 175L305 187L226 116L141 181Z"/>
+  ${cut('M119 169L218 82L319 107L368 160L306 166L222 96L141 173Z',paper)}
+  <path d="M218 81L306 169L350 164L309 160ZM270 120L313 122L278 126ZM288 139L350 147L294 144ZM135 181L166 143L152 168Z"/>
+  ${cut('M188 157L225 125L257 157Z')}
+  ${cut('M213 162H259V257H214Z')}
+  ${cut('M220 172H249V248H220ZM162 181H199V220H162ZM271 182H300V221H271Z',paper)}
+  <path d="M177 176H183V226H177ZM156 197H204V202H156ZM281 179H287V224H281ZM268 198H305V203H268ZM239 206H246V213H239Z"/>
+  ${cut('M321 191L338 185V221L321 228ZM345 187L355 182V211L345 219Z',flame)}
+  ${cut('M22 259Q110 222 223 255Q301 278 377 249L409 271L24 273Z',paper)}
+  <path d="M14 261Q95 211 251 261Q83 225 14 261ZM250 272Q384 220 447 269Q378 235 250 272Z"/>
+  ${repeat(8, i=>oval(35 + i*54,35 + i*31 % 75,3,3,i%2?ink:flame))}
+`;
+
+const rift = `
+  ${earth(50,276,373)}
+  ${cut('M134 249L59 180L74 210L14 188L68 232L36 241ZM315 246L379 183L374 205L464 164L408 216L456 215L420 244Z',flame)}
+  ${[1,-1].map(sign=>`<g transform="translate(240 134) scale(${sign} 1) rotate(-49)">
+    <g class="arcade-sword">
+      <path d="M0-195L24-151L20 75H54L64 64L69 72L61 95H13V161L25 173L0 193L-25 173L-11 160V95H-59L-66 72L-59 65L-50 75H-19L-24-170Z"/>
+      ${cut('M0-181L16-147L13 75H-11L-17-166Z',paper)}
+      ${cut('M0-165L9-143L8 66L-4 67Z')}
+      ${cut('M-53 80H55V89H-53ZM0 162L14 173L-1 185L-15 173Z',flame)}
+      ${repeat(7,i=>cut(`M-7 ${101+i*8}l15 -4v3l-15 3Z`,paper))}
+    </g>
+  </g>`).join('')}
+  <path d="M111 79L238 29L369 79L361 144Q346 234 241 272Q136 231 118 151Z"/>
+  ${cut('M120 84L238 40L360 83L351 150Q329 232 241 261Q144 223 126 151Z',flame)}
+  <path d="M136 93L238 54L344 92L337 145Q322 210 241 245Q158 212 143 147Z"/>
+  ${cut('M242 63L336 96L330 145Q310 208 242 233Z',paper)}
+  ${cut('M235 89L193 135L235 211ZM247 89L290 135L247 211Z',flame)}
+  ${cut('M231 106L202 136L231 132Z',paper)}
+  <path d="M254 133L282 138L254 185Z"/>
+  ${repeat(6,i=>cut(`M${154+i*5} ${109+i*12}l37 -10l-35 16Z`,paper))}
+  ${repeat(6,i=>cut(`M${325-i*5} ${109+i*12}l-34 -11l32 17Z`))}
+  ${cut('M228 21L217 1H229ZM251 21L256 1L267 3ZM166 37L146 18L164 17ZM309 40L326 8L337 18Z',flame)}
+`;
+
+function die(x, y, size) {
+  return `<g transform="translate(${x} ${y}) scale(${size})">
+    <g class="arcade-die">
+      <path d="M-47-30L12-48L52-22L46 36L-11 56L-55 26Z"/>
+      ${cut('M-42-27L11-42L43-23L-6-5ZM-41-20L-11 2L-14 45L-49 23Z',paper)}
+      ${cut('M-4 0L45-16L39 31L-8 47Z',flame)}
+      ${oval(3,-24,8,5)}
+      ${oval(-34,-2,5,6)}${oval(-30,12,5,6)}${oval(-24,27,5,6)}
+      ${oval(7,8,5,5)}${oval(30,0,5,5)}${oval(6,31,5,5)}${oval(29,23,5,5)}
+    </g>
+  </g>`;
+}
+
+const estate = `
+  ${earth(38,276,403)}
+  <path d="M118 262L101 130L245 108L263 228L319 225L322 273Z"/>
+  ${cut('M125 264L108 139L235 118L256 266Z',paper)}
+  <g transform="translate(178 148) rotate(-7)">
+    <path d="M-113-57L-68-96H65L108-56Z"/>
+    ${cut('M-100-60L-65-90H62L98-60Z',flame)}
+    ${hatch(-62,-64,10,11,10,-21,ink)}
+    <path d="M-113-58H108V-22Q89-1 72-18Q53 1 35-18Q17 1 -1-18Q-18 1 -37-18Q-53 0-73-18Q-93 2-113-18Z"/>
+    ${repeat(6,i=>cut(`M${-107+i*36} -53h29v32q-13 18 -29 0Z`,i%2?paper:flame))}
+    <path d="M-60 5H-3V107H-60ZM4 5H56V83H4Z"/>
+    ${cut('M-54 11H-10V57H-54ZM9 11H51V75H9Z',flame)}
+    ${cut('M-50 15H-38L-50 42ZM-24 26L-28 48L-41 47ZM14 36L34 16H14Z',paper)}
+    ${oval(-19,69,5,5,paper)}
+  </g>
+  ${die(299,203,1.22)}
+  ${die(387,112,.93)}
+  ${cut('M361 177L408 254L386 243ZM416 177L440 205L433 213ZM270 52L335 75L291 42ZM312 30L342 60L327 20Z',flame)}
+  <g transform="translate(76 223) rotate(-14)">
+    ${repeat(4,i=>`<g transform="translate(0 ${i*12})">${oval(0,6,40,12)}${oval(0,2,40,12)}${oval(0,1,35,8,flame)}${hatch(-26,15,9,6,2,-4,paper)}</g>`)}
+  </g>
+  <g transform="translate(46 203) rotate(-15)">${token('estate')}</g>
+`;
+
+const scenes = {dungeon, climber, farm, village, rift, estate};
+
+export function gameScene(id) {
+  return print('arcade-scene', 480, 305, scenes[id]);
+}

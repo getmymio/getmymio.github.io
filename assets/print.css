@@ -1,7 +1,4 @@
-/* Hallmark · shape: two-colour broadside · genre: editorial · theme: custom · job: try · idea: "Interlock two independent tools for one show." · vibe: warm, tactile studio print in motion
- * paper: #f8f6ef · accent: #fb501b · display: DM Sans · body: DM Sans · hero: twin ink coils · nav: masthead · footer: directory · imagery: the product · signature: interlocking press lines
- * axes: paper/grotesk/vermillion · posture: matter-of-fact · contrast: dark ink on paper · fold: both apps · v2.0.0 */
-/* Pre-emit critique: two separate entries risk hiding the crossover. Show the connection in a worked example. */
+/* Shared print palette and masthead. */
 :root {
   --paper:#f8f6ef;
   --ink:#171813;
@@ -45,27 +42,7 @@ a.button:focus-visible { outline-color:var(--ink); }
 .cover .button,.patch .text-action { font-size:16px; border-radius:100px; padding:15px 24px; gap:24px; }
 .voice-button { color:var(--ink); background:var(--flame); border-color:var(--flame); }
 .voice-button:hover { background:var(--signal-hover); }
-.duet { position:relative; min-width:0; }
-.duet canvas,.duet img { width:100%; display:block; height:auto; aspect-ratio:4/3; }
-.duet-controls { display:flex; position:absolute; bottom:-3%; right:0; align-items:center; gap:8px; }
-.duet-controls button { display:inline-flex; align-items:center; gap:6px; font-size:13px; line-height:1.3; font-weight:550; color:var(--muted); padding:10px 6px; margin:0; }
-.duet-controls .icon { width:15px; height:15px; }
-.duet-controls button:hover:not(:disabled) { color:var(--accent); }
-.editions { background:linear-gradient(to right,var(--ink) 50%,var(--flame) 50%); }
-.editions-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
-.edition { padding-block:clamp(40px,4vw,70px); }
-.edition.lyv { background:var(--ink); color:var(--paper); padding-right:9%; }
-.edition.yap { background:var(--flame); padding-left:9%; }
-.edition-main { display:block; position:relative; padding-right:31%; }
-.edition-main h2 { font-size:clamp(54px,5.75vw,96px); font-weight:780; line-height:1; letter-spacing:-.087em; }
-.edition-main h2 span { font-size:.23em; letter-spacing:-.025em; font-weight:550; white-space:nowrap; }
-.edition-main p { margin-top:16px; max-width:29ch; font-size:clamp(18px,1.48vw,22px); line-height:1.35; letter-spacing:-.022em; text-wrap:balance; }
-.imprint { position:absolute; width:30%; right:0; top:5%; }
-.lyv .imprint { color:var(--flame); }
-.shortcuts { display:flex; justify-content:space-between; gap:10px 18px; flex-wrap:wrap; border-top:1px solid color-mix(in srgb,currentColor 35%,transparent); margin-top:36px; padding-top:14px; }
-.shortcuts a { display:flex; align-items:center; gap:6px; min-height:40px; font-weight:600; font-size:15px; }
-.shortcuts .icon { width:16px; height:16px; transform:rotate(-45deg); }
-.shortcuts a:hover,.directory a:not(.brand):hover { text-decoration:underline; text-underline-offset:4px; }
+.directory a:not(.brand):hover { text-decoration:underline; text-underline-offset:4px; }
 .patch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:8%; padding-block:var(--space); }
 .patch h2, .journey h2,.common-questions h2,.toolkit h2,.shelf h2,.sample-lab h2 {
   font-size:clamp(38px,4.1vw,68px); font-weight:665; letter-spacing:-.069em; line-height:1.01;
@@ -83,10 +60,8 @@ footer { color:var(--ink); border-top:1px solid var(--hair); background:var(--pr
 .directory a:not(.brand) { display:inline-flex; align-items:center; gap:5px; font-size:15px; font-weight:510; }
 .directory nav a:first-child { font-weight:730; margin-bottom:5px; }
 @media (prefers-reduced-motion:no-preference) {
-  [data-motion="on"] :is(.button .icon,.text-action .icon,.imprint,.shortcuts .icon) { transition:transform 200ms; }
+  [data-motion="on"] :is(.button .icon,.text-action .icon) { transition:transform 200ms; }
   [data-motion="on"] :is(.button,.text-action):hover .icon { transform:translateX(4px); }
-  [data-motion="on"] .shortcuts a:hover .icon { transform:rotate(-45deg) translateX(4px); }
-  [data-motion="on"] .edition-main:is(:hover,:focus-visible) .imprint { transform:rotate(-6deg) scale(1.06); }
 }
 @media(max-width:1050px) {
   .cover h1 { font-size:8.1vw; }
@@ -95,8 +70,6 @@ footer { color:var(--ink); border-top:1px solid var(--hair); background:var(--pr
   .header-row nav { gap:14px; }
   .header-row nav a { font-size:14px; }
   .header-row .button { padding-inline:14px; }
-  .shortcuts { justify-content:flex-start; gap:0 20px; }
-  .duet-controls { bottom:-10%; }
 }
 @media(max-width:840px) {
   .header-row .brand { font-size:29px; }
@@ -107,10 +80,6 @@ footer { color:var(--ink); border-top:1px solid var(--hair); background:var(--pr
   .directory > div { grid-column:1 / -1; }
   .cover { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .cover h1 { font-size:8.6vw; }
-  .edition-main { padding-right:22%; }
-  .edition-main .imprint { width:26%; }
-  .editions-grid .edition { padding-block:34px; }
-  .edition-main p { font-size:17px; }
   .patch { grid-template-columns:1fr; gap:18px; }
   .rig-art { width:min(410px,100%); margin:auto; }
 }
@@ -122,19 +91,11 @@ footer { color:var(--ink); border-top:1px solid var(--hair); background:var(--pr
   .cover h1 { font-size:clamp(48px,15vw,88px); }
   .cover .actions { margin-top:22px; gap:8px; }
   .cover .button { font-size:14px; padding-inline:14px; gap:12px; }
-  .duet { margin:16px auto; max-width:420px; }
-  .duet-controls { bottom:-22px; }
-  .editions { background:var(--ink); }
-  .editions-grid { width:100%; display:block; }
-  .editions-grid .edition { padding-inline:var(--gutter); }
-  .edition-main { padding-right:31%; }
-  .edition-main .imprint { width:30%; }
-  .shortcuts { margin-top:22px; }
   .directory { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 12px; }
   .directory .back-top { align-self:end; }
 }
 
-/* The two instrument panels share their shapes with the marks on the cover. */
+/* Instrument panels */
 .product-lead { gap:6%; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); padding-block:clamp(44px,5vw,90px); }
 .product-lead h1 { color:var(--ink); font-size:clamp(80px,8.2vw,122px); font-weight:780; line-height:1; letter-spacing:-.082em; margin:0 0 26px -.045em; }
 .product-lead h1 span { font-size:.22em; font-weight:580; letter-spacing:-.04em; }
@@ -144,9 +105,7 @@ footer { color:var(--ink); border-top:1px solid var(--hair); background:var(--pr
 .yap .button, #download-yap .primary { color:var(--ink); background:var(--flame); border-color:var(--flame); }
 .yap .button:hover, #download-yap .primary:hover { background:var(--signal-hover); }
 .family-art { position:relative; padding:clamp(25px,3.75vw,70px); border-radius:6px; isolation:isolate; background:var(--ink); }
-.family-art .imprint { width:130%; height:160%; top:-30%; right:-15%; opacity:.46; z-index:-1; stroke-width:.75; }
 .yap .family-art { background:var(--flame); }
-.yap .imprint { stroke-linejoin:round; }
 .family-art .monitor-foot, .family-art .switch-view {
   background:var(--paper); border-radius:0 0 8px 8px; padding:11px 14px; border:0; margin:0;
 }

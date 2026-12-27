@@ -1,10 +1,13 @@
 import { gameCard, shelfGames } from './game-guides.mjs';
+import { audience, afterParty, catchOfTheDay } from './lyv-audience.mjs';
+import { headset, tape } from './yap-headset.mjs';
+import { lyvCamera } from './lyv-camera.mjs';
+import { yapSongbird } from './yap-songbird.mjs';
 
 // Shared site copy and illustrations are rendered into HTML for direct links and no-JS reading.
 const tools = {
   lyv: {
     brand: 'Lyv!', kind: 'Live production', repo: 'lyv',
-    summary: 'Control OBS, bring guests on air and play games with chat.',
     title: 'Run your show from one desk.',
     intro: 'Plan a running order, check the next guest and give chat a vote. Keep your notes on your screen while OBS shows the audience only what you choose.',
     first: 'Rehearse a show', filter: 'Lyv', id: 'first-show',
@@ -35,7 +38,6 @@ const tools = {
   },
   yap: {
     brand: 'Yap!', kind: 'Voice & media', repo: 'mymio-app',
-    summary: 'Turn tips into spoken alerts, create voices and dub recordings.',
     title: 'Hear it before it goes live.',
     intro: 'Save a voice from a short recording. Test it on a donation in private, give it to a persona or use it to dub your next video.',
     first: 'Make a spoken alert', filter: 'Live', id: 'first-voice',
@@ -69,35 +71,11 @@ const tools = {
 };
 
 const arrow = '<svg class="icon" aria-hidden="true"><use href="#arr"/></svg>';
-// The printed marks use the same repeat-and-offset construction as the moving artwork.
-function imprint(id) {
-  const lines = Array.from({ length: 26 }, (_, i) => id === 'lyv'
-    ? `<rect x="${9 + i * 2.5}" y="${12 + i * .8}" width="100" height="88" rx="19" transform="rotate(${i * 2.1 - 35} ${59 + i * 2.5} 65)"/>`
-    : `<path d="M${i * 6 + 9} 69v${-(8 + Math.round(48 * Math.sin(i * .31) ** 2))}a2.3 2.3 0 0 1 4.6 0v${2 * (8 + Math.round(48 * Math.sin(i * .31) ** 2))}a2.3 2.3 0 0 1 -4.6 0Z" transform="rotate(14 88 69)"/>`
-  );
-  return `<svg class="imprint" viewBox="0 0 180 138" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${lines.join('')}</svg>`;
-}
-
-const starts = {
-  lyv: [['Try a rehearsal', 'lyv/#first-show'], ['Invite a guest', 'guides/#guide/lyv-guests'], ['Play with chat', 'lyv/games/']],
-  yap: [['Make a voice', 'yap/#first-voice'], ['Dub a video', 'guides/#guide/revoice'], ['Edit clips', 'addons/studio/']],
-};
-
-export const pair = Object.entries(tools).map(([id, item]) =>
-  `<article class="edition ${id}">
-    <a class="edition-main" href="./${id}/">
-      <h2>${item.brand} <span>by Mymio</span></h2>
-      <p>${item.summary}</p>${imprint(id)}
-    </a>
-    <div class="shortcuts">${starts[id].map(([label, url]) =>
-      `<a href="./${url}">${label}${arrow}</a>`).join('')}</div>
-  </article>`
-).join('');
-
 function gameShelf() {
   const genres = [...new Set(shelfGames.map(game => game[2]))].sort();
   return `<section class="wrap shelf" id="games" aria-labelledby="game-title">
     <div class="shelf-header"><div><h2 id="game-title">Play with chat.</h2><p>Pick a game to see the rules, commands and a video walkthrough.</p></div>
+      ${catchOfTheDay}
       <div class="browse-games" hidden>
         <select aria-label="Game genre"><option value="">All games</option>${genres.map(g => `<option>${g}</option>`).join('')}</select>
         <span role="status"></span>
@@ -124,7 +102,7 @@ export function productPage(id, template) {
       <a class="text-action" href="#${product.id}">${product.first}</a>
       </div>
     </div>
-    <div class="family-art">${imprint(id)}${monitor}</div>
+    <div class="family-art">${id==='lyv' ? audience : headset}${monitor}</div>
   </section>
   <nav class="wrap chapter-index" aria-label="On this page">
     <a href="#${id === 'lyv' ? 'games' : 'demos'}">${id === 'lyv' ? 'Games' : 'Demos'}</a>
@@ -133,7 +111,8 @@ export function productPage(id, template) {
   </nav>`;
   const details = `<section class="wrap journey" id="${product.id}">
     <div><p class="eyebrow">Getting started</p><h2>${product.first}.</h2>
-    <a class="addon-text-link" href="./downloads/#download-${id}">Installation instructions</a></div>
+    <a class="addon-text-link" href="./downloads/#download-${id}">Installation instructions</a>
+    ${id==='lyv' ? lyvCamera : yapSongbird}</div>
     <ol>${product.walk.map(([name, body, guide]) => `<li><h3>${name}</h3><p>${body}</p><a href="./guides/#guide/${guide}" aria-label="Show steps for ${name}">Show steps ${arrow}</a></li>`).join('')}</ol>
   </section>
   <section class="wrap toolkit" id="tools"><h2>Inside ${product.brand}</h2>
@@ -142,7 +121,7 @@ export function productPage(id, template) {
     <a href="${id === 'lyv' ? './guides/#guide/lyv-quiz' : './addons/'}">${id === 'lyv' ? 'Host a quiz' : 'Find Facecast and other add-ons'}</a>
     <a href="https://github.com/getmymio/${product.repo}">Source on GitHub</a></div>
   </section>
-  <section class="wrap common-questions" id="questions"><h2>Before you start</h2><div>
+  <section class="wrap common-questions" id="questions"><div><h2>Before you start</h2>${id==='lyv' ? afterParty : tape}</div><div>
     ${product.more.map(([question,answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}
     <a class="button" href="./downloads/#download-${id}">Get ${product.brand} ${arrow}</a>
   </div></section>

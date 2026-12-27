@@ -3,12 +3,13 @@
           <div class="section-intro">
             <div>
               <h1 id="download-title" class="page-title">Downloads</h1>
+              <p>
+                Choose Lyv! to run a stream or Yap! to make voices and spoken alerts. Both run on your computer and open in your browser. You can use either on its own.
+              </p>
+              <nav class="extra-links download-jumps" aria-label="Jump to download"><a href="#download-lyv">Lyv!</a><a href="#download-yap">Yap!</a><a href="#use-both">Use both apps</a><a href="#download-larynx">Larynx for OBS</a><a href="#download-mymio">Older Mymio preview</a></nav>
             </div>
-            <p>
-              Choose Lyv! to run a stream or Yap! to make voices and spoken alerts. Both run on your computer and open in your browser. You can use either on its own.
-            </p>
+            <!-- airmail -->
           </div>
-          <nav class="extra-links download-jumps" aria-label="Jump to download"><a href="#download-lyv">Lyv!</a><a href="#download-yap">Yap!</a><a href="#use-both">Use both apps</a><a href="#download-larynx">Larynx for OBS</a><a href="#download-mymio">Older Mymio preview</a></nav>
           <div class="start-grid">
             <article id="download-lyv" aria-labelledby="download-lyv-title">
               <h3 id="download-lyv-title">Lyv! by Mymio</h3>
@@ -77,7 +78,7 @@
               <a class="card-link install-guide" href="./yap/#first-voice">Your first spoken alert</a>
             </article>
             <section id="use-both" class="joint-setup">
-              <h2>Using both apps</h2>
+              <div><h2>Using both apps</h2><!-- relay --></div>
               <div>
                 <p>Open Lyv! and Yap! on the same computer. With your stream offline, switch Lyv! to <strong>Live</strong>, open <strong>Launchpad</strong> and select <strong>Connect Yap!</strong> Try pausing and resuming alerts. A paired phone needs permission to control them.</p>
                 <details class="install-platform-steps">
@@ -127,19 +128,22 @@
                 <a class="card-link" href="https://github.com/getmymio/Larynx/releases">Larynx releases</a>
               </div>
               <p class="install-note">These filters run directly in <a class="install-inline" href="https://obsproject.com/download">OBS Studio</a>. Look for <strong>Larynx-0.1.0-windows-x64.rar</strong> in your Downloads folder.</p>
-              <ol>
-                <li>Close OBS. Right-click the downloaded RAR and choose <strong>Extract All</strong>. If Windows doesn’t offer RAR extraction, use <a class="install-inline" href="https://www.7-zip.org/download.html">7-Zip</a>.</li>
-                <li>
-                  Paste the path below into File Explorer’s address bar and press Enter. If it doesn’t open, go to <code>%PROGRAMDATA%</code>. Create <code>obs-studio</code> if needed, then create <code>plugins</code> inside it.
-                  <div class="install-path">
-                    <code id="larynx-folder">%PROGRAMDATA%\obs-studio\plugins</code>
-                    <button type="button" id="copy-larynx-folder" class="install-copy" hidden>Copy path</button>
-                  </div>
-                  <span id="larynx-copy-status" class="install-note" role="status" hidden></span>
-                </li>
-                <li>Open the <code>plugins</code> folder from the extracted download. Copy its three folders <code>larynx-by-mymio</code>, <code>larynx-fx</code>, and <code>larynx-sc</code> into the OBS plugins folder. Keep the files inside those folders.</li>
-                <li>Reopen OBS. Right-click your microphone source, choose <strong>Filters</strong>, and select <strong>+</strong> under <strong>Audio/Video Filters</strong>. Start with <strong>Larynx by Mymio</strong> and make a short test recording.</li>
-              </ol>
+              <div class="filter-install">
+                <ol>
+                  <li>Close OBS. Right-click the downloaded RAR and choose <strong>Extract All</strong>. If Windows doesn’t offer RAR extraction, use <a class="install-inline" href="https://www.7-zip.org/download.html">7-Zip</a>.</li>
+                  <li>
+                    Paste the path below into File Explorer’s address bar and press Enter. If it doesn’t open, go to <code>%PROGRAMDATA%</code>. Create <code>obs-studio</code> if needed, then create <code>plugins</code> inside it.
+                    <div class="install-path">
+                      <code id="larynx-folder">%PROGRAMDATA%\obs-studio\plugins</code>
+                      <button type="button" id="copy-larynx-folder" class="install-copy" hidden>Copy path</button>
+                    </div>
+                    <span id="larynx-copy-status" class="install-note" role="status" hidden></span>
+                  </li>
+                  <li>Open the <code>plugins</code> folder from the extracted download. Copy its three folders <code>larynx-by-mymio</code>, <code>larynx-fx</code>, and <code>larynx-sc</code> into the OBS plugins folder. Keep the files inside those folders.</li>
+                  <li>Reopen OBS. Right-click your microphone source, choose <strong>Filters</strong>, and select <strong>+</strong> under <strong>Audio/Video Filters</strong>. Start with <strong>Larynx by Mymio</strong> and make a short test recording.</li>
+                </ol>
+                <!-- unbox -->
+              </div>
               <p class="install-note">Add <strong>Larynx-FX</strong> for voice effects. For music ducking, put <strong>Larynx-SC</strong> on the music source and select the microphone as its trigger.</p>
               <a class="card-link install-guide" href="./guides/#guide/larynx-install">OBS filter guide</a>
             </article>

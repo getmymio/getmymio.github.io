@@ -1,0 +1,28 @@
+/* The air mail run. Each vignette sits beside a step in the actual setup. */
+#start .section { padding-top:clamp(23px,2.5vw,44px) }
+#start .section-intro { display:grid; grid-template-columns:minmax(0,1fr) 49%; align-items:center; gap:3%; margin-bottom:24px }
+#start .section-intro p { margin:18px 0 0; color:var(--muted); max-width:48ch; font-size:clamp(16px,1.34vw,20px); line-height:1.45; letter-spacing:-.02em }
+#start .download-jumps { gap:8px 20px; margin-top:18px; padding:12px 0 0 }
+#start .scroll-print { width:100%; overflow:visible }
+.download-flight .parcel { transform-origin:112px 118px; transform:translateX(-23px) scale(.88) }
+#start .download-relay { width:min(100%,390px); margin:15px 0 0 }
+#start .filter-install { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:6%; align-items:center }
+#start .download-mix { width:min(100%,480px); margin-inline:auto }
+@media (prefers-reduced-motion:no-preference) {
+  .download-flight .plane { transform-origin:434px 146px; transform:translate(calc((var(--travel,.5) - .6) * 24px + 12px),calc((.6 - var(--travel,.5)) * 18px)) rotate(calc((.5 - var(--travel,.5)) * 9deg)) }
+  .download-flight .prop { transform-origin:529px 153px; transform:rotate(calc((var(--travel,.5) - .66) * 680deg)) }
+  .download-flight .parcel { transform:translate(-23px,calc((var(--travel,.5) - .54) * 50px)) rotate(calc((var(--travel,.5) - .5) * -20deg)) scale(.88) }
+  .download-relay .message { transform:translateX(calc((var(--travel,.5) - .5) * 155px)) }
+  .download-mix .fader { transform: translateY(calc((var(--travel,.5) - .5) * var(--throw))) }
+  .download-mix .listening { transform-origin:260px 185px; transform:rotate(calc((var(--travel,.5) - .5) * -13deg)) }
+}
+@media (max-width:960px) {
+  #start .filter-install { grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:4% }
+}
+@media (max-width:760px) {
+  #start .section-intro { grid-template-columns:1fr; gap:12px }
+  #start .download-flight { width:min(92%,360px); justify-self:center }
+  #start .download-relay { width:min(75%,300px) }
+  #start .filter-install { display:block }
+  #start .download-mix { width:min(80%,325px); margin-block:10px 25px }
+}

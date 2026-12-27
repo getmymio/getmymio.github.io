@@ -1,24 +1,27 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { prints } from './desk-prints.mjs';
+import { extensionPrints } from './extension-prints.mjs';
+import { downloadPrint } from './download-print.mjs';
 import { consoleArt } from './console.mjs';
 import { gamePages } from './game-guides.mjs';
-import { pair, productPage } from './products.mjs';
+import { productPage } from './products.mjs';
 import { project } from './public-files.mjs';
 
 const pages = {
   ...gamePages,
   home: {
-    assets: ['duet'],
+    assets: ['encore'],
   },
   lyv: {
     title: 'Lyv! by Mymio — Stream control and audience games',
     description: 'Plan the show, rehearse with sample chat, bring guests on air, run viewer games and control OBS from Lyv! by Mymio.',
-    assets: [],
+    assets: ['product-scenery'],
   },
   yap: {
     title: 'Yap! by Mymio — Local voices and spoken alerts',
     description: 'Build your voice library, rehearse spoken alerts, set up chat personas and dub a video with Yap! by Mymio.',
-    assets: ['broadcast-story', 'output-preview', 'product-experiments', 'product-plates'],
+    assets: ['broadcast-story', 'output-preview', 'product-experiments', 'product-plates', 'product-scenery'],
   },
   workflows: {
     title: 'Streaming workflows',
@@ -85,16 +88,24 @@ export async function renderPage(name) {
   let markup = await readFile(path.join(project, 'index.html'), 'utf8');
 
   if (name === 'home') {
-    markup = markup.replace('<!-- console -->', consoleArt).replace('<!-- pair -->', pair);
+    markup = markup.replace('<!-- console -->', consoleArt);
   } else {
     let content = page.render ? page.render() : await readFile(path.join(project, 'pages', name + '.html'), 'utf8');
     if (name === 'lyv' || name === 'yap') content = productPage(name, content);
+    if (name.startsWith('addons/')) content = extensionPrints(name, content);
+    if (name === 'downloads') content = downloadPrint(content);
     markup = markup
       .replace('data-page="home"', 'data-page="' + name + '"')
       .replace(/<title>[^<]*<\/title>/, '<title>' + page.title + ' | Mymio</title>')
       .replace(/name="description"\s+content="[^"]*"/, 'name="description" content="' + page.description + '"')
       .replace(/(<main id="main">)\s*[\s\S]*?(    <\/main>)/, (_, start, end) => start + '\n' + content + end)
       .replace(/((?:href|src|poster)=")\.\//g, '$1' + '../'.repeat(name.split('/').length));
+  }
+
+  markup = markup.replace(/<!-- print:([a-z-]+) -->/g, (_, id) => prints[id] ?? '');
+  if (!markup.includes('id="motion-control"')) {
+    markup = markup.replace(/<a [^>]*class="button nav-start"[^>]*>.*?<\/a>/, link =>
+      '<div class="press-controls"><button type="button" id="motion-control" class="scope-switch" aria-label="Pause site animations" hidden></button>' + link + '</div>');
   }
 
   const origin = 'https://getmymio.github.io/';
@@ -126,6 +137,10 @@ export async function renderPage(name) {
     markup = markup.replace('data-destination="' + name + '"', 'data-destination="' + name + '" aria-current="page"');
   }
   const enabledAssets = new Set(['editorial-motion', 'products', 'print', ...page.assets]);
+  if (!enabledAssets.has('product-scenery')) enabledAssets.add('print-motion');
+  if (['home', 'workflows', 'addons', 'guides', 'facecast'].includes(name)) enabledAssets.add('desk-prints');
+  if (name.startsWith('addons/')) enabledAssets.add('extension-prints');
+  if (name === 'downloads') enabledAssets.add('download-print');
   return markup.replace(/^    <(?:link|script)\b[^\n]*assets\/([\w-]+)\.(?:css|js)"[^\n]*\r?\n/gm,
     (line, name) => enabledAssets.has(name) ? line : '');
 }

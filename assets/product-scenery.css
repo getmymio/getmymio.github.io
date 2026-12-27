@@ -1,0 +1,115 @@
+/* The screen's own box is the registration frame. The foreground is always
+   interactive, while the printed parts can extend outside all four edges. */
+#main { position:relative; isolation:isolate }
+.product-lead {
+  grid-template-columns:minmax(0,39fr) minmax(0,56fr); gap:5%;
+  padding-block:clamp(119px,8.6vw,154px) clamp(161px,11vw,185px);
+}
+.product-lead.yap { padding-block:clamp(158px,12.7vw,198px) clamp(144px,10.6vw,176px) }
+.product-lead .family-art {
+  width:77%; padding:0; justify-self:center; overflow:visible;
+  background:transparent; border-radius:0;
+}
+.product-lead :is(.live-demo,.monitor) {
+  position:relative; background:var(--paper); border:3px solid var(--ink);
+  box-shadow:0 5px 0 var(--ink); border-radius:11px;
+}
+.live-demo .show-head { display:flex; align-items:center; gap:10px; justify-content:space-between; margin-bottom:22px }
+.show-head .scope-switch { font:550 13px var(--sans); color:var(--paper); flex-shrink:0; min-height:33px; padding:6px }
+.show-head .scope-switch:hover { color:var(--signal-soft) }
+.rig-print,.chapter-spot,.last-print,.margin-print { pointer-events:none; user-select:none; display:block; overflow:visible }
+.rig-print { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+.quiz-mark, .lake-mark { display:none }
+.family-art:has([data-view="quiz"][aria-pressed="true"]) .quiz-mark,
+.family-art:has([data-view="lake"][aria-pressed="true"]) .lake-mark { display:inline }
+.family-art:has(:is([data-view="quiz"],[data-view="lake"])[aria-pressed="true"]) .vote-mark { display:none }
+.film-echo,.mix-echo {display:none}
+.family-art:has(:is([data-scope="filter"],[data-scope="mix"])[aria-pressed="true"]) .output-echo {display:none}
+.family-art:has([data-scope="filter"][aria-pressed="true"]) .film-echo,
+.family-art:has([data-scope="mix"][aria-pressed="true"]) .mix-echo {display:inline}
+.catch-print {display:block; width:clamp(150px,18vw,305px); overflow:visible; pointer-events:none}
+.fish-leap { transform-box:fill-box; transform-origin:center }
+@media(max-width:1179px){ .catch-print{display:none} }
+.chapter-spot { width:94%; max-height:min(46vh,375px); margin:clamp(34px,5vw,80px) auto 0 0 }
+.last-print { width:min(87%,455px); margin:45px 0 0 }
+.tape { width:min(80%,385px) }
+@media (min-width:991px) {
+  #main:has(.margin-print) .common-questions:has(.tape) { border-top-color:transparent }
+}
+.margin-print { position:absolute; inset:0; width:100%;height:100%; z-index:-1; overflow:hidden }
+
+@media(prefers-reduced-motion:no-preference) {
+  [data-motion="on"] .spectator {
+    transform-origin:bottom; transform-box:fill-box;
+    animation:wave-seat 3.8s ease-in-out var(--lag) infinite;
+  }
+  [data-motion="on"] .confetto {
+    animation:air-paper 4.5s ease-in-out var(--lag) infinite;
+  }
+  [data-motion="on"] .fan-sign,[data-motion="on"] .fan-bubble {
+    transform-origin:bottom center; transform-box:fill-box;
+    animation:cheer 4s ease-in-out infinite;
+  }
+  [data-motion="on"] .fan-bubble { animation-delay:-1.3s }
+  [data-motion="on"] .cup-meter path, [data-motion="on"] .output-echo path {
+    transform-box:fill-box; transform-origin:center;
+    animation:headphone-wave 1.55s calc(-.19s * var(--bar)) ease-in-out infinite;
+  }
+
+  [data-motion="on"] .playhead { animation:scan-film 5.5s linear infinite }
+  [data-motion="on"] .meter-block:nth-child(n+12) { animation:read-level 1.8s ease var(--beat) infinite }
+  [data-motion="on"] .camera-signal, [data-motion="on"] .trill, [data-motion="on"] .sound-marks {
+    animation:voice-pulse 2.4s ease infinite; transform-origin:center; transform-box:fill-box;
+  }
+  [data-motion="on"] .trill { transform-origin:100% 80% }
+  [data-motion="on"] .camera-reel, [data-motion="on"] .tape-reel {
+    transform-box:fill-box;transform-origin:center;animation:spindle 9s linear infinite;
+  }
+  .output-echo { transform-box:fill-box; transform-origin:center }
+  .camera-head { transform-box:view-box; transform-origin:218px 236px }
+  .bird-wing { transform-box:fill-box; transform-origin:13% 34% }
+  .art-sleep *, [data-page-asleep] .rig-print *, [data-page-asleep] .chapter-spot *, [data-page-asleep] .last-print * { animation-play-state:paused !important }
+}
+@keyframes scan-film { from{translate:-17px 0} to{translate:204px 0} }
+@keyframes read-level { 0%, 25%, 100%{opacity:1} 60%,90%{opacity:.12} }
+@keyframes voice-pulse { 0%,60%,100%{scale:1} 43%,72%{scale:.91} }
+@keyframes wave-seat { 0%,70%,100%{transform:translateY(0)} 80%{transform:translateY(-4px) rotate(3deg)} }
+@keyframes air-paper { 0%,100%{translate:0 -4px} 50%{translate:3px 5px} }
+@keyframes cheer { 0%,100%{transform:rotate(0deg)} 53%{transform:translateY(-5px) rotate(5deg)} }
+@keyframes headphone-wave { 0%,100%{scale:1 .58} 24%{scale:1 1} 45%{scale:1 .38} 75%{scale:1 .85} }
+@keyframes spindle { to{rotate:1turn} }
+
+@media(max-width:1170px) {
+  .product-lead .family-art .show-screen { padding:23px }
+  .product-lead .show-head { font-size:12px }
+  .show-head .scope-switch span { display:none }
+  .product-lead .monitor-foot { justify-content:center }
+  .product-lead .instrument-name { display:none }
+  .product-lead .scope-modes button { padding-inline:9px }
+  .product-lead .actions { gap:15px; flex-wrap:wrap }
+}
+@media(max-width:990px) {
+  .product-lead { grid-template-columns:40fr 56fr; gap:4% }
+  .product-lead .family-art :is(.switch-view,.monitor-foot) { padding:8px 4px }
+  .product-lead .family-art .scope-modes button { font-size:12px; padding-inline:6px }
+  .product-lead .family-art .switch-view button { padding-inline:12px }
+  .product-lead .family-art .show-screen { padding:16px }
+  .product-lead .show-head b { margin-right:4px }
+  .live-demo .quiz-answers span, .live-demo .vote-line { font-size:13px; padding:10px }
+  .product-lead .show-screen h3 {font-size:19px}
+  .margin-print { display:none }
+}
+@media(max-width:760px) {
+  .product-lead, .product-lead.yap { grid-template-columns:1fr; padding-block:44px 135px; gap:120px }
+  .product-lead.yap { gap:152px }
+  .product-lead .family-art { width:min(74%,405px) }
+  .chapter-spot, .last-print { width:min(60%,270px); margin:24px auto 0 }
+}
+@media(max-width:500px) {
+  .product-lead .family-art { width:87% }
+  .product-lead .family-art .rig-print { width:100%; height:100%; scale:.88 1 }
+  .product-lead .family-art .show-screen { padding:13px }
+  .product-lead .family-art .scope-modes button { font-size:11px; padding-inline:5px }
+  .product-lead .family-art .switch-view button { font-size:13px; padding-inline:8px }
+}
+@media print { .margin-print {display:none} }
