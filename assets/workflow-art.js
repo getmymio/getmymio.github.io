@@ -586,7 +586,41 @@
         : pill(38,172,156,'Prepare my week') + textAt(642,188,'Suggested moments','wf-meta','end'));
   }
 
-  const stories = { chat, guests, highlights, donation, video, persona, clips, studio, launchpad };
+  function publishing(step) {
+    if (step === 0) return (
+      textAt(36, 43, 'Video library', 'wf-large wf-bright') + pill(545, 23, 99, 'Add MP4') +
+      [['Friday recap', 'Video editor', 'Draft'], ['One last round', 'Clip Farm', 'New'], ['Opening credits', 'Voiceover', 'Ready']]
+        .map(([title, origin, state], i) => {
+          const y = 60 + 48 * i;
+          return fade(box(36, y, 608, 40, i === 1 ? '#4c342c' : '#2e2c29', i === 1 ? accent : '#4b4843') +
+            badgeIcon(49, y + 8, i === 2 ? 'mic' : 'film', i === 1 ? accent : steel) +
+            textAt(89, y + 25, title, 'wf-bright') + textAt(340, y + 25, origin, 'wf-meta') +
+            pill(552, y + 9, 78, state, i === 1 ? 'accent' : 'steel'), i * 65);
+        }).join('')
+    );
+    if (step === 1) return (
+      box(34, 20, 208, 182, '#1a1918') + box(94, 32, 88, 155, '#4c342c', accent) +
+      wave(102, 106, 72, source.slice(0, 22), pearl, 32) + textAt(138, 167, '00:32', 'wf-meta', 'middle') +
+      textAt(275, 49, 'Title', 'wf-meta') + box(275, 59, 368, 40) + textAt(289, 84, 'One last round', 'wf-bright') +
+      textAt(275, 126, 'The last play of the night.') + line(275, 140, 643, 140) +
+      pill(275, 158, 94, 'Approve') + flow(379, 169, 60) + badgeIcon(451, 157, 'check') +
+      textAt(483, 174, 'Ready · still local', 'wf-bright')
+    );
+    return (
+      textAt(36, 43, 'Review upload', 'wf-large wf-bright') + textAt(36, 77, 'One last round', 'wf-bright') +
+      textAt(36, 100, 'Friday · 18:00 local time', 'wf-meta') +
+      textAt(36, 126, 'Not made for kids', 'wf-meta') + pill(36, 158, 148, 'Schedule 1 video') +
+      flow(207, 169, 92) + textAt(312, 173, 'After upload', 'wf-meta') +
+      box(425, 29, 212, 164) + textAt(446, 58, 'Upcoming', 'wf-bright') +
+      ['M','T','W','T','F','S','S'].map((day, i) => {
+        const x = 449 + i * 27;
+        return textAt(x, 87, day, 'wf-meta', 'middle') + box(x - 10, 99, 20, 28, i === 4 ? '#744634' : '#383632', i === 4 ? accent : '#514d46', 3) +
+          (i === 4 ? fade(dot(x, 113, pearl, 3), 130) : '');
+      }).join('') + textAt(446, 162, 'Fri · One last round', 'wf-meta')
+    );
+  }
+
+  const stories = { chat, guests, highlights, publishing, donation, video, persona, clips, studio, launchpad };
   window.renderWorkflowArt = (container, storyId, stepIndex) => {
     const draw = stories[storyId];
     if (

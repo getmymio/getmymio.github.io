@@ -2,7 +2,7 @@
         <nav class="addon-breadcrumb" aria-label="Breadcrumb"><a href="./addons/">Add-ons</a><span>Studio</span></nav>
         <header class="addon-doc-intro">
           <h1 class="page-title" id="addon-doc-title">Yap! Studio</h1>
-          <p>Turn a recording into a landscape clip and a vertical Short, then add captions or a voiceover. For a whole stream, the newer source build adds Clip Farm and a YouTube publishing queue.</p>
+          <p>Cut a recording into a landscape video and a vertical Short. The current source build adds Clip Farm and a YouTube library where you can review both cuts and choose when each goes public.</p>
         </header>
         <div class="addon-doc-grid">
           <aside class="addon-doc-aside" aria-label="Requirements and links">
@@ -20,7 +20,8 @@
                 <li><a href="#voiceover">Make a voiceover</a></li>
                 <li><a href="#source-build">Get the newer source tools</a></li>
                 <li><a href="#clip-farm">Find and review highlights</a></li>
-                <li><a href="#youtube">Plan YouTube uploads</a></li>
+                <li><a href="#youtube">Use the YouTube library</a></li>
+                <li><a href="#weekly-shorts">Prepare a week of Shorts</a></li>
                 <li><a href="#product-demo">Make a product demo</a></li>
                 <li><a href="#troubleshooting">Troubleshooting</a></li>
               </ul>
@@ -71,13 +72,13 @@
             </section>
             <section id="source-build">
               <h2>Get the newer Studio tools</h2>
-              <p>Clip Farm, YouTube scheduling and Product demo are in the current source. The Studio v0.1.0 ZIP in Add-ons predates these features. Installing the Yap! source ZIP alone builds the main app.</p>
+              <p>Clip Farm, the YouTube library and Product demo need the current Yap! and Studio source. The Studio v0.1.0 ZIP in Add-ons predates these tools. The Yap! source ZIP includes the Studio code, which you build separately.</p>
               <details>
                 <summary>Build Studio with the Yap! source</summary>
                 <ol>
                   <li>Start with a fresh <a href="./downloads/#download-yap">Yap! source setup</a> in a separate folder. Skip installing Studio from Add-ons. An installed Studio package takes priority over the local build.</li>
                   <li>Quit MyMio Core from the tray. With Node.js 22 installed, open a terminal in the Yap! folder containing <code>package.json</code>. Run <code>npm ci</code>, then <code>npm run build --workspace "@mymio/studio"</code>.</li>
-                  <li>After both commands finish, reopen Yap! and choose <strong>Add-ons → Studio → Open</strong>. Look for <strong>Clip Farm</strong> in <strong>Video editor</strong>.</li>
+                  <li>After both commands finish, reopen Yap! and choose <strong>Add-ons → Studio → Open</strong>. Look for the <strong>YouTube</strong> tab beside <strong>Voiceover</strong> and <strong>Clip Farm</strong> inside <strong>Video editor</strong>.</li>
                 </ol>
                 <p>See the <a href="https://github.com/getmymio/mymio-app/blob/main/CONTRIBUTING.md">Yap! development setup</a> for prerequisites and the <a href="https://github.com/getmymio/mymio-studio#readme">Studio source guide</a> for the separate add-on build.</p>
               </details>
@@ -94,11 +95,23 @@
               <p>Already have clips on Twitch? Paste your channel’s clips page to save the available public clips under <strong>Saved clips → Twitch originals</strong>. Large channels can use several gigabytes. Repeating the import skips saved clips.</p>
             </section>
             <section id="youtube">
-              <h2>Review and schedule YouTube Shorts</h2>
+              <h2>Review and publish from the YouTube library</h2>
+              <p>Open <strong>Studio → YouTube</strong> in the <a href="#source-build">current source build</a>. You can prepare drafts before connecting a channel. <a href="./workflows/?story=publishing#lab">Try the publishing walkthrough</a>.</p>
+              <ol>
+                <li><strong>Choose a video.</strong> Finished edits, voiceover videos and Clip Farm exports appear in <strong>All videos</strong>. Use <strong>Add MP4</strong> to save a local copy of another video up to 2 GB. From a finished edit, choose <strong>Review for YouTube</strong> or pick the landscape or vertical version.</li>
+                <li><strong>Check the cut.</strong> Under <strong>Needs review</strong>, play the video and edit the title and description. Choose <strong>Save draft</strong> to come back later or <strong>Approve</strong> to move it to <strong>Ready</strong>. Both actions stay local.</li>
+                <li><strong>Connect your channel.</strong> Open <strong>Connect YouTube</strong> and follow the instructions to enable YouTube Data API v3 and create a Google desktop OAuth client. Click <strong>Choose desktop client JSON</strong>, open the file and sign in to your channel.</li>
+                <li><strong>Choose a release.</strong> Under <strong>Ready</strong>, pick <strong>Upload or schedule</strong> for one video or plan several together. Select the audience and visibility. Private is the default. For a public schedule, choose local times more than ten minutes ahead.</li>
+                <li><strong>Confirm the upload.</strong> Choose <strong>Review upload</strong>. Check the channel, selected videos and release times before confirming. Scheduled videos upload now and become public at the chosen times.</li>
+              </ol>
+              <p>Follow upload progress in <strong>Transfers</strong> and keep Yap! open until the uploads finish. <strong>Upcoming</strong> shows scheduled releases. <strong>History</strong> keeps upload records from this installation. Check YouTube Studio for later visibility changes or before retrying a failed transfer under <strong>Needs attention</strong>.</p>
+            </section>
+            <section id="weekly-shorts">
+              <h2>Prepare a week of Shorts</h2>
               <ol>
                 <li>In <strong>Clip Farm → Prepare my week</strong>, choose a recording, a saved clip or a YouTube or Twitch link. For a link, select <strong>Prepare Shorts after import</strong>. To collect new finished Twitch streams while Yap! runs, enable <strong>Watch a Twitch channel</strong>.</li>
                 <li>Play each draft under <strong>Review</strong>. Edit its title and description, then choose <strong>Approve &amp; next</strong>. Approval saves your picks locally.</li>
-                <li>Open <strong>Connect YouTube</strong>. Follow the first-time instructions to enable YouTube Data API v3 and create a Google desktop OAuth client. Select <strong>Choose desktop client JSON</strong>, open your downloaded file and sign in to the channel.</li>
+                <li>Use <a href="#youtube">Connect YouTube</a> if you haven’t linked a channel yet. The weekly planner keeps your Clip Farm picks separate from unrelated videos in the library.</li>
                 <li>Under <strong>Approved</strong>, choose your audience and visibility. For scheduled videos, check the local release times. Choose <strong>Review upload</strong> and confirm the channel and clips before sending.</li>
               </ol>
               <p>Keep Yap! running until transfers finish. Scheduled videos upload now and become public at the chosen times. Check <strong>Uploads</strong> before retrying an interrupted transfer.</p>
@@ -110,6 +123,10 @@
             <section id="troubleshooting">
               <h2>Fix common problems</h2>
               <dl>
+                <dt>I can’t see the YouTube tab</dt>
+                <dd>Check the <a href="#source-build">source build instructions</a>. An older Studio package can take priority over your local build. After updating Yap! and Studio, quit MyMio Core in the system tray and reopen Yap!</dd>
+                <dt>A file is missing or a video opens an earlier review</dt>
+                <dd>Use <strong>Add MP4</strong> with the original file to restore a missing copy. If Studio recognizes an identical video, it opens the existing entry and keeps its review and upload history.</dd>
                 <dt>There is no replay to open</dt>
                 <dd>Check that Replay Buffer is enabled and running in OBS. Save another replay and refresh <strong>Recent recordings</strong> in Studio.</dd>
                 <dt>Studio asks for a speech model</dt>

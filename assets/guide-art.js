@@ -889,6 +889,25 @@
           pulse(242, 82, 33) + card(290, 51, 229, 'Review upload', 'YouTube · Private', accent);
       },
     },
+    'studio-youtube': {
+      headings: ['Studio / YouTube', 'Approval stays local', 'After you confirm the schedule'],
+      render(step) {
+        if (step === 0) return (
+          selection(['Video editor', 'Clip Farm', 'Add MP4'], 1) + pulse(229, 84, 40) +
+          card(285, 55, 234, 'One last round', 'Vertical · 00:32', accent)
+        );
+        if (step === 1) return (
+          box(21, 46, 142, 75) + path('M82 68v28l23-14z', pearl) + caret(34, 111, 5, 114) +
+          txt(181, 71, 'One last round', 'gs-head') + txt(181, 95, 'Needs review', 'gs-key') +
+          tag(313, 70, 82, 'Approve', accent) + pulse(406, 82, 31) + check(451, 82) + txt(475, 86, 'Ready', 'gs-head')
+        );
+        return (
+          card(21, 51, 137, 'Transfers', 'Upload now', steel) + pulse(170, 78, 26) +
+          card(207, 51, 144, 'Upcoming', 'Fri · 18:00', accent) + pulse(363, 78, 26) +
+          card(400, 51, 119, 'History', 'Local record', pearl)
+        );
+      },
+    },
     'studio-clips': {
       headings: ['Capture the play', 'Review the cut', 'Export both sizes'],
       render(step) {

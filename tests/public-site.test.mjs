@@ -211,6 +211,28 @@ test('the game library and the voice previews ship with their own media and cont
   assert.ok(yap.includes('data-art="live"') && yap.includes('data-art="fx"'));
 });
 
+test('the YouTube library walkthrough covers local review, confirmation and tracking', async () => {
+  const context = { window: {} };
+  for (const file of ['assets/mymio-guides.js', 'assets/guide-art.js', 'assets/workflow-art.js']) {
+    runInNewContext(await read(file), context, { filename: file });
+  }
+  const { mymioGuides, renderGuideArt, renderWorkflowArt } = context.window;
+  const guide = mymioGuides.find(g => g.id === 'studio-youtube');
+  assert.ok(guide && references(documents.get('yap/index.html')).includes('../guides/#guide/studio-youtube'));
+  const studio = documents.get('addons/studio/index.html');
+  assert.match(studio, /Studio → YouTube/);
+  assert.match(studio, /Add MP4/);
+  assert.ok(references(studio).includes('../../workflows/?story=publishing#lab'));
+  for (const [index, label] of ['Add MP4', 'Approve', 'Upcoming'].entries()) {
+    for (const [render, id] of [[renderGuideArt, guide.id], [renderWorkflowArt, 'publishing']]) {
+      const screen = { innerHTML: '' };
+      render(screen, id, index);
+      assert.ok(screen.innerHTML.includes(label), id + ' needs ' + label);
+      assert.doesNotMatch(screen.innerHTML, /undefined|NaN/);
+    }
+  }
+});
+
 test('local fragments and deep links reach the right published page', async () => {
   const context = { window: {} };
   for (const file of ['assets/mymio-guides.js', 'assets/larynx-guides.js']) {

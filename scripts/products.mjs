@@ -52,10 +52,11 @@ const tools = {
       ['02', 'Delivery', 'Speech & pronunciation', 'Try names and game terms in the sandbox. Tune the pace, use a pronunciation dictionary and check how emotes and punctuation sound.', 'sandbox'],
       ['03', 'On stream', 'Spoken alerts & personas', 'Read the tip, comment on it or answer a tagged question in character. Approve the result in the queue before it reaches the overlay.', 'live-alerts'],
       ['04', 'Included workspace', 'Revoice dubbing', 'Work on excerpts up to six minutes. Separate speakers, review translations and compare original and dubbed audio by track or project. Lip sync is optional.', 'revoice'],
-      ['05', 'Optional add-on', 'Studio clips & voiceovers', 'Edit OBS replays and add captions. The latest source includes Clip Farm for local recordings, Twitch VODs and YouTube videos. Review clips and confirm any uploads. The original Studio ZIP predates Clip Farm.', 'studio-clips'],
+      ['05', 'Optional add-on', 'Studio clips & voiceovers', 'Cut an OBS replay, add captions or narrate it with a saved voice. Export a landscape video and a vertical Short from the same cut.', 'studio-clips'],
+      ['06', 'Latest Studio source', 'Find clips in a stream', 'Start Clip Farm with a recording, Twitch VOD or YouTube video. Check the suggested cuts, captions and framing before exporting your picks.', 'clip-farm'],
       ['07', 'Optional add-on', 'Facecast avatars', 'Animate an avatar with a microphone or camera. Try V1 for audience effects or V2 for a layered illustrated character. Add the output as a browser source in OBS.', 'facecast'],
       ['08', 'Optional add-on', 'Akustia songs & vocals', 'Write a song, rework a section, separate singers or try another voice. Compare mixes and use Quick Video to turn artwork and timed lyrics into a video.', 'akustia'],
-      ['09', 'Latest Studio source', 'Clip Farm to YouTube', 'Choose Prepare my week to turn a recording into a shortlist. Review captions, titles and framing, approve your picks and confirm the channel and schedule.', 'clip-farm'],
+      ['09', 'Latest Studio source', 'YouTube library', 'See finished edits, Clip Farm exports and local MP4s together. Review a draft, schedule a release and check what you’ve already uploaded.', 'studio-youtube'],
     ],
     extra: 'Ready to put the show together?',
     more: [

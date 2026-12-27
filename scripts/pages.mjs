@@ -50,7 +50,7 @@ const pages = {
   },
   'addons/studio': {
     title: 'Studio setup guide',
-    description: 'Edit recordings, save OBS replays, caption clips, and add voiceovers with Mymio Studio.',
+    description: 'Edit recordings and add voiceovers in Yap! Studio. Learn how to build the current source to review clips, schedule YouTube uploads and track releases.',
     assets: [],
   },
   'addons/trivioza': {

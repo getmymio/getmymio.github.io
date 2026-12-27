@@ -574,7 +574,7 @@ window.mymioGuides = [
   },
   {
     id: 'clip-farm',
-    title: 'Review highlights and plan YouTube uploads',
+    title: 'Find and review highlights in Clip Farm',
     summary: 'Use Clip Farm in the current Studio source. The Studio v0.1.0 release does not include this workflow.',
     steps: [
       {
@@ -594,6 +594,30 @@ window.mymioGuides = [
       'Vertical clips from longer sources',
       'Twitch chat activity alongside the recording when available',
       'Private uploads by default and optional scheduling',
+    ],
+  },
+  {
+    id: 'studio-youtube',
+    title: 'Plan a YouTube release',
+    summary: 'Review a finished video today and schedule it for Friday. The YouTube library needs the current Yap! and Studio source.',
+    steps: [
+      {
+        title: 'Find the right cut',
+        detail: 'Open Studio → YouTube. Search for a finished edit, voiceover video or Clip Farm export. Choose Add MP4 to bring in a video from your computer.',
+      },
+      {
+        title: 'Approve the draft',
+        detail: 'In Needs review, play the video and edit its title and description. Save draft keeps your notes. Approve moves it to Ready. Neither action uploads the video.',
+      },
+      {
+        title: 'Confirm and track the release',
+        detail: 'Connect your channel. Under Ready, choose Upload or schedule. Set the audience, select Schedule public releases and pick a local time. Choose Review upload and confirm. Keep Yap! open until the transfer finishes.',
+      },
+    ],
+    features: [
+      'Search and filter by source or review stage',
+      'Private uploads by default, with single or batch scheduling',
+      'Track transfers, upcoming releases and local upload history',
     ],
   },
   {
