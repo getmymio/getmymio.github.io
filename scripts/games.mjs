@@ -42,4 +42,5 @@ export const games = [
   ["wagons", "Where the Wagons Were", "Cosy", "Bring a lost dog across the river, build a pond for a duck and follow clues to find the missing cook. Fill enough chairs at two stops to win."],
   ["boss", "Boss, Catch!", "Rivalry", "The streamer is a giant prizefighter. Chat has three minutes to ring the bells on the giant’s helmet, belt and boot. Keep one silent and the streamer wins."],
   ["millwater", "Millwater", "Co-op", "Your mill can power three dark flats, but who will bake the bread? Build a riverside city together and get the first night tram running in six minutes."],
+  ["borrowed-walls", "Borrowed Walls", "Co-op", "The gate is three points short. Your roof could hold it shut. You’ll have 55 seconds to find a warm bed."],
 ];

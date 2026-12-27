@@ -5,7 +5,7 @@ import { playbooks } from './playbooks.mjs';
 const arrow = '<svg class="icon" aria-hidden="true"><use href="#arr"/></svg>';
 const play = '<svg class="icon" aria-hidden="true"><use href="#play"/></svg>';
 const commands = text => text.replace(/\[(![^\]]+)\]/g, '<code>$1</code>');
-const dualTutorials = ['cork', 'aisle', 'wagons', 'boss', 'millwater'];
+const dualTutorials = ['cork', 'aisle', 'wagons', 'boss', 'millwater', 'borrowed-walls'];
 const featured = ['dungeon', 'climber', 'farm', 'village', 'rift', 'estate', 'tower', 'lastshop', 'seal', ...dualTutorials]
   .map(id => games.find(game => game[0] === id));
 export const shelfGames = featured;
@@ -139,7 +139,7 @@ function setup(id, title, guide) {
         <p>Connect chat in <a href="./guides/#guide/lyv-chat">Live desk</a> and approve game commands. Open <strong>Live → Games</strong> and pick <strong>${title}</strong>.${guide.seconds ? ' For slower chats, choose a longer round timer or close each turn yourself.' : ''}</p>
         <p>For optional bot help, enable <strong>Reply in Twitch chat</strong> with chat write access. ${commands(guide.help)} The bot sends at most one game reply every 20 seconds across the channel.</p></li>
       <li><h3>Set the audio</h3>
-        <p>Before starting, open <strong>Game audio</strong> and select <strong>Test on desk</strong> for an eight-second preview. Adjust <strong>Music</strong> and <strong>Sound effects</strong> independently. Set either to 0% to mute it. Rehearsal and live settings are saved separately for each game.</p>
+        <p>Before starting, open <strong>Game audio</strong> and select <strong>Test on desk</strong> for an eight-second preview. ${guide.effectsOnly ? 'The <strong>Music track</strong> menu reads <strong>Effects only</strong>. Adjust <strong>Sound effects</strong> to hear the siege or set it to 0% to mute it.' : 'Adjust <strong>Music</strong> and <strong>Sound effects</strong> independently. Set either to 0% to mute it.'} Rehearsal and live settings are saved separately for each game.</p>
         <p>For <strong>Audio output</strong>, choose <strong>Landscape OBS</strong> or <strong>Portrait OBS</strong>. Capture audio from that browser source only. Use <strong>Desk only</strong> for private listening. Monitor links stay silent.</p></li>
       <li><h3>Put the game on stream</h3>
         <p>Select <strong>Start live round</strong>, then open <strong>OBS sources</strong>. Choose <strong>Copy 16:9 link</strong> for 1920 × 1080 or <strong>Copy 9:16 link</strong> for 1080 × 1920. Paste each link into its own OBS Browser Source. Both can show the same round. Select <strong>Show on OBS</strong> when ready and paste the invitation into chat.</p>

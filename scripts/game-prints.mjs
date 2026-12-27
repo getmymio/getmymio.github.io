@@ -96,6 +96,7 @@ const emblems = {
   aisle: 'M-19-5H19L14 13H-14ZM-11-1L-9 9H-6L-7-1ZM-2-1V9H2V-1ZM7-1L6 9H9L11-1ZM-14-7L-5-18L-2-16L-9-7ZM14-7L5-18L2-16L9-7Z',
   wagons: 'M-18 5V-1Q-18-14-6-14H7Q18-14 18-1V5ZM-13 1H-4V-3Q-4-10-9-10Q-13-10-13-3ZM-14 12A5 5 0 1 0-4 12A5 5 0 1 0-14 12ZM4 12A5 5 0 1 0 14 12A5 5 0 1 0 4 12Z',
   boss: 'M-17 10V7Q-12 5-12-2Q-12-12-3-14V-18H3V-14Q12-12 12-2Q12 5 17 7V10ZM-5 12H5A5 5 0 0 1-5 12ZM-9 2L-6 1Q-6-6-3-10Q-9-8-9 2Z',
+  'borrowed-walls': 'M-14-13H-8V-7H-3V-13H3V-7H8V-13H14V-2L11 0L13 13H5V6A5 5 0 0 0-5 6V13H-13L-11 0L-14-2ZM-9-4H9V-2H-9Z',
   millwater: 'M-15 6V-9Q-15-15-9-15H-3V-18H3V-15H9Q15-15 15-9V6Q15 10 10 10H9L15 17H9L7 14H-7L-9 17H-15L-9 10H-10Q-15 10-15 6ZM-11-10V-2H-2V-10ZM2-10V-2H11V-10ZM-10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0ZM6 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0Z',
 };
 
@@ -477,7 +478,40 @@ const millwater = `
   <g transform="translate(222 78) rotate(8)">${token('millwater')}</g>
 `;
 
-const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons, boss, millwater};
+// Two lit windows for the host and guest. The missing roof now bars the gate.
+const borrowedWalls = `
+  ${earth(20,265,439)}
+  ${oval(320,136,112,112,flame)}
+  ${cut('M246 53H279V77H304V53H337V77H362V53H395V77H420V53H453V109L442 126L451 263H248L257 126L246 109Z')}
+  ${hatch(259,108,21,9,10,-23)}
+  ${cut('M254 113H445L441 119H258ZM267 148H284V177H267ZM415 148H432V177H415ZM293 262V199A56 56 0 0 1 405 199V262Z',paper)}
+  ${cut('M301 263V199A48 48 0 0 1 397 199V263Z')}
+  ${repeat(5,i=>cut(`M${315+17*i} ${158+4*(i-2)**2}l2 5V252l-3 9Z`,paper))}
+  <g transform="rotate(-4 349 209)">
+    ${cut('M274 195H424V222H274Z',paper)}
+    ${cut('M277 198H421V219H277Z',flame)}
+    ${cut('M288 204L344 202L315 205ZM358 214L407 211L400 214ZM292 193H300V224H292ZM398 193H406V224H398Z')}
+  </g>
+  ${cut('M22 268V164L94 96L167 164V268Z',paper)}
+  ${cut('M32 266V173L94 112L156 173V266ZM47 153V94H64V135ZM43 97V89H68V97Z')}
+  ${cut('M51 84C58 62 13 78 35 47C29 72 69 50 51 84ZM61 71Q56 61 48 61Q62 58 61 71Z')}
+  ${cut('M50 100H53L50 131Z',paper)}
+  ${cut('M40 260V177L94 127L148 177V260Z',paper)}
+  ${cut('M14 177L94 99L174 177L165 187L94 120L23 187Z',flame)}
+  ${cut('M79 265V218A15 15 0 0 1 109 218V265ZM88 150H100V166H88Z')}
+  ${repeat(2,i=>`<g transform="translate(${49+i*68} 190)">
+    <path d="M0 0H23V32H0Z"/>
+    ${cut('M4 4H19V28H4Z',flame)}
+    ${cut('M10 1H13V31H10ZM2 13H20V16H2Z')}
+  </g>`)}
+  ${hatch(47,255,11,9,7,-10,ink)}
+  ${cut('M169 257V190H179V211H227V190H237V258Z')}
+  ${cut('M179 217H227V253H179Z',paper)}
+  ${hatch(182,253,5,9,8,-29,ink)}
+  <g transform="translate(181 81) rotate(-8)">${token('borrowed-walls')}</g>
+`;
+
+const scenes = {dungeon, climber, farm, village, rift, estate, tower, lastshop, seal, cork, aisle, wagons, boss, millwater, 'borrowed-walls': borrowedWalls};
 
 export function gameScene(id) {
   return print('arcade-scene', 480, 305, scenes[id]);
