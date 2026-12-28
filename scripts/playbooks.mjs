@@ -276,14 +276,14 @@ export const playbooks = {
       [87.033, 'Feed the last ferry'],
     ],
     steps: [
-      ['Make a solo breakfast', 'Find your stove with [!me]. Send [!cook egg] and, while it cooks for eight seconds, queue [!finish rice]. The pantry adds rice and delivers one meal in 14 seconds. Cook a second dish before departure.'],
+      ['Make a solo breakfast', 'Find your stove with [!me]. Send [!cook egg] and, while it cooks for eight seconds, queue [!finish rice]. The pantry adds rice and delivers one meal in 14 seconds. Cook a second dish before departure. If Gen asks for herbed fried rice, start with [!cook egg herb] or add [!garnish herb] before you commit the pan.'],
       ['Share your eggs', 'In the browser demo you start at stove 17. Send [!pass 12] to save the noodles or [!pass 08] to make fried rice. Your partner catches automatically. You both earn credit and two passengers eat. The special feeds one more while lunch boxes last. Solo pantry specials count too.'],
       ['Take a rush order', 'Ordinary pans never burn. Once per boat you can try a rush, like [!rush noodles]. Deliver with a partner or make the solo special for a double tip. You have 32 seconds after prep. Use [!cool] to discard an uncommitted rush. Two burns close your stove for the shift.'],
     ],
     finale: 'Feed the last ferry and at least one earlier boat to win. Hit each boat’s passenger target with at least two cooked meals. Lunch boxes help fill the counter. Boats leave at 1:50, 3:40 and 5:30.',
     invite: 'All hands on breakfast! Type !join to claim a stove. Try !cook egg or !cook rice, then !pass safe to team up or finish at the pantry. Let’s feed the last ferry!',
     host: 'The first [!join] starts breakfast. New chefs can enter until 4:40. Call out open pans by number. Eggs go with rice or noodles, and prawns go with rice. Noodles unlock at 0:35 and prawns at 2:45. Passes take six or 12 seconds. Check the pier times and allow for stream delay. [!pass safe] tries a partner first, then the pantry.',
-    help: 'The bot announces menu changes and crossing times. Use [!help] for commands and [!score] for your tips and rescues.',
+    help: 'Check the skiff for each guest’s favourite dish and seasoning. Each chef who matches both earns an extra tip and one fan per crossing. Reach the fan goal to feed extra passengers. The bot announces menu changes and crossing times. Use [!help] for commands and [!score] for your tips and rescues.',
   },
   dungeon: {
     pace: 'Up to 60 turns',

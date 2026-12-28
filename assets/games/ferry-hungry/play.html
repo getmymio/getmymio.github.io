@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
 <title>Ferry Hungry · Lyv! browser demo</title>
 <!-- Game source and build instructions at https://github.com/getmymio/lyv/blob/main/design/concepts/ferry-hungry-preview.mjs -->
 <style>
@@ -91,7 +91,7 @@ nav{display:flex;gap:15px;flex-wrap:wrap}
   #status,#location{font-size:13px}
 }
 </style>
-<script defer src="ferry-hungry-preview.bundle.js"></script>
+<script defer src="ferry-hungry-preview.bundle.js?v=0.3.11"></script>
 </head>
 <body>
 <main>

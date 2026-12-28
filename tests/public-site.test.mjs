@@ -98,7 +98,7 @@ test('Lyv game guides have a matching clip, playable orders and host instruction
     const title = page.match(/<h1>([^<]+)<\/h1>/)[1];
     if (overviewIds.has(id)) assert.ok(chapters.includes(title), `Missing chapter for ${title}`);
     const [player] = page.match(/<video\b[^>]*\bid="game-video"[^>]*>/) ?? [];
-    const version = id === 'boss' ? '?v=0.3.9-moves' : id === 'cork' ? '?v=0.3.9' : id === 'millwater' ? '?v=0.3.10' : '';
+    const version = id === 'boss' ? '?v=0.3.9-moves' : id === 'cork' ? '?v=0.3.9' : id === 'millwater' ? '?v=0.3.10' : id === 'ferry-hungry' ? '?v=0.3.11' : '';
     assert.ok(player?.includes(`src="../../../assets/games/clips/${id}.mp4${version}"`));
     assert.ok(player.includes(`poster="../../../assets/lyv-games/${id}.webp${version}"`));
     assert.ok(references(page).includes(`../../../assets/games/clips/${id}-mobile.mp4${version}`));
@@ -245,7 +245,14 @@ test('The Empty Saddle teaches the same political choices in both layouts and pr
 test('Ferry Hungry chapter links land on the matching cooking, rescue and cooling commands', async () => {
   const page = documents.get('lyv/games/ferry-hungry/index.html');
   assert.ok(page, 'Missing kitchen guide');
-  const links = [...page.matchAll(/tutorials\/ferry-hungry\.mp4#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
+  assert.ok(page.includes('<code>!garnish herb</code>'));
+  const demo = await read('assets/games/ferry-hungry/play.html');
+  assert.ok(demo.includes("img-src 'self' data:"));
+  assert.ok(demo.includes('ferry-hungry-preview.bundle.js?v=0.3.11'));
+  for (const atlas of ['sun', 'pier', 'night', 'cooks', 'food', 'kit']) {
+    await assertPublicFile('assets/games/ferry-hungry/ferry-hungry-' + atlas + '.webp');
+  }
+  const links = [...page.matchAll(/tutorials\/ferry-hungry\.mp4\?v=0\.3\.11#t=([\d.]+)" data-seek="\1" aria-controls="game-tutorial"/g)];
   const starts = links.map(match => +match[1]);
   assert.deepEqual(starts, [0, 7.967, 14, 22.667, 32.167, 39.4, 46.233, 53.967, 61.867, 69.167, 77.9, 87.033]);
   assert.match(page, /Effects only/);
@@ -328,7 +335,7 @@ test('each app links to its current setup path, source archive and first run', (
     assert.equal(primary, download);
     if (app === 'lyv') {
       const [major, minor, patch] = version.slice(1).split('.').map(Number);
-      assert.ok(major > 0 || minor > 3 || (minor === 3 && patch >= 10), 'The updated Millwater needs Lyv v0.3.10 or newer');
+      assert.ok(major > 0 || minor > 3 || (minor === 3 && patch >= 11), 'The updated Ferry Hungry needs Lyv v0.3.11 or newer');
       assert.equal(primary, `https://github.com/getmymio/lyv/releases/download/${version}/Lyv-Windows-x64.zip`);
       assert.match(card, /Windows x64.*?Portable ZIP/s);
       assert.match(card, /Node\.js 22 or newer.*?npm start/s);
